@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0b0c">
+<meta name="description" content="A live website of the war for a server&#39;s players, with the galaxy map, orders, the fleet, browser operations and staff tools.">
+<title>Companion Site - Galactic War Architect</title>
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-main">
+    <a class="brand" href="../index.html">Galactic War Architect</a>
+    <nav class="nav"><a href="../index.html">Overview</a><a href="../features.html">Features</a><a href="../how-to-play/index.html" aria-current="page">How to play</a><a href="../install.html">Install</a></nav>
+  </div>
+  <div class="hazard" aria-hidden="true"></div>
+</header>
+<main class="page">
+<p class="crumbs"><a href="index.html">How to play</a></p>
+<h1>Companion Site</h1>
+<p class="lead">A live website of the war for a server&#39;s players, with the galaxy map, orders, the fleet, browser operations and staff tools. <a href="../features.html#companion">What it does</a></p>
+<p class="solo-note">Playing alone, you hold every role below at once. On a war server you see the parts your role allows.</p>
+<div class="role-switch" role="group" aria-label="Show the guide for">
+  <span class="role-switch-label">Show the guide for</span>
+  <button type="button" data-show="solo" aria-pressed="true">Everything (single-player)</button>
+  <button type="button" data-show="player" aria-pressed="false">Player</button>
+  <button type="button" data-show="highcommand" aria-pressed="false">High Command</button>
+  <button type="button" data-show="gamemaster" aria-pressed="false">Game Master</button>
+  <button type="button" data-show="admin" aria-pressed="false">Admin</button>
+</div>
+<section class="role-section" data-role="player"><h2>As a Player</h2>
+<ol><li>In game, press <strong>Sign-in code</strong> in the server header of F6 or the ship&#39;s terminal, or <strong>Get a sign-in code</strong> in the Launcher.</li><li>On the site, press <strong>Sign in</strong> and enter the 6-character code within 10 minutes. The browser stays signed in for 30 days of use.</li><li>Use <strong>Cmd</strong> to commission, move, restock, fire, repaint and write lore for your ships. Each order is checked as it would be from the game.</li><li>Follow your requests on <strong>Reqs</strong>, and cancel any still waiting.</li></ol>
+<ul><li>On <strong>Ops</strong>, pick a front, an operation and a difficulty (Trivial, Easy or Medium), then play it in the browser in 5 to 15 minutes. Each operation has a <strong>How to play</strong> card. A loss risks that difficulty&#39;s failure effects.</li><li>Spend Liaison Credits on <strong>Web Support</strong> over a front, or exchange them for Forge Credits for your ships.</li></ul></section>
+<section class="role-section" data-role="highcommand"><h2>As High Command</h2>
+<ul><li><strong>Reqs</strong> lists every waiting request with who asked. <strong>Approve</strong> and <strong>Deny</strong> each ask first.</li></ul>
+<div class="web-tools"><ul><li><strong>HQ</strong> holds High Command&#39;s tools: dispatches, orders, support, command and strategy. Each world&#39;s Planet page gets a <strong>High Command</strong> section with quick actions.</li></ul></div></section>
+<section class="role-section" data-role="gamemaster"><h2>As a Game Master</h2>
+<div class="web-tools"><ul><li><strong>HQ &gt; World</strong> and <strong>HQ &gt; War</strong>, and a <strong>Game Master</strong> section on each Planet page, edit the war from the browser without Game Master mode. Map edits reach players when world changes are applied.</li></ul></div></section>
+<section class="role-section" data-role="admin"><h2>As an Admin</h2>
+<ol><li>On <strong>War Server window &gt; Settings &gt; Companion site</strong>, tick <strong>Run the companion site</strong> and save.</li><li>Restart the server and forward the site&#39;s port (47822 by default) as well as the game port.</li><li>Press <strong>Copy the link</strong> and share it. F6&#39;s server header, the Launcher, the Discord bot and the invite message also carry it.</li></ol>
+<ul><li><strong>Public URL</strong> sets the address players open when a reverse proxy, tunnel or domain sits in front. Use an HTTPS address when players connect from outside your network.</li><li><strong>Let High Command and Game Masters use staff tools on the site</strong> turns on the HQ tab and the staff sections of Planet pages.</li><li><strong>Site code</strong> on the Players page makes a one-time sign-in code for any approved player, valid for 24 hours. <strong>Add web user</strong> adds someone without the game, who signs in with your codes.</li><li><strong>Web Operations on the companion site</strong> turns operations on and sets their war impact, Liaison Credit pay, Web Support time and prices, and the exchange rate.</li></ul></section>
+<p class="role-empty" hidden>Nothing on this page is for that role. Choose a higher role to see more.</p>
+<nav class="pager"><a class="prev" href="war-server.html">War Servers</a><span></span></nav>
+</main>
+<footer class="foot">
+  <p>Galactic War Architect is a fan-made mod for HellForge. It is not made or endorsed by Arrowhead Game Studios or Sony Interactive Entertainment.</p>
+</footer>
+</body>
+</html>

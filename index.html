@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0b0c">
+<meta name="description" content="A persistent Galactic War for Helldivers 2, played through HellForge, alone or with a whole group on a war server.">
+<title>Galactic War Architect</title>
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-main">
+    <a class="brand" href="index.html">Galactic War Architect</a>
+    <nav class="nav"><a href="index.html" aria-current="page">Overview</a><a href="features.html">Features</a><a href="how-to-play/index.html">How to play</a><a href="install.html">Install</a></nav>
+  </div>
+  <div class="hazard" aria-hidden="true"></div>
+</header>
+<main class="page">
+<section class="hero">
+  <div>
+    <h1>Galactic War Architect</h1>
+    <p class="lead">Galactic War Architect is a HellForge mod for Helldivers 2 that runs a persistent Galactic War. Enemy factions invade and fight each other on a war clock, and the missions you play move the front lines.</p>
+    <p class="prose">You can play a campaign alone and control every part of it, or host it on a war server so a group plays the same campaign.</p>
+    <div class="actions">
+      <a class="button primary" href="features.html">Features</a>
+      <a class="button quiet" href="how-to-play/index.html">How to play</a>
+      <a class="button quiet" href="install.html">Install</a>
+    </div>
+  </div>
+  <svg class="diagram" viewBox="0 0 440 320" role="img" aria-labelledby="loop-title">
+    <title id="loop-title">The war loop: missions move the front, the war clock answers, and Major Orders point the next missions</title>
+    <defs>
+      <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0 0 L10 5 L0 10 z" fill="#ffe81f"/>
+      </marker>
+    </defs>
+    <circle cx="220" cy="160" r="112" fill="none" stroke="#26272b" stroke-width="1.5"/>
+    <path d="M 286 62 A 112 112 0 0 1 326 128" fill="none" stroke="#ffe81f" stroke-width="2.5" marker-end="url(#arrow)"/>
+    <path d="M 318 214 A 112 112 0 0 1 286 258" fill="none" stroke="#ffe81f" stroke-width="2.5" marker-end="url(#arrow)"/>
+    <path d="M 154 258 A 112 112 0 0 1 122 214" fill="none" stroke="#ffe81f" stroke-width="2.5" marker-end="url(#arrow)"/>
+    <path d="M 114 128 A 112 112 0 0 1 154 62" fill="none" stroke="#ffe81f" stroke-width="2.5" marker-end="url(#arrow)"/>
+    <g font-size="15" font-weight="700" text-anchor="middle" fill="#f2f2ee" letter-spacing="1.5">
+      <rect x="160" y="30" width="120" height="36" fill="#1e1f22" stroke="#3a3b3f"/>
+      <text x="220" y="54">MISSIONS</text>
+      <rect x="310" y="142" width="124" height="36" fill="#1e1f22" stroke="#3a3b3f"/>
+      <text x="372" y="166">THE FRONT</text>
+      <rect x="152" y="254" width="136" height="36" fill="#1e1f22" stroke="#3a3b3f"/>
+      <text x="220" y="278">THE WAR CLOCK</text>
+      <rect x="6" y="142" width="128" height="36" fill="#1e1f22" stroke="#3a3b3f"/>
+      <text x="70" y="166">MAJOR ORDERS</text>
+    </g>
+    <g font-size="12" text-anchor="middle" fill="#9a9a93">
+      <text x="372" y="198">liberation, defense</text>
+      <text x="220" y="310">invasions, SEAF, Command</text>
+      <text x="70" y="198">targets and rewards</text>
+      <text x="220" y="20">your squad, any difficulty</text>
+    </g>
+    <circle cx="220" cy="160" r="5" fill="#ffe81f"/>
+    <circle cx="220" cy="160" r="20" fill="none" stroke="#ffe81f" stroke-width="2"/>
+  </svg>
+</section>
+
+<ul class="points">
+  <li>
+    <h3><a href="features.html#living-war">The war clock</a></h3>
+    <p>Enemies launch invasions along the supply lines, attack each other and retaliate for their losses. SEAF and Super Earth Command fight back between your missions, and the results appear on the game's galaxy map.</p>
+  </li>
+  <li>
+    <h3><a href="features.html#missions">Missions</a></h3>
+    <p>Difficulty, objectives and extraction decide how far a mission moves a world's liberation or defense. Failed missions carry consequences, and Tactical Opportunities and Personal Orders give extra goals.</p>
+  </li>
+  <li>
+    <h3><a href="features.html#major-orders">Major Orders</a></h3>
+    <p>Orders are generated from the state of the front and appear in the game's own Major Order panel. Players vote on them with medals, and High Command and Game Masters write their own.</p>
+  </li>
+  <li>
+    <h3><a href="features.html#high-command">Support and strategy</a></h3>
+    <p>Send SEAF, the Democracy Space Station and regiments to the fronts, spend requisition on cities, supply lines and supply chains, and commission a fleet of warships with Forge Credits.</p>
+  </li>
+  <li>
+    <h3><a href="features.html#worlds">Editing the galaxy</a></h3>
+    <p>Game Master tools edit owners, planets, supply lines, environments and names, and the map generator builds new galaxies. The Gloom, the Void and the Automaton Airspace spread across the map as zones.</p>
+  </li>
+  <li>
+    <h3><a href="features.html#war-server">War servers</a></h3>
+    <p>A war server runs the campaign for everyone, with roles from Player to Admin, squads on the map, Outfits, and a companion website that works on phones.</p>
+  </li>
+</ul>
+
+<div class="split">
+  <section>
+    <h2>Playing alone</h2>
+    <p>In single-player you set up and run the campaign. You fight the missions, send the support, write the orders and, with Game Master mode, change anything in the galaxy. Press F6 aboard your ship to open it, or use the Galactic Campaign on the ship's terminal.</p>
+  </section>
+  <section>
+    <h2>Playing on a war server</h2>
+    <p>The server keeps one war running for the whole group, in real time. Each player's missions count for everyone, and each player's role sets what else they can do, from requesting support up to running the war as a Game Master or administering the server.</p>
+  </section>
+</div>
+</main>
+<footer class="foot">
+  <p>Galactic War Architect is a fan-made mod for HellForge. It is not made or endorsed by Arrowhead Game Studios or Sony Interactive Entertainment.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0b0c">
+<meta name="description" content="One Galactic War for a whole group, run on an always-on PC, with roles, squads on the map, shared requisition and support requests.">
+<title>War Servers - Galactic War Architect</title>
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-main">
+    <a class="brand" href="../index.html">Galactic War Architect</a>
+    <nav class="nav"><a href="../index.html">Overview</a><a href="../features.html">Features</a><a href="../how-to-play/index.html" aria-current="page">How to play</a><a href="../install.html">Install</a></nav>
+  </div>
+  <div class="hazard" aria-hidden="true"></div>
+</header>
+<main class="page">
+<p class="crumbs"><a href="index.html">How to play</a></p>
+<h1>War Servers</h1>
+<p class="lead">One Galactic War for a whole group, run on an always-on PC, with roles, squads on the map, shared requisition and support requests. <a href="../features.html#war-server">What it does</a></p>
+<p class="solo-note">Playing alone, you hold every role below at once. On a war server you see the parts your role allows.</p>
+<div class="role-switch" role="group" aria-label="Show the guide for">
+  <span class="role-switch-label">Show the guide for</span>
+  <button type="button" data-show="solo" aria-pressed="true">Everything (single-player)</button>
+  <button type="button" data-show="player" aria-pressed="false">Player</button>
+  <button type="button" data-show="highcommand" aria-pressed="false">High Command</button>
+  <button type="button" data-show="gamemaster" aria-pressed="false">Game Master</button>
+  <button type="button" data-show="admin" aria-pressed="false">Admin</button>
+</div>
+<section class="role-section" data-role="player"><h2>As a Player</h2>
+<ol><li>Open the <strong>Architect Launcher</strong> (<code>&lt;HellForge&gt;\director-launcher\DirectorLauncher.exe</code>).</li><li>Copy the invite your admin sent (it starts with <code>gwd://</code>). Press <strong>Add a war server</strong>, then <strong>Paste invite</strong>, then <strong>Add</strong>.</li><li>Press <strong>Test connection</strong>. The first time, this registers you. Some servers then wait for the admin to approve you.</li><li>Press <strong>Launch HellForge connected to</strong> the server, then play as usual.</li></ol>
+<p>From then on your game shows the server&#39;s war, and your missions count for the whole group. Your own campaign stays as it was: <strong>Launch with my own campaign</strong> returns to it.</p>
+<ul><li>To join a squad, find it on the galaxy map or on the <strong>Squads</strong> page in F6 and the ship&#39;s terminal, and press <strong>Join squad</strong> on an open one. Each squad card compares your mods with the squad&#39;s.</li><li>If the server publishes a mod pack, run <strong>Update-Mods.bat</strong> (or <code>update-mods.sh</code> on Linux) from the updater folder to get the server&#39;s mods in its load order.</li><li>Run <strong>Update.bat</strong> (or <code>update.sh</code>) to update the Architect itself when a new version is out.</li></ul></section>
+<section class="role-section" data-role="highcommand"><h2>As High Command</h2>
+<ul><li>F6&#39;s header shows how many support requests are waiting. Answer them under <strong>High Command &gt; Player requests</strong>, or on the companion&#39;s <strong>Reqs</strong> tab.</li></ul></section>
+<section class="role-section" data-role="gamemaster"><h2>As a Game Master</h2>
+<ul><li>F6 works on the server&#39;s war as far as your role allows. Every change goes to the server and everyone sees it at once.</li><li><strong>Hide me from the squad lists</strong> keeps you out of the squad lists and online counts players see. Other Game Masters and admins still see you.</li></ul></section>
+<section class="role-section" data-role="admin"><h2>As an Admin</h2>
+<ol><li>Unpack the war server ZIP into a folder that stays put, start <strong>DirectorWarServer.exe</strong> and press <strong>Start server</strong>. On Linux, unpack the <code>linux-x64</code> server ZIP and run <code>bash war-server.sh window</code>, or <code>bash war-server.sh start --background</code> on a machine without a desktop. On Android, install the war server APK, open <strong>GWA War Server</strong> and press <strong>Start server</strong>. It keeps running in the background with a notification.</li><li>On <strong>Settings</strong>, set <strong>Address players use</strong>. Tailscale or ZeroTier needs no router changes. For the internet, forward the TCP port (47820 by default) to this PC.</li><li>On the <strong>Dashboard</strong>, press <strong>Copy a message to send</strong> under <strong>Invite players</strong> and paste it into your group&#39;s chat.</li><li>On <strong>Players</strong>, approve new players and set each one&#39;s role. Make yourself an Admin after your first connection.</li></ol>
+<ul><li><strong>Settings</strong> also holds the pace, how new players join, the most connections, mod checks, Discord, the companion site and Larger Missions.</li><li><strong>Players</strong> resets a player&#39;s key after a reinstall, bans or removes players, grants or deducts medals and Forge Credits, and makes site sign-in codes.</li><li>The <strong>Dashboard</strong> shows the war time, the shared bank, squads on missions, who is online and requests waiting. It has <strong>Pause</strong>, <strong>Save now</strong> and <strong>Apply world changes</strong>.</li><li><strong>Publish-Modpack.bat</strong> (on Linux, <code>publish-modpack.sh</code>) publishes the server&#39;s mod pack to players.</li><li><strong>War-Server-Admin.cmd</strong> (on Linux, <code>bash war-server.sh admin</code>) does everything the window does from a console: <code>help</code> lists the commands.</li><li>On Linux, <code>bash war-server.sh autostart on</code> starts the server at boot as a systemd user service.</li><li>On Android, <strong>Campaigns</strong> imports a computer&#39;s war server from a ZIP of its data folder, and exports the phone&#39;s. Players reach a phone over Tailscale or home Wi-Fi, not mobile data. The phone has no update feed or mod pack.</li></ul></section>
+<p class="role-empty" hidden>Nothing on this page is for that role. Choose a higher role to see more.</p>
+<nav class="pager"><a class="prev" href="campaign-tools.html">Campaigns and Tools</a><a class="next" href="companion.html">Companion Site</a></nav>
+</main>
+<footer class="foot">
+  <p>Galactic War Architect is a fan-made mod for HellForge. It is not made or endorsed by Arrowhead Game Studios or Sony Interactive Entertainment.</p>
+</footer>
+</body>
+</html>

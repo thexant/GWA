@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0b0c">
+<meta name="description" content="A saved campaign with its own war clock, in which enemies invade, attack each other and regenerate while SEAF and Super Earth Command fight back.">
+<title>The Living War - Galactic War Architect</title>
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-main">
+    <a class="brand" href="../index.html">Galactic War Architect</a>
+    <nav class="nav"><a href="../index.html">Overview</a><a href="../features.html">Features</a><a href="../how-to-play/index.html" aria-current="page">How to play</a><a href="../install.html">Install</a></nav>
+  </div>
+  <div class="hazard" aria-hidden="true"></div>
+</header>
+<main class="page">
+<p class="crumbs"><a href="index.html">How to play</a></p>
+<h1>The Living War</h1>
+<p class="lead">A saved campaign with its own war clock, in which enemies invade, attack each other and regenerate while SEAF and Super Earth Command fight back. <a href="../features.html#living-war">What it does</a></p>
+<p class="solo-note">Playing alone, you hold every role below at once. On a war server you see the parts your role allows.</p>
+<div class="role-switch" role="group" aria-label="Show the guide for">
+  <span class="role-switch-label">Show the guide for</span>
+  <button type="button" data-show="solo" aria-pressed="true">Everything (single-player)</button>
+  <button type="button" data-show="player" aria-pressed="false">Player</button>
+  <button type="button" data-show="highcommand" aria-pressed="false">High Command</button>
+  <button type="button" data-show="gamemaster" aria-pressed="false">Game Master</button>
+  <button type="button" data-show="admin" aria-pressed="false">Admin</button>
+</div>
+<section class="role-section" data-role="player"><h2>As a Player</h2>
+<ul><li>Play missions. Liberation campaigns appear on enemy worlds that border Super Earth territory, and invaded Super Earth worlds appear as defense campaigns. See <a href="../how-to-play/missions.html">Missions</a> for how much each one moves the war.</li><li>Press <strong>F6</strong> aboard your ship, or use the <strong>Galactic Campaign</strong> on the ship&#39;s terminal, to see the war clock and date, the battles under way, each faction&#39;s territory and the latest developments.</li><li><strong>F6 &gt; Developments</strong> lists everything that happened. Filter it by faction, planet, type and period.</li><li><strong>F6 &gt; Galaxy</strong> shows the map with owners, supply lines and battles. Hover a world for its owner, liberation, battle and SEAF presence.</li></ul></section>
+<section class="role-section" data-role="gamemaster"><h2>As a Game Master</h2>
+<ul><li><strong>F6 &gt; War</strong> holds the war clock: pause, speed from 0.25x to 256x, and <strong>Advance time</strong> by hours, days or weeks (up to 30 days a click).</li><li><strong>F6 &gt; Rules &gt; War Balance</strong> describes the war you want in missions, such as &quot;9 missions to take a world alone, 6 with SEAF or the DSS, 3 with both&quot;. The Architect works out regeneration, enemy timing and support from it.</li><li><strong>F6 &gt; Rules &gt; Pacing</strong> sets the war&#39;s speed and pressure directly, with presets from Marathon to Blitz.</li><li><strong>F6 &gt; Rules &gt; Factions</strong> sets each enemy&#39;s behaviour, turns enemies on or off, and holds dynamic behaviour and sub-faction movement.</li><li><strong>F6 &gt; Rules &gt; Super Earth Command &gt; Apply Living War</strong> turns every automatic system on together. Pick the Standard, Grim or Hopeful variant.</li><li><strong>F6 &gt; Rules &gt; Offline</strong> sets whether the war continues while the game is closed, at what rate and with what limit.</li></ul></section>
+<section class="role-section" data-role="admin"><h2>As an Admin</h2>
+<ul><li>In the <strong>War Server window &gt; Settings</strong>, set the <strong>Pace</strong>. At 1x one war hour passes per real hour.</li><li><strong>The war runs</strong> sets whether the war runs always or only while a player is connected. <strong>Pace while nobody is on</strong> slows it while the server is empty.</li><li><strong>Time the server was off</strong> sets whether a reboot costs nothing or the missed time is played through at the next start.</li></ul></section>
+<section class="role-section" data-role="solo"><h2>In single-player</h2>
+<p>You hold every role on this page. The war advances while you are aboard your Super Destroyer, whether F6 is open or not. Pacing can also keep it running during missions. Every rule above is yours to change in <strong>F6 &gt; Rules</strong>, and the Campaign Manager sets them before you launch.</p></section>
+<p class="role-empty" hidden>Nothing on this page is for that role. Choose a higher role to see more.</p>
+<nav class="pager"><span></span><a class="next" href="game-master.html">Game Master</a></nav>
+</main>
+<footer class="foot">
+  <p>Galactic War Architect is a fan-made mod for HellForge. It is not made or endorsed by Arrowhead Game Studios or Sony Interactive Entertainment.</p>
+</footer>
+</body>
+</html>
