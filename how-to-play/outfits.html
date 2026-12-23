@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b0b0c">
-<meta name="description" content="Player-run groups on a war server, with a name, colours, logo, base world, banks, held worlds and Outfit Orders.">
+<meta name="description" content="Found a player-run group on a war server with its own name, colours and logo, pool medals and requisition, claim and fortify worlds, and issue Outfit Orders that pay your members.">
 <title>Outfits - Galactic War Architect</title>
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/site.css">
@@ -21,7 +21,13 @@
 <main class="page">
 <p class="crumbs"><a href="index.html">How to play</a></p>
 <h1>Outfits</h1>
-<p class="lead">Player-run groups on a war server, with a name, colours, logo, base world, banks, held worlds and Outfit Orders. <a href="../features.html#outfits">What it does</a></p>
+<p class="lead">Found a player-run group on a war server with its own name, colours and logo, pool medals and requisition, claim and fortify worlds, and issue Outfit Orders that pay your members. <a href="../features.html#outfits">Feature overview</a></p>
+<section class="basics"><h2>How it works</h2>
+<p>Outfits exist only on war servers, and the admin turns them on and appoints the players who may found one. A player belongs to one Outfit at a time.</p>
+<p>Each Outfit has three ranks. The <strong>leader</strong> edits the Outfit&#39;s identity, chooses the base world, appoints officers and sets daily withdrawal limits. <strong>Officers</strong> approve join requests, remove members, claim and fortify worlds, buy support, build cities and issue Outfit Orders. <strong>Members</strong> deposit to the bank, withdraw within the daily limit and work on the orders.</p>
+<p>The Outfit has two banks. Medals and Forge Credits come from members&#39; own wallets. Requisition comes from a bonus on what members earn in Strategy Mode, 50% of it by default, and the shared bank keeps its full share. The requisition bank pays for claims, fortifications, SEAF and buildings on held worlds, with no approval from High Command.</p>
+<div class="table-wrap"><table><thead><tr><th>Level</th><th>Renown</th><th>Held worlds</th><th>Logo layers</th><th>Orders at once</th></tr></thead><tbody><tr><td>1</td><td>0</td><td>2</td><td>3</td><td>1</td></tr><tr><td>2</td><td>500</td><td>3</td><td>4</td><td>1</td></tr><tr><td>3</td><td>1,500</td><td>4</td><td>5</td><td>2</td></tr><tr><td>4</td><td>4,000</td><td>6</td><td>6</td><td>2</td></tr></tbody></table></div>
+<p>Fortifying a held world slows enemy capture there, speeds up its retaking and reduces razing, by more at each level. An <strong>Outfit Order</strong> holds the most it can pay from the bank when it is issued. When it is won, each member who helped is paid into their campaign wallet, and what was not paid goes back to the bank.</p></section>
 <p class="solo-note">Playing alone, you hold every role below at once. On a war server you see the parts your role allows.</p>
 <div class="role-switch" role="group" aria-label="Show the guide for">
   <span class="role-switch-label">Show the guide for</span>
@@ -32,12 +38,16 @@
   <button type="button" data-show="admin" aria-pressed="false">Admin</button>
 </div>
 <section class="role-section" data-role="player"><h2>As a Player</h2>
-<ul><li>Open the <strong>Outfits</strong> tab in F6 or on the ship&#39;s terminal. <strong>Browse</strong> lists every Outfit with its logo, members, renown and base world.</li><li>Join an open Outfit, or ask to join one that takes requests. You can ask up to three at once and belong to one at a time.</li><li>As a member, deposit to the bank, withdraw within the leader&#39;s daily limit, play missions on held worlds and work on the Outfit&#39;s orders.</li><li><strong>Officers</strong> approve join requests, remove members, claim, fortify and release worlds, buy support, build and rename cities and issue Outfit Orders.</li><li><strong>The leader</strong> found the Outfit under <strong>Found an Outfit</strong>, and edits its identity, base world, card title, officers and withdrawal limits. Handing over leadership needs an admin&#39;s confirmation. Disbanding asks for the tag typed back.</li><li>Claiming a world as a Player needs High Command&#39;s approval first.</li></ul></section>
+<ol><li>Open the <strong>Outfits</strong> tab in F6 or on the ship&#39;s terminal. <strong>Browse</strong> lists every Outfit with its logo, members, renown and base world.</li><li>Join an open Outfit, or ask to join one that takes requests. You can ask up to three at once.</li><li>As a member, deposit to the bank, withdraw within the leader&#39;s daily limit, play missions on held worlds and work on the Outfit&#39;s orders, which show on your war table.</li></ol>
+<p><strong>Officers</strong> use the same tab to approve join requests, remove members, claim, fortify and release worlds, buy support, build and rename cities, and issue Outfit Orders. Claiming a world as a Player needs High Command&#39;s approval first.</p>
+<p><strong>The leader</strong> founds the Outfit under <strong>Found an Outfit</strong>, and edits its identity, base world, card title, officers and withdrawal limits. Handing over leadership needs an admin&#39;s confirmation, and disbanding asks for the tag typed back. A disbanded Outfit&#39;s medals and Forge Credits are split evenly among its members.</p>
+<p>Tips:</p>
+<ul><li>Missions on the Outfit&#39;s held worlds raise its renown, so the group gains most by fighting where it has planted its flag.</li><li>A fortified world holds out longer against invasions, which gives members time to come and defend it.</li></ul></section>
 <section class="role-section" data-role="highcommand"><h2>As High Command</h2>
 <ul><li>Approve or deny Outfits&#39; world claims in the request queue.</li></ul></section>
 <section class="role-section" data-role="admin"><h2>As an Admin</h2>
-<ol><li>On the <strong>War Server window &gt; Outfits</strong> page, tick <strong>Outfits enabled</strong> and apply.</li><li>Under <strong>Outfit Leaders</strong>, appoint the players who may found an Outfit. This is separate from server roles.</li><li>Optionally bar worlds from being a base or claimed, and choose which strategic buildings Outfits may buy.</li></ol>
-<p>The same page confirms leadership handovers, sets base worlds, banks and renown, releases worlds, changes leaders and disbands Outfits.</p></section>
+<ol><li>On the <strong>War Server window &gt; Outfits</strong> page, tick <strong>Outfits enabled</strong> and apply.</li><li>Under <strong>Outfit Leaders</strong>, appoint the players who may found an Outfit. This is separate from server roles and gives no High Command rights.</li><li>Optionally bar worlds from being a base or being claimed, and choose which strategic buildings Outfits may buy.</li></ol>
+<p>The same page confirms leadership handovers, sets base worlds, banks and renown, releases worlds, changes leaders and disbands Outfits. Its rules set the member limit (32 by default), the claim and fortify prices, the requisition bonus and the cooldown before a player who left can join another Outfit.</p></section>
 <p class="role-empty" hidden>Nothing on this page is for that role. Choose a higher role to see more.</p>
 <nav class="pager"><a class="prev" href="fleet.html">Battle Fleet</a><a class="next" href="factions.html">Factions and Diplomacy</a></nav>
 </main>

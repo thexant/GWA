@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b0b0c">
-<meta name="description" content="How missions move the war, and the extra goals around them: Tactical Opportunities, Personal Orders, Larger Missions and operation modifiers.">
+<meta name="description" content="Every mission moves the war by how well it went, and extra goals pile on top, from Tactical Opportunities and Personal Orders to Larger Missions with twice the map and 31 of the game&#39;s operation modifiers.">
 <title>Missions - Galactic War Architect</title>
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/site.css">
@@ -21,7 +21,15 @@
 <main class="page">
 <p class="crumbs"><a href="index.html">How to play</a></p>
 <h1>Missions</h1>
-<p class="lead">How missions move the war, and the extra goals around them: Tactical Opportunities, Personal Orders, Larger Missions and operation modifiers. <a href="../features.html#missions">What it does</a></p>
+<p class="lead">Every mission moves the war by how well it went, and extra goals pile on top, from Tactical Opportunities and Personal Orders to Larger Missions with twice the map and 31 of the game&#39;s operation modifiers. <a href="../features.html#missions">Feature overview</a></p>
+<section class="basics"><h2>How it works</h2>
+<p>A finished mission on a contested world moves the war by an amount based on its difficulty, the share of objectives completed, whether anyone extracted, and the campaign&#39;s mission strength. On an enemy world it adds liberation, on an invaded world it adds defense, and while Super Earth has fallen it builds the effort to retake it. A ship in orbit over the world raises the amount, and War Focus can raise or lower it by front.</p>
+<p>A failed mission can bring consequences, set by difficulty, such as lost progress, stronger local resistance, an enemy operation modifier, a counterattack, or weaker support for a while.</p>
+<p>While your mission runs, the world you deployed to is held, so an invasion there waits until your mission report arrives. A mission counts once, whether it is played alone or by a full squad.</p>
+<p><strong>Tactical Opportunities</strong> ask for a particular mission against one enemy, such as two &quot;Eliminate Automaton Hulks&quot; missions, within a time limit, for a reward to the war. On a war server they become a board of shared goals that every squad&#39;s wins count toward: Coordinated Offensive, Multi-Front Strike and Pincer Assault. High Command and Game Masters can post their own <strong>Priority Operations</strong>.</p>
+<p><strong>Personal Orders</strong> are short orders each player works on alone, shown in the game&#39;s order panel below the Major Order. Each player&#39;s progress and reward are their own.</p>
+<p><strong>Larger Missions</strong> give missions of every difficulty twice the map, a 72-minute countdown, a second set of main objectives, more side objectives and outposts, and one and a half times the rewards. The extra half of the map uses the planet&#39;s own wilderness, blended into the original. They need HellForge&#39;s bundled Hell Forge mod enabled. Blitz, Eradicate, Evacuate High-Value Assets, Destroy Illuminate Warp Ships and Repel Invasion Fleet missions always stay normal size.</p>
+<p><strong>Operation modifiers</strong> bring 31 of the game&#39;s mission modifiers into the war, including longer extraction, the Gloom, orbital cooldowns, Eagle rearm, ammunition, stims, intel and enemy surges. Each is off, on everywhere, or dynamic. Each war day a dynamic modifier may be in play, and then it appears on some front worlds and not others.</p></section>
 <p class="solo-note">Playing alone, you hold every role below at once. On a war server you see the parts your role allows.</p>
 <div class="role-switch" role="group" aria-label="Show the guide for">
   <span class="role-switch-label">Show the guide for</span>
@@ -32,10 +40,12 @@
   <button type="button" data-show="admin" aria-pressed="false">Admin</button>
 </div>
 <section class="role-section" data-role="player"><h2>As a Player</h2>
-<ul><li>Missions count once each, solo or in a squad. On a war server the squad leader&#39;s report counts the mission, and every squad member&#39;s kills and samples count.</li><li><strong>F6 &gt; War</strong> and the ship&#39;s terminal list your recent missions and what each did to the war.</li></ul>
-<ul><li>The <strong>War</strong> tab in F6 and on the ship&#39;s terminal shows each open Tactical Opportunity with its mission, enemy, reward and time left. On a war server each goal shows its progress and whether your squad has helped. Players whose squad helped earn medals.</li></ul>
+<ol><li>Pick a contested world on the galaxy map and play as usual. Your mission report moves the war when you return to your ship.</li><li>Check <strong>F6 &gt; War</strong> or the ship&#39;s terminal for your recent missions and what each did to the war.</li><li>On a war server, the squad leader&#39;s report counts the mission, and every squad member&#39;s kills and samples count.</li></ol>
+<ol start="4"><li>The <strong>War</strong> tab in F6 and on the ship&#39;s terminal shows each open Tactical Opportunity with its mission, enemy, reward and time left. On a war server each goal shows its progress and whether your squad has helped, and players whose squad helped earn medals.</li></ol>
 <ul><li>Your Personal Order appears in the game&#39;s order panel and in <strong>F6 &gt; Overview</strong>.</li></ul>
-<ul><li>When the server lets each squad&#39;s host choose, pick your mission size under <strong>War &gt; Mission size</strong> in F6 or on the ship&#39;s terminal. A squad plays its host&#39;s choice.</li></ul></section>
+<ul><li>When the server lets each squad&#39;s host choose, pick your mission size under <strong>War &gt; Mission size</strong> in F6 or on the ship&#39;s terminal. A squad plays its host&#39;s choice.</li></ul>
+<p>Tips:</p>
+<ul><li>Extraction matters. A mission where nobody reaches the Pelican counts for less, even with every objective done.</li><li>Higher difficulty moves the war further, but a failed mission can push it back. Pick the difficulty your squad can finish.</li><li>An invasion cannot take a world while a mission there is under way, which gives a squad a last chance to hold a defense near its end.</li></ul></section>
 <section class="role-section" data-role="highcommand"><h2>As High Command</h2>
 <ul><li><strong>High Command &gt; Post a Priority Operation</strong> posts one opportunity at a time: any mission, where it counts, how many wins and different squads it needs, 1 to 72 war hours, and medals within High Command&#39;s range.</li></ul>
 <ul><li><strong>High Command</strong> issues one Personal Order at a time, lasting 1 to 48 hours.</li></ul>
@@ -46,7 +56,7 @@
 <ul><li><strong>Rules &gt; Victory</strong> sets the Personal Order cycle (2 to 48 hours) and rewards, and issues orders for everyone.</li></ul>
 <ul><li><strong>Rules &gt; Larger Missions</strong> turns them off or on, or lets each squad&#39;s host choose, and sets the share of missions that are larger.</li></ul></section>
 <section class="role-section" data-role="admin"><h2>As an Admin</h2>
-<ul><li><strong>War Server window &gt; Settings &gt; Squads</strong> sets how the server scales mission impact when several squads play at once.</li></ul>
+<ul><li><strong>War Server window &gt; Settings &gt; Squads</strong> sets how the server scales mission impact when several squads play at once, so the war stays as hard as it was set.</li></ul>
 <ul><li><strong>Settings &gt; Larger Missions</strong> sets the server&#39;s mission size: off, on for every squad, or each squad&#39;s host chooses.</li></ul></section>
 <section class="role-section" data-role="solo"><h2>In single-player</h2>
 <p>All of this is yours. Personal Orders and Tactical Opportunities run for you alone, and you choose Larger Missions in <strong>Rules &gt; Larger Missions</strong>.</p></section>

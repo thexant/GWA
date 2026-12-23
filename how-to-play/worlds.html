@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b0b0c">
-<meta name="description" content="Cities, megacities and Megafactories as objectives, special environments on any world, and the Gloom, the Void and the Automaton Airspace spreading across the map.">
+<meta name="description" content="Cities, megacities and Megafactories that must be fought for one by one, special environments on any world, and the Gloom, the Void and the Automaton Airspace spreading across the map.">
 <title>Worlds and Map Zones - Galactic War Architect</title>
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/site.css">
@@ -21,7 +21,13 @@
 <main class="page">
 <p class="crumbs"><a href="index.html">How to play</a></p>
 <h1>Worlds and Map Zones</h1>
-<p class="lead">Cities, megacities and Megafactories as objectives, special environments on any world, and the Gloom, the Void and the Automaton Airspace spreading across the map. <a href="../features.html#worlds">What it does</a></p>
+<p class="lead">Cities, megacities and Megafactories that must be fought for one by one, special environments on any world, and the Gloom, the Void and the Automaton Airspace spreading across the map. <a href="../features.html#worlds">Feature overview</a></p>
+<section class="basics"><h2>How it works</h2>
+<p>A world&#39;s <strong>special environment</strong> decides what its missions look like: Hive World surfaces, Megafactory regions, city and megacity districts, a borrowed biome, or a celestial state. Changes to a world&#39;s environment load at the next login.</p>
+<p>With <strong>region objectives</strong> on, cities, megacities and factories are objectives inside their world. While one is contested, the world&#39;s liberation waits until enough missions are won in that region, and support fights there first. An invader attacking a defended world must take its regions one at a time before the world falls, so each city held buys time.</p>
+<p>With <strong>city razing</strong> on, an enemy can raze a city it has occupied for long enough, 48 war hours by default. When a razing starts, the city gets its own rescue order with a countdown, 48 war hours by default. Win its city objective or liberate the world before the countdown ends to save it. A razed city is removed along with its objective and income, and only a newly built city can take its place.</p>
+<p><strong>Map zones</strong> cover groups of worlds around a <strong>Source</strong> world. Tiers run by supply-line distance from the Source: <strong>Source</strong>, <strong>Heavy</strong>, <strong>Moderate</strong> and <strong>Light</strong>. Each tier carries the game&#39;s own mission penalties, such as a longer extraction, fewer reinforcements, slower Eagle rearm and less ammunition, and they grow heavier toward the Source.</p>
+<ul><li><strong>The Gloom</strong> belongs to the Terminids and <strong>the Void</strong> to the Illuminate. Entering needs a gateway, a Gloom Expedition Base or a Void Breach Anchor on a bordering Super Earth world, and entry rights from research or a personal upgrade. Worlds no gateway reaches are sealed. Players without entry rights can still deploy, but they take more damage and lose health over time.</li><li><strong>The Automaton Airspace</strong> grows from a Megafactory world, with a glowing red border on the map. Its worlds are sealed until a <strong>Foothold Offensive</strong> wins a foothold on its edge. Deeper tiers raise enemy resistance and construction, damage SEAF regiments and ships, and deny air support in missions.</li><li>Zones spread over time, stop at their caps, shrink as worlds are liberated, and collapse ring by ring when their Source falls. Missions in and around the Gloom and the Void recover zone samples, which pay for the research.</li></ul></section>
 <p class="solo-note">Playing alone, you hold every role below at once. On a war server you see the parts your role allows.</p>
 <div class="role-switch" role="group" aria-label="Show the guide for">
   <span class="role-switch-label">Show the guide for</span>
@@ -32,18 +38,21 @@
   <button type="button" data-show="admin" aria-pressed="false">Admin</button>
 </div>
 <section class="role-section" data-role="player"><h2>As a Player</h2>
-<ul><li>Missions in cities, megacities and factories count toward those regions. The companion&#39;s Planet page lists each world&#39;s regions by name.</li></ul>
-<ul><li><strong>F6 &gt; War</strong> and the ship&#39;s terminal show the zones, their tiers, sealed worlds and your entry rights.</li><li>In per-player entry mode, buy the zone upgrade with your own Forge Credits once its research is done.</li><li>On a war server, research, gateways and Foothold Offensives you buy become requests for High Command.</li></ul></section>
+<ul><li>Missions in cities, megacities and factories count toward those regions. The companion&#39;s Planet page lists each world&#39;s regions by name.</li><li>A point of interest&#39;s card on the game&#39;s map shows who holds it and what it does.</li></ul>
+<ul><li><strong>F6 &gt; War</strong> and the ship&#39;s terminal show the zones, their tiers, the sealed worlds and your entry rights.</li><li>In per-player entry mode, buy the zone upgrade with your own Forge Credits once its research is done.</li><li>On a war server, research, gateways and Foothold Offensives you buy become requests for High Command.</li></ul>
+<ul><li>A city under a razing order is the most urgent target on its world, because a razed city never comes back.</li></ul>
+<ul><li>Deploying into a zone without entry rights works, but each player without them takes twice the damage. Wait for the research, or buy the upgrade before you go in.</li><li>Liberating a Source world collapses its zone ring by ring, which lifts the penalties from the worlds around it.</li></ul>
+<ul><li>Each city you hold on an invaded world is one more region the enemy must take before the world falls.</li></ul></section>
 <section class="role-section" data-role="highcommand"><h2>As High Command</h2>
-<ul><li>Fund zone research (Science Points and zone samples) and buy gateways from <strong>F6 &gt; War</strong>.</li><li>Launch a <strong>Foothold Offensive</strong>: select a sealed Airspace world next to Super Earth on the Galaxy map, then press <strong>Launch a Foothold Offensive</strong>. The world opens for missions for 72 war hours, and liberating it in time places the foothold.</li></ul>
+<ul><li>Fund zone research with Science Points and zone samples, and buy gateways, from <strong>F6 &gt; War</strong>.</li><li>To open the Automaton Airspace, select a sealed Airspace world next to Super Earth on the Galaxy map, then press <strong>Launch a Foothold Offensive</strong>. The world opens for missions for 72 war hours, and liberating it in time places the foothold.</li></ul>
 <div class="web-tools"><ul><li>On the companion site, <strong>HQ &gt; Strategy</strong> researches zones and launches Foothold Offensives.</li></ul></div></section>
 <section class="role-section" data-role="gamemaster"><h2>As a Game Master</h2>
-<ul><li>The planet panel&#39;s <strong>Special environment</strong> section places and removes regions, sets biome, sky and celestial state, and restores a world&#39;s original setup. <strong>Galaxy &gt; Bulk tools</strong> sets conquest environments and region counts for the whole galaxy.</li><li><strong>Apply special-world changes</strong> (or Apply world changes) loads the new worlds.</li></ul>
+<ul><li>The planet panel&#39;s <strong>Special environment</strong> section places and removes regions, sets biome, sky and celestial state, and restores a world&#39;s original setup. <strong>Galaxy &gt; Bulk tools</strong> sets conquest environments and region counts for the whole galaxy.</li><li><strong>Apply special-world changes</strong> (or <strong>Apply world changes</strong>) loads the new worlds.</li></ul>
 <ul><li><strong>F6 &gt; Rules &gt; Objectives</strong> sets the mission counts and gates for region objectives.</li></ul>
 <ul><li><strong>F6 &gt; Rules &gt; City Razing</strong> sets the waits, chances, rescue time and which enemies may raze.</li></ul>
-<ul><li><strong>F6 &gt; War &gt; The Gloom, the Void and the Airspace</strong> places zones, grants entry, sets gateways and footholds, and launches or calls off Foothold Offensives free. <strong>Rules</strong> sets each kind&#39;s seeding, growth, caps, entry mode and effects.</li></ul></section>
+<ul><li><strong>F6 &gt; War &gt; The Gloom, the Void and the Airspace</strong> places zones, grants entry, sets gateways and footholds, and launches or calls off Foothold Offensives for free. <strong>Rules</strong> sets each kind&#39;s seeding, growth, caps, entry mode and effects.</li></ul></section>
 <section class="role-section" data-role="admin"><h2>As an Admin</h2>
-<ul><li>The <strong>War Server window &gt; Zones</strong> page has every zone rule, the research and sample totals, zones, gateways, footholds, offensives and per-player upgrades.</li></ul></section>
+<ul><li>The <strong>War Server window &gt; Zones</strong> page has every zone rule, the research and sample totals, the zones, gateways, footholds, offensives and per-player upgrades.</li></ul></section>
 <p class="role-empty" hidden>Nothing on this page is for that role. Choose a higher role to see more.</p>
 <nav class="pager"><a class="prev" href="factions.html">Factions and Diplomacy</a><a class="next" href="missions.html">Missions</a></nav>
 </main>

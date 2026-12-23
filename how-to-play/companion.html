@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b0b0c">
-<meta name="description" content="A live website of the war for a server&#39;s players, with the galaxy map, orders, the fleet, browser operations and staff tools.">
+<meta name="description" content="A live website of your server&#39;s war that works on phones, with the galaxy map, orders, the fleet, support requests, browser operations and command tools for staff.">
 <title>Companion Site - Galactic War Architect</title>
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/site.css">
@@ -21,7 +21,12 @@
 <main class="page">
 <p class="crumbs"><a href="index.html">How to play</a></p>
 <h1>Companion Site</h1>
-<p class="lead">A live website of the war for a server&#39;s players, with the galaxy map, orders, the fleet, browser operations and staff tools. <a href="../features.html#companion">What it does</a></p>
+<p class="lead">A live website of your server&#39;s war that works on phones, with the galaxy map, orders, the fleet, support requests, browser operations and command tools for staff. <a href="../features.html#companion">Feature overview</a></p>
+<section class="basics"><h2>How it works</h2>
+<p>The war server serves the site on its own port. Anyone with the link can view the map, orders, war, fleet and feed. Signing in with a code from the game ties the browser to your player, so you can command your ships, follow your requests and use the tools your role allows. The site never shows player names or SteamIDs, and squads and players appear only as counts.</p>
+<div class="table-wrap"><table><thead><tr><th>Tab</th><th>What it shows</th></tr></thead><tbody><tr><td>Map</td><td>The galaxy, with a card and a Planet page for every world</td></tr><tr><td>Orders</td><td>The orders under way</td></tr><tr><td>Feed</td><td>The war&#39;s developments</td></tr><tr><td>War</td><td>The DSS and its vote, opportunities, zones, sub-factions, regiments and bases</td></tr><tr><td>Fleet</td><td>Every ship in service, the charges in force, the drydocks and the memorial</td></tr><tr><td>Cmd</td><td>Your own ships&#39; orders, once signed in</td></tr><tr><td>Reqs</td><td>Support requests and their answers</td></tr><tr><td>Guide</td><td>How to play, for the features this server plays</td></tr></tbody></table></div>
+<p>More tabs appear when the server runs them: <strong>Ops</strong> for Web Operations, <strong>Life</strong> for The Frontier, and <strong>HQ</strong> for staff tools.</p>
+<p><strong>Web Operations</strong> are short browser operations on the same fronts the game offers missions on: Stratagem Relay, Signal Triangulation, Power Grid Restore, Orbital Fire Control, Supply Logistics, and faction or region operations such as Nest Containment, Fabricator Sabotage and Evacuation Corridor. A win moves the world like a mission of that difficulty, at a share the admin sets, and pays <strong>Liaison Credits</strong>. Liaison Credits buy Web Support over a front, or exchange for Forge Credits at 4 to 1 by default.</p></section>
 <p class="solo-note">Playing alone, you hold every role below at once. On a war server you see the parts your role allows.</p>
 <div class="role-switch" role="group" aria-label="Show the guide for">
   <span class="role-switch-label">Show the guide for</span>
@@ -33,9 +38,11 @@
 </div>
 <section class="role-section" data-role="player"><h2>As a Player</h2>
 <ol><li>In game, press <strong>Sign-in code</strong> in the server header of F6 or the ship&#39;s terminal, or <strong>Get a sign-in code</strong> in the Launcher.</li><li>On the site, press <strong>Sign in</strong> and enter the 6-character code within 10 minutes. The browser stays signed in for 30 days of use.</li><li>Use <strong>Cmd</strong> to commission, move, restock, fire, repaint and write lore for your ships. Each order is checked as it would be from the game.</li><li>Follow your requests on <strong>Reqs</strong>, and cancel any still waiting.</li></ol>
-<ul><li>On <strong>Ops</strong>, pick a front, an operation and a difficulty (Trivial, Easy or Medium), then play it in the browser in 5 to 15 minutes. Each operation has a <strong>How to play</strong> card. A loss risks that difficulty&#39;s failure effects.</li><li>Spend Liaison Credits on <strong>Web Support</strong> over a front, or exchange them for Forge Credits for your ships.</li></ul></section>
+<ol start="5"><li>On <strong>Ops</strong>, pick a front, an operation and a difficulty (Trivial, Easy or Medium), then play it in the browser in 5 to 15 minutes. Each operation has a <strong>How to play</strong> card. A loss risks that difficulty&#39;s failure effects.</li><li>Spend Liaison Credits on <strong>Web Support</strong> over a front, or exchange them for Forge Credits for your ships.</li></ol>
+<p>Tips:</p>
+<ul><li>Add the site to your phone&#39;s home screen to check the war between sessions.</li><li>The Map tab shows where ships, opportunities and Major Order targets are, which makes it a quick way to choose the next mission before you launch the game.</li></ul></section>
 <section class="role-section" data-role="highcommand"><h2>As High Command</h2>
-<ul><li><strong>Reqs</strong> lists every waiting request with who asked. <strong>Approve</strong> and <strong>Deny</strong> each ask first.</li></ul>
+<ul><li><strong>Reqs</strong> lists every waiting request with who asked. <strong>Approve</strong> and <strong>Deny</strong> each ask you to confirm.</li></ul>
 <div class="web-tools"><ul><li><strong>HQ</strong> holds High Command&#39;s tools: dispatches, orders, support, command and strategy. Each world&#39;s Planet page gets a <strong>High Command</strong> section with quick actions.</li></ul></div></section>
 <section class="role-section" data-role="gamemaster"><h2>As a Game Master</h2>
 <div class="web-tools"><ul><li><strong>HQ &gt; World</strong> and <strong>HQ &gt; War</strong>, and a <strong>Game Master</strong> section on each Planet page, edit the war from the browser without Game Master mode. Map edits reach players when world changes are applied.</li></ul></div></section>
@@ -43,7 +50,7 @@
 <ol><li>On <strong>War Server window &gt; Settings &gt; Companion site</strong>, tick <strong>Run the companion site</strong> and save.</li><li>Restart the server and forward the site&#39;s port (47822 by default) as well as the game port.</li><li>Press <strong>Copy the link</strong> and share it. F6&#39;s server header, the Launcher, the Discord bot and the invite message also carry it.</li></ol>
 <ul><li><strong>Public URL</strong> sets the address players open when a reverse proxy, tunnel or domain sits in front. Use an HTTPS address when players connect from outside your network.</li><li><strong>Let High Command and Game Masters use staff tools on the site</strong> turns on the HQ tab and the staff sections of Planet pages.</li><li><strong>Site code</strong> on the Players page makes a one-time sign-in code for any approved player, valid for 24 hours. <strong>Add web user</strong> adds someone without the game, who signs in with your codes.</li><li><strong>Web Operations on the companion site</strong> turns operations on and sets their war impact, Liaison Credit pay, Web Support time and prices, and the exchange rate.</li></ul></section>
 <p class="role-empty" hidden>Nothing on this page is for that role. Choose a higher role to see more.</p>
-<nav class="pager"><a class="prev" href="war-server.html">War Servers</a><span></span></nav>
+<nav class="pager"><a class="prev" href="war-server.html">War Servers</a><a class="next" href="frontier.html">The Frontier</a></nav>
 </main>
 <footer class="foot">
   <p>Galactic War Architect is a fan-made mod for HellForge. It is not made or endorsed by Arrowhead Game Studios or Sony Interactive Entertainment.</p>

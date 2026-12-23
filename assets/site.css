@@ -82,6 +82,8 @@ th { color: var(--dim); font-weight: 700; text-transform: uppercase; font-size: 
 .crumbs a { color: var(--dim); text-decoration: none; }
 .crumbs a:hover { color: var(--accent); }
 .solo-note { color: var(--dim); max-width: 46em; }
+.basics { max-width: 52em; margin: 22px 0 26px; padding: 0 0 18px; border-bottom: 1px solid var(--line); }
+.basics h2 { font-size: 1.05rem; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
 .role-switch { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 18px 0 8px; padding: 10px 12px; background: var(--panel); }
 .role-switch-label { color: var(--dim); font-size: .85rem; text-transform: uppercase; letter-spacing: .06em; margin-right: 8px; }
 .role-switch button { font: inherit; font-size: .9rem; color: var(--text); background: var(--raised); border: 1px solid var(--line); padding: 5px 12px; cursor: pointer; }

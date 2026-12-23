@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b0b0c">
-<meta name="description" content="Campaign slots, a five-step setup, seeds, generated maps, scenario files, the Campaign Manager, place names and other campaign-wide options.">
+<meta name="description" content="Keep as many wars as you like, set each one up in five steps or from a single seed, generate whole new galaxies, write scenarios, rename the stars, recolour SEAF and forge your own stratagems.">
 <title>Campaigns and Tools - Galactic War Architect</title>
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/site.css">
@@ -21,7 +21,14 @@
 <main class="page">
 <p class="crumbs"><a href="index.html">How to play</a></p>
 <h1>Campaigns and Tools</h1>
-<p class="lead">Campaign slots, a five-step setup, seeds, generated maps, scenario files, the Campaign Manager, place names and other campaign-wide options. <a href="../features.html#campaign-tools">What it does</a></p>
+<p class="lead">Keep as many wars as you like, set each one up in five steps or from a single seed, generate whole new galaxies, write scenarios, rename the stars, recolour SEAF and forge your own stratagems. <a href="../features.html#campaign-tools">Feature overview</a></p>
+<section class="basics"><h2>How it works</h2>
+<p>Each campaign is a separate save with its own war, history, rules and economy, and there is no limit on how many you keep. Switching campaigns loads the other war&#39;s map at the next login.</p>
+<p><strong>New campaign</strong> walks through five steps. Start from a <strong>Clean Slate</strong> (every world Super Earth&#39;s), the <strong>original war</strong>, <strong>random fronts</strong> dealt from a seed, a <strong>Colonization frontier</strong>, or a saved template. Then set the pacing, which enemies take part and how they behave, how the war is won, and extras such as faction arrivals and city razing. <strong>Estimate its duration</strong> plays the setup through with the war engine and tells you roughly how long it will last.</p>
+<p><strong>Generate map</strong> builds a new galaxy. Choose the planet count, how the worlds are spread, how dense the supply lines are, and whether to add points of interest, special regions, names and biomes. The generator always keeps the supply network in one connected group, and Super Earth can sit anywhere on it.</p>
+<p>The <strong>Stratagem Builder</strong> makes variants of the game&#39;s stratagems with their own uses and cooldowns. Up to four can be authorized as extra mission stratagems at a time.</p>
+<p><strong>Helldiver Identities</strong> give each life its own soldier, with a name, rank, statistics, honours and history, and an optional crew roster, solo or in a squad. On a war server the Game Master can leave the choice to each player, without rank bonuses.</p>
+<p>The <strong>Campaign Manager</strong> is a desktop window for campaigns while the game is closed. It creates them with the full setup form or from a seed, loads, imports, exports and deletes them, adjusts a campaign&#39;s economy, and then opens HellForge with your choice.</p></section>
 <p class="solo-note">Playing alone, you hold every role below at once. On a war server you see the parts your role allows.</p>
 <div class="role-switch" role="group" aria-label="Show the guide for">
   <span class="role-switch-label">Show the guide for</span>
@@ -35,9 +42,13 @@
 <ul><li>Rename places from the planet panel&#39;s <strong>Names</strong> section, or roll names for the whole galaxy in <strong>Galaxy &gt; Bulk tools</strong>.</li></ul>
 <ul><li>Authorize Stratagem Builder variants for the campaign in <strong>F6 &gt; Rules &gt; Stratagem Builder</strong>.</li></ul></section>
 <section class="role-section" data-role="admin"><h2>As an Admin</h2>
-<ul><li>On a war server, campaigns are made and switched on the <strong>War Server window &gt; Campaigns</strong> page. It opens the Campaign Manager on the server&#39;s own campaigns. Bring your own campaign by exporting it and importing it there.</li><li><strong>Start a new galaxy</strong> begins the next war on a new map and keeps every setting of the running one. Pick random fronts, a generated galaxy, a saved map, the original war or a blank galaxy, and choose whether Outfits, web users, player wallets and personal ships carry over. The finished war is kept as its own campaign. The window asks for the campaign&#39;s name typed back before it starts.</li></ul></section>
+<ul><li>On a war server, campaigns are made and switched on the <strong>War Server window &gt; Campaigns</strong> page. It opens the Campaign Manager on the server&#39;s own campaigns. To bring your own campaign, export it and import it there.</li><li><strong>Start a new galaxy</strong> begins the next war on a new map and keeps every setting of the running one. Pick random fronts, a generated galaxy, a saved map, the original war or a blank galaxy, and choose whether Outfits, web users, player wallets and personal ships carry over. The finished war is kept as its own campaign. The window asks for the campaign&#39;s name typed back before it starts.</li></ul>
+<p>Tips:</p>
+<ul><li>A new galaxy keeps the server&#39;s rules, so a group that liked how one war played can run the next one the same way on a fresh map.</li></ul></section>
 <section class="role-section" data-role="solo"><h2>In single-player</h2>
-<ol><li>Create campaigns in <strong>F6 &gt; Campaign</strong> or in the Campaign Manager (<code>&lt;HellForge&gt;\director-manager\DirectorCampaignManager.exe</code>).</li><li>Switch between them in <strong>F6 &gt; Campaign</strong>, or choose one in the Campaign Manager before you launch so its worlds load at the first login.</li><li>Export a campaign to share it. To import one, put its file in <code>userdata\director\imports</code>. An import never overwrites an existing campaign.</li><li>Helldiver Identities, SEAF Uniforms and the Stratagem Builder are under <strong>F6 &gt; Rules</strong>.</li></ol></section>
+<ol><li>Create campaigns in <strong>F6 &gt; Campaign</strong> or in the Campaign Manager (<code>&lt;HellForge&gt;\director-manager\DirectorCampaignManager.exe</code>).</li><li>Before you create it, press <strong>Estimate its duration</strong> to check the war fits the time you have.</li><li>Switch between campaigns in <strong>F6 &gt; Campaign</strong>, or choose one in the Campaign Manager before you launch so its worlds load at the first login.</li><li>Export a campaign to share it. To import one, put its file in <code>userdata\director\imports</code>. An import never overwrites an existing campaign.</li><li>Helldiver Identities, SEAF Uniforms and the Stratagem Builder are under <strong>F6 &gt; Rules</strong>.</li></ol>
+<p>Tips:</p>
+<ul><li>Two players who enter the same seed get the same campaign, which makes a seed an easy way to race a friend through the same war.</li><li>Save a setup you like as a template, then start every new campaign from it.</li></ul></section>
 <p class="role-empty" hidden>Nothing on this page is for that role. Choose a higher role to see more.</p>
 <nav class="pager"><a class="prev" href="victory.html">Victory and Objectives</a><a class="next" href="war-server.html">War Servers</a></nav>
 </main>

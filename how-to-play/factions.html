@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b0b0c">
-<meta name="description" content="Enemies with their own strategies, special forces that move between worlds, mixed-faction battlefields, new arrivals and shifting alliances.">
+<meta name="description" content="Enemies that set their own goals and change their mood over time, special forces that move between worlds, battlefields shared by two enemies at once, surprise arrivals, and alliances that form and break.">
 <title>Factions and Diplomacy - Galactic War Architect</title>
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/site.css">
@@ -21,7 +21,14 @@
 <main class="page">
 <p class="crumbs"><a href="index.html">How to play</a></p>
 <h1>Factions and Diplomacy</h1>
-<p class="lead">Enemies with their own strategies, special forces that move between worlds, mixed-faction battlefields, new arrivals and shifting alliances. <a href="../features.html#factions">What it does</a></p>
+<p class="lead">Enemies that set their own goals and change their mood over time, special forces that move between worlds, battlefields shared by two enemies at once, surprise arrivals, and alliances that form and break. <a href="../features.html#factions">Feature overview</a></p>
+<section class="basics"><h2>How it works</h2>
+<p>Each enemy world can hold special forces, and missions there use them. The planet details in F6 and on the companion&#39;s Planet page list the forces on a world, the forces attacking it and any forces held there. With <strong>sub-faction movement</strong> on, those forces move between linked worlds of the same faction on their own. The war feed reports a move on your front, and War Developments lists every one.</p>
+<p><strong>Faction priorities</strong> are the goals each enemy is pursuing, such as a world it wants to take or a holding it means to protect. An enemy keeps up to four, reviews them as the war changes, and leans its attacks and defenses toward them. They stay hidden until War Intel reveals them. High Command can order an Intel Order, which asks players for samples from that enemy&#39;s worlds, or use the Recon Sweep ability from <a href="../how-to-play/high-command.html">High Command Clearance</a>.</p>
+<p><strong>Faction emergence</strong> brings an enemy into the war later. You choose its forces, how many worlds it takes and a window of time, and it arrives at a random moment inside that window. A campaign can start with that enemy absent, so its arrival opens a new front.</p>
+<p>With <strong>dynamic behaviour</strong> on, an enemy&#39;s aggression and defense change over time. It can swing at random, drift slowly, or move through phases: Defensive, Balanced, Aggressive and All-Out Offensive, each lasting a stretch of war hours. An All-Out Offensive also lets the enemy run extra attacks at once, and War Developments announces it.</p>
+<p><strong>Multi-faction missions</strong> happen on worlds where two enemies are at war. Patrols come from both factions, and each one calls its own reinforcements: Terminid bug breaches, Automaton dropships or Illuminate warp ships. A patrol that spots a helldiver calls its own faction&#39;s reinforcements, so a squad can face both enemies at once.</p>
+<p><strong>Diplomacy</strong> tracks a relation between every pair of factions, from Hostile to Trusted. Attacks and captures sour it, while shared enemies and kept agreements improve it. Factions on good terms sign an <strong>alliance</strong>, under which they stop attacking each other, favour common enemies, send help and strike back when an ally loses a world, or a <strong>non-aggression pact</strong>, which only stops the attacks between them. Agreements expire after a time and may be renewed, and with betrayals allowed a faction can break one early. Enemies can also ask Super Earth for an agreement, and High Command answers.</p></section>
 <p class="solo-note">Playing alone, you hold every role below at once. On a war server you see the parts your role allows.</p>
 <div class="role-switch" role="group" aria-label="Show the guide for">
   <span class="role-switch-label">Show the guide for</span>
@@ -32,13 +39,16 @@
   <button type="button" data-show="admin" aria-pressed="false">Admin</button>
 </div>
 <section class="role-section" data-role="player"><h2>As a Player</h2>
-<ul><li>The planet details in F6 and on the companion&#39;s Planet page list the forces on a world, the forces attacking it and any garrisoned forces.</li><li>The companion&#39;s <strong>War</strong> tab shows the enemy sub-factions in play.</li></ul></section>
+<ul><li>Check a world&#39;s forces before you deploy. The planet details in F6 and the companion&#39;s Planet page list the forces on a world, the forces attacking it and any garrisoned forces.</li><li>The companion&#39;s <strong>War</strong> tab shows the enemy sub-factions in play.</li><li>Follow War Developments for force movements, new arrivals and diplomatic news on your front.</li></ul></section>
 <section class="role-section" data-role="highcommand"><h2>As High Command</h2>
-<ul><li>Order War Intel from the <strong>Intel</strong> section of <strong>F6 &gt; War</strong>: a samples order whose success reveals one of an enemy&#39;s priorities.</li></ul>
-<ul><li><strong>F6 &gt; War &gt; Diplomacy</strong> answers enemies&#39; requests to Super Earth, proposes and ends agreements, and requests joint offensives from allies.</li></ul></section>
+<ul><li>Order War Intel from the <strong>Intel</strong> section of <strong>F6 &gt; War</strong>. It posts a samples order, and its success reveals one of that enemy&#39;s priorities.</li></ul>
+<ul><li><strong>F6 &gt; War &gt; Diplomacy</strong> answers enemies&#39; requests to Super Earth, proposes and ends agreements, and requests joint offensives from allies. A joint offensive makes the ally attack a chosen enemy sooner for 12 war hours.</li></ul>
+<p>Tips:</p>
+<ul><li>An enemy that has revealed a goal is easier to block. Send SEAF or the DSS to the world it is after before the attack starts.</li></ul>
+<ul><li>An alliance with one enemy turns its attention to the others. Use it to take pressure off a front that is about to break.</li></ul></section>
 <section class="role-section" data-role="gamemaster"><h2>As a Game Master</h2>
-<ul><li><strong>Ownership and forces</strong> in the planet panel sets a world&#39;s special forces without resetting its liberation, and pins a force to its world.</li><li><strong>F6 &gt; Rules &gt; Factions</strong> holds each enemy&#39;s behaviour, force distribution, sub-faction movement, faction priorities and diplomacy rules.</li><li><strong>Rules &gt; Factions &gt; [enemy] &gt; Randomized appearance</strong> schedules arrivals and reinforcements. The planet panel&#39;s <strong>Contenders and mission mix</strong> adds or removes a third faction on a battle and sets a world&#39;s mix.</li></ul>
-<ul><li><strong>Rules &gt; Factions &gt; Dynamic faction behaviour</strong> sets each enemy&#39;s mode and ranges, forces a phase or pins its values.</li></ul></section>
+<ul><li><strong>Ownership and forces</strong> in the planet panel sets a world&#39;s special forces without resetting its liberation, and pins a force to its world so it cannot move.</li><li><strong>F6 &gt; Rules &gt; Factions</strong> holds each enemy&#39;s behaviour, force distribution, sub-faction movement, faction priorities and diplomacy rules.</li><li><strong>Rules &gt; Factions &gt; [enemy] &gt; Randomized appearance</strong> schedules arrivals and reinforcements. The planet panel&#39;s <strong>Contenders and mission mix</strong> adds or removes a third faction on a battle and sets a world&#39;s mix.</li></ul>
+<ul><li><strong>Rules &gt; Factions &gt; Dynamic faction behaviour</strong> sets each enemy&#39;s mode and ranges, forces a phase for a set time or until released, and pins its values.</li></ul></section>
 <section class="role-section" data-role="solo"><h2>In single-player</h2>
 <p>You answer diplomacy yourself, and every faction rule is yours to set in <strong>F6 &gt; Rules &gt; Factions</strong>.</p></section>
 <p class="role-empty" hidden>Nothing on this page is for that role. Choose a higher role to see more.</p>
