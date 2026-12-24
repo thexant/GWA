@@ -23,55 +23,57 @@
 <p class="lead">Galactic War Architect runs on HellForge 0.5.0-beta. Install HellForge first and start the game through it once, so it can set up its folders, then add the Architect. Players need the Windows or Linux package. A group that wants a shared war also needs one war server, on a PC or an Android phone.</p>
 
 <!--
-  Download links: replace href="#" with the file's address, then remove " soon" from the class and
-  aria-disabled="true", and change "Coming Soon" to "Download". Example:
-  <a class="download" href="https://example.com/galactic-war-architect-win-x64.zip">Download</a>
+  Download links open the newest GitHub release. site.js points each at its own file: data-file is that file's name with
+  * for the version. Nothing here changes with a release.
 -->
 <div class="downloads">
   <section class="download-card">
     <h3>Windows</h3>
-    <p>The mod, the Campaign Manager for setting up wars and the Architect Launcher for joining war servers, with a double-click installer.</p>
-    <a class="download soon" href="#" aria-disabled="true">Coming Soon</a>
+    <p>The mod, the Campaign Manager for setting up wars and the Architect Launcher for joining war servers, in one installer.</p>
+    <a class="download" href="https://github.com/thexant/GWA/releases/latest" data-file="Galactic-War-Architect-Setup-*.exe">Download</a>
   </section>
   <section class="download-card">
     <h3>Linux</h3>
-    <p>The same release for HellForge running under Proton, with an install script that finds HellForge or takes its path.</p>
-    <a class="download soon" href="#" aria-disabled="true">Coming Soon</a>
+    <p>The same release for HellForge running under Proton, with an installer that finds HellForge in its Proton prefix.</p>
+    <a class="download" href="https://github.com/thexant/GWA/releases/latest" data-file="Galactic-War-Architect-*-linux-x64.zip">Download</a>
   </section>
   <section class="download-card">
     <h3>War Server</h3>
     <p>Runs one war for your whole group on an always-on PC. It needs no game, HellForge or .NET on that machine, and serves the companion website too.</p>
-    <a class="download soon" href="#" aria-disabled="true">Coming Soon</a>
+    <a class="download" href="https://github.com/thexant/GWA/releases/latest" data-file="galactic-war-director-server-*-win-x64.zip">Windows</a>
+    <a class="download" href="https://github.com/thexant/GWA/releases/latest" data-file="galactic-war-director-server-*-linux-x64.zip">Linux</a>
   </section>
   <section class="download-card">
     <h3>Android War Server</h3>
     <p>The same war server as an app for an Android phone or tablet, with the full server window. It runs in the background with a notification.</p>
-    <a class="download soon" href="#" aria-disabled="true">Coming Soon</a>
+    <a class="download" href="https://github.com/thexant/GWA/releases/latest" data-file="galactic-war-director-server-*-android.apk">Download</a>
   </section>
   <section class="download-card">
-    <h3>Updater</h3>
-    <p>Keeps the Architect up to date from your server's update feed, and installs the mods your war server plays with, in its load order.</p>
-    <a class="download soon" href="#" aria-disabled="true">Coming Soon</a>
+    <h3>Client files</h3>
+    <p>Only for an Android War Server that hands out updates to its players. Everyone else gets these files from the installer and the Launcher.</p>
+    <a class="download" href="https://github.com/thexant/GWA/releases/latest" data-file="galactic-war-architect-client-*.zip">Download</a>
   </section>
 </div>
+<p class="release-note"><span id="release-version"></span><a href="https://github.com/thexant/GWA/releases">All releases and notes</a> · <a href="https://github.com/thexant/GWA/releases/latest" data-file="Galactic-War-Architect-*-source.zip">Source code</a> (GPL-3.0)</p>
 
 <div class="prose">
 <h2>Windows</h2>
 <ol class="steps">
   <li>Close HellForge and the game.</li>
-  <li>Unpack the Windows ZIP anywhere and double-click <code>Install.bat</code>. It finds HellForge in its usual folder, or asks you for its path.</li>
-  <li>The installer backs up every file it replaces before it changes anything, and rolls back if the installation fails.</li>
-  <li>Start HellForge and play as usual. Aboard your Super Destroyer, press <strong>F6</strong> to open the Architect, or use the Galactic Campaign on the ship's terminal.</li>
+  <li>Start the installer you downloaded. It finds HellForge in its usual folder, or lets you choose the folder.</li>
+  <li>Press <strong>Install</strong>. The installer backs up every file it replaces, and puts them back if anything goes wrong.</li>
+  <li>Press <strong>Open the Launcher</strong> and start the game from there. Aboard your Super Destroyer, press <strong>F6</strong> to open the Architect, or use the Galactic Campaign on the ship's terminal.</li>
 </ol>
-<p>To set up a war before you launch, open the <strong>Campaign Manager</strong> (<code>&lt;HellForge&gt;\director-manager\DirectorCampaignManager.exe</code>). Create a campaign with the full setup form or from a seed, or load one you already have, then press <strong>Open HellForge</strong>. The campaign's worlds load at your first login.</p>
+<p>The installer is not signed with a Windows certificate yet, so Windows may show a warning before it starts. Choose <strong>More info</strong>, then <strong>Run anyway</strong>.</p>
+<p>To set up a war before you launch, open the <strong>Campaign Manager</strong> (<code>&lt;HellForge&gt;\director-manager\DirectorCampaignManager.exe</code>). Create a campaign with the full setup form or from a seed, or load one you already have, then press <strong>Launch game</strong>. The campaign's worlds load at your first login.</p>
 
 <h2>Linux</h2>
 <ol class="steps">
   <li>Close HellForge and the game.</li>
-  <li>Unpack the Linux ZIP and run <code>bash install.sh</code> in a terminal in that folder.</li>
-  <li>Add <code>--hellforge '/path/to/HellForge'</code> if HellForge is in a custom Proton prefix.</li>
+  <li>Unpack the Linux ZIP and run <code>bash install.sh</code> in a terminal in that folder. The installer's window opens.</li>
+  <li>Press <strong>Install</strong>, then <strong>Open the Launcher</strong>.</li>
 </ol>
-<p>The package includes the Campaign Manager and the Architect Launcher, and its README covers rollback.</p>
+<p>On a machine without a desktop, <code>bash install.sh --console</code> installs in the terminal. Add <code>--hellforge '/path/to/HellForge'</code> for a custom Proton prefix.</p>
 
 <h2>Joining a war server</h2>
 <ol class="steps">
@@ -79,23 +81,25 @@
   <li>Copy the invite your server's admin sent you. It starts with <code>gwd://</code>.</li>
   <li>Press <strong>Add a war server</strong>, then <strong>Paste invite</strong>, then <strong>Add</strong>.</li>
   <li>Press <strong>Test connection</strong> to register. Some servers then wait for the admin to approve you.</li>
-  <li>Press <strong>Launch HellForge connected to</strong> the server.</li>
+  <li>Press <strong>Launch connected to</strong> the server. The game starts with your HellForge profile, mods and settings.</li>
 </ol>
 <p>The server can be a Windows or Linux PC or an Android phone. Joining works the same way for all of them.</p>
 <p>Your own campaign stays as it was. <strong>Launch with my own campaign</strong> in the Launcher returns to it. See <a href="how-to-play/war-server.html">War Servers</a> for hosting one.</p>
 
 <h2>Updates</h2>
-<p>Unpack the updater once and open <code>updater.json</code>. Set <code>feedUrl</code> to the address your server's host gave you, and set <code>hellforge</code> if HellForge is not in its usual folder.</p>
+<p>The Architect Launcher keeps you up to date. There is no separate updater to run.</p>
 <ul>
-  <li><strong>Update.bat</strong> (Linux: <code>bash update.sh</code>) checks for a new release, verifies it and installs it. Your campaigns are backed up first. Close HellForge and the game before you run it.</li>
-  <li><strong>Update-Mods.bat</strong> (Linux: <code>bash update-mods.sh</code>) installs the mods a war server plays with, in the server's load order. Mods you added yourself are left in place.</li>
-  <li>Add <code>-Check</code> to see whether an update is waiting, or <code>-Yes</code> to install without being asked.</li>
+  <li><strong>On a war server</strong>, the Launcher asks the server before every launch. If the server hands out its version of the Architect, the Launcher installs it and carries on with the launch.</li>
+  <li><strong>Mod packs</strong> work the same way. The Launcher shows what is new, changed or removed and asks you first. It then sets the load order the server uses.</li>
+  <li><strong>Your own mods</strong> are kept apart and come back when you play your own campaign. Every server keeps its own mods.</li>
+  <li><strong>On your own campaign</strong>, the Launcher tells you when a new version is out and installs it when you press <strong>Update</strong>. Your campaigns stay.</li>
 </ul>
+<p>Some servers do not hand out updates or mods. Their admin tells you which version and mods you need.</p>
 
 <h2>Turning it off or uninstalling</h2>
 <ul>
   <li>Switch the mod off on HellForge's <strong>Mods</strong> page to play HellForge's own war. Your campaigns stay where they are.</li>
-  <li>To remove the Architect, run <code>Uninstall.bat</code> from the release ZIP, or <code>bash install.sh --uninstall</code> on Linux. It puts back HellForge's own backend and deletes the Architect's files, campaigns included. Other mods and your profiles stay.</li>
+  <li>To remove the Architect, start the installer again and press <strong>Uninstall</strong>. It lists what it deletes and asks first. It puts back HellForge's own backend and deletes the Architect's files, campaigns included. Other mods and your profiles stay.</li>
 </ul>
 </div>
 </main>

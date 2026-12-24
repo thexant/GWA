@@ -32,3 +32,22 @@
   }
   apply(saved);
 })();
+
+// Install: each download button goes straight to its file in the newest release. Without an answer from GitHub the
+// buttons keep opening the release's page.
+(async () => {
+  const links = document.querySelectorAll("a[data-file]");
+  if (links.length === 0) return;
+  try {
+    const answer = await fetch("https://api.github.com/repos/thexant/GWA/releases/latest");
+    if (!answer.ok) return;
+    const release = await answer.json();
+    for (const link of links) {
+      const [start, end] = link.dataset.file.split("*");
+      const file = release.assets.find((a) => a.name.startsWith(start) && a.name.endsWith(end) && /^[0-9.]+$/.test(a.name.slice(start.length, a.name.length - end.length)));
+      if (file) link.href = file.browser_download_url;
+    }
+    const version = document.getElementById("release-version");
+    if (version) version.textContent = `Version ${release.tag_name.replace(/^v/, "")} · `;
+  } catch { /* offline or blocked: the release's page */ }
+})();
