@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0b0c">
+<meta name="description" content="Build a galaxy for Galactic War Architect in your browser: planets, cities, special surfaces, supply lines, points of interest and zones.">
+<title>Map Creator - Galactic War Architect</title>
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+<link rel="stylesheet" href="../assets/tools/tools.css">
+<script src="../assets/tools/catalog.js" defer></script>
+<script src="../assets/tools/core.js" defer></script>
+<script src="../assets/tools/galaxy.js" defer></script>
+<script src="../assets/tools/ui.js" defer></script>
+<script src="../assets/tools/mapedit.js" defer></script>
+<script src="../assets/tools/start.js" defer></script>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-main">
+    <a class="brand" href="../index.html">Galactic War Architect</a>
+    <nav class="nav"><a href="../index.html">Overview</a><a href="../features.html">Features</a><a href="../how-to-play/index.html">How to play</a><a href="../tools/index.html" aria-current="page">Tools</a><a href="../install.html">Install</a></nav>
+  </div>
+  <div class="hazard" aria-hidden="true"></div>
+</header>
+<main class="page wide">
+<p class="crumbs"><a href="index.html">Tools</a></p>
+<h1>Map Creator</h1>
+<p class="lead">Build your own galaxy. Move, add, remove and rename planets, place cities and Megafactories, change surfaces and skies, draw supply lines, and set up points of interest and zones. A map leaves out who holds each planet and the war's settings, so you can use it with any campaign.</p>
+<div class="tool" data-tool="map"><noscript>This tool needs JavaScript.</noscript></div>
+<section class="where">
+  <h2>Where this file goes</h2>
+  <ol>
+    <li>Put the file in <code>userdata\director\imports\maps</code> in your HellForge folder.</li>
+    <li>In the game, open <strong>F6 &gt; Campaign &gt; Maps</strong> and import it. It is then saved with your maps.</li>
+    <li>Apply it to the campaign you are playing, or pick it as the map of a new campaign.</li>
+  </ol>
+  <p>To start from a map you already have, export it on the same page and open the file from <code>exports\maps</code> here. You can also open a campaign file, and the tool takes its map. The <a href="scenario.html">Scenario Creator</a> can take the map you have open here and add a war to it.</p>
+  <p class="note">Your work stays in this browser until you press New. Nothing is uploaded.</p>
+</section>
+</main>
+<footer class="foot">
+  <p>Galactic War Architect is a fan-made mod for HellForge. It is not made or endorsed by Arrowhead Game Studios or Sony Interactive Entertainment.</p>
+</footer>
+</body>
+</html>

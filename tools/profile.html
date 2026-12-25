@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0b0c">
+<meta name="description" content="Design how an enemy fights over time in Galactic War Architect: stages, doctrines, postures and triggers.">
+<title>Behaviour Profile Creator - Galactic War Architect</title>
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+<link rel="stylesheet" href="../assets/tools/tools.css">
+<script src="../assets/tools/catalog.js" defer></script>
+<script src="../assets/tools/core.js" defer></script>
+<script src="../assets/tools/ui.js" defer></script>
+<script src="../assets/tools/profile.js" defer></script>
+<script src="../assets/tools/start.js" defer></script>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-main">
+    <a class="brand" href="../index.html">Galactic War Architect</a>
+    <nav class="nav"><a href="../index.html">Overview</a><a href="../features.html">Features</a><a href="../how-to-play/index.html">How to play</a><a href="../tools/index.html" aria-current="page">Tools</a><a href="../install.html">Install</a></nav>
+  </div>
+  <div class="hazard" aria-hidden="true"></div>
+</header>
+<main class="page wide">
+<p class="crumbs"><a href="index.html">Tools</a></p>
+<h1>Behaviour Profile Creator</h1>
+<p class="lead">A behaviour profile is a chain of stages an enemy faction moves through. Each stage has a doctrine, a posture and a length, and triggers can end it early when the war turns. Write new profiles, change the built-in ones, or tune the doctrines.</p>
+<div class="tool" data-tool="profile"><noscript>This tool needs JavaScript.</noscript></div>
+<section class="where">
+  <h2>Where this file goes</h2>
+  <ol>
+    <li>If you already have a <code>strategies.json</code>, open it here first and add to it. The new file replaces the old one.</li>
+    <li>Put the file in <code>userdata\director</code> in your HellForge folder and keep its name.</li>
+    <li>Restart the game. On a war server, put it in the <code>data</code> folder inside the server's own folder and restart the server.</li>
+  </ol>
+  <p>The game writes <code>override ... applied</code> with the file's path in its log when it has read the file, or the reason it was ignored.</p>
+  <p>To use a profile, open <strong>F6 &gt; Rules &gt; Factions</strong>, choose the faction and its <strong>Dynamic behaviour</strong>, set <strong>Mode</strong> to Behavioural profile and pick the profile. The <a href="scenario.html">Scenario Creator</a> can also put the profiles you have here into a scenario, so other players need no extra file.</p>
+  <p class="note">Your work stays in this browser until you press New. Nothing is uploaded.</p>
+</section>
+</main>
+<footer class="foot">
+  <p>Galactic War Architect is a fan-made mod for HellForge. It is not made or endorsed by Arrowhead Game Studios or Sony Interactive Entertainment.</p>
+</footer>
+</body>
+</html>
