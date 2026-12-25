@@ -29,9 +29,13 @@
       let doc = null;
       if (kept) { try { doc = this.def.revive ? this.def.revive(kept.doc) : kept.doc; } catch { doc = null; } }
       this.name = kept && kept.name ? kept.name : this.def.file;
-      this.restored = !!doc;
+      // A preset nobody has edited yet is kept for the next visit, but it is no work to lose.
+      this.begun = doc && kept.begun ? kept.begun : null;
+      this.restored = !!doc && !this.begun;
+      this.choosing = !doc && !!this.def.presets;
       this.history = new GWA.History(doc || this.def.blank());
       this.build();
+      if (this.begun && this.def.begun) this.def.begun(this.begun, this);
       document.addEventListener("pointerdown", () => { this.pressed = true; }, true);
       for (const end of ["pointerup", "pointercancel"]) document.addEventListener(end, () => { this.pressed = false; if (this.waiting) this.later(); }, true);
       document.addEventListener("keydown", (e) => this.shortcut(e));
@@ -52,9 +56,11 @@
         button("New", () => this.fresh()), button("Open file", () => this.input.click()), this.undoButton, this.redoButton, h("span.grow"), this.status,
         h("span.file", {}, this.nameInput, this.def.fixed ? null : h("span", {}, ".json")), button("Download", () => this.download(), ".primary"), this.input);
       this.message = h("div.tool-message", { hidden: true, role: "status" });
+      this.starts = h("section.starts", { "aria-label": "Start from", hidden: true });
       this.body = h("div.tool-body");
       this.list = h("section.problems", { "aria-label": "Problems", tabindex: -1 });
-      this.host.replaceChildren(this.bar, this.message, this.body, this.list);
+      this.host.replaceChildren(this.bar, this.message, this.starts, this.body, this.list);
+      this.renderStarts();
       this.host.addEventListener("dragover", (e) => { if ([...e.dataTransfer.types].includes("Files")) e.preventDefault(); });
       this.host.addEventListener("drop", (e) => { const f = e.dataTransfer.files[0]; if (f) { e.preventDefault(); this.read(f); } });
       if (this.restored) this.say("Your work from last time is still here. New starts over.");
@@ -119,8 +125,8 @@
     keepSoon() { clearTimeout(this.saving); this.saving = setTimeout(() => this.keep(), 400); }
     keep() {
       clearTimeout(this.saving);
-      if (!this.history.past.length && !this.history.future.length && !this.restored && !this.opened) return;
-      GWA.store.set(this.id, GWA.json.write({ name: this.name, doc: this.doc }));
+      if (!this.history.past.length && !this.history.future.length && !this.restored && !this.opened && !this.begun) return;
+      GWA.store.set(this.id, GWA.json.write({ name: this.name, begun: this.begun && !this.changed ? this.begun : undefined, doc: this.doc }));
     }
 
     undo() { if (this.history.undo()) { this.keepSoon(); this.later(); } }
@@ -136,14 +142,33 @@
     replace(doc, name, opened) {
       this.history.reset(doc);
       this.view = {};
-      this.opened = opened; this.restored = false;
+      this.opened = opened; this.restored = false; this.begun = null;
+      this.choosing = false; this.renderStarts();
       if (name) { this.name = name; if (!this.def.fixed) this.nameInput.value = name; }
       this.keepSoon();
       this.render();
     }
+    get changed() { return !!(this.history.past.length || this.history.future.length || this.opened || this.restored); }
+    mayLose() { return !this.changed || root.confirm("Start over? The work on this page is lost unless you downloaded it."); }
+
+    // What a new document can start from, for a tool with presets: { id, label, help, make }.
+    renderStarts() {
+      this.starts.hidden = !this.choosing;
+      if (!this.choosing) { this.starts.replaceChildren(); return; }
+      this.starts.replaceChildren(h("div.item-head", {}, h("h2", {}, "Start from"), h("button", { type: "button", onclick: () => { this.choosing = false; this.renderStarts(); } }, "Close")),
+        h("div.start-list", {}, this.def.presets.map((p) => h("button.start", { type: "button", onclick: () => this.begin(p) }, h("strong", {}, p.label), h("span.size", {}, this.def.size(p.make())), h("span.about", {}, p.help)))));
+    }
+    begin(preset) {
+      if (!this.mayLose()) return;
+      this.message.hidden = true;
+      if (this.def.begun) this.def.begun(preset.id, this);
+      this.replace(preset.make(), this.def.file, false);
+      this.begun = preset.id;
+      this.keep();
+    }
     fresh() {
-      const changed = this.history.past.length || this.opened || this.restored;
-      if (changed && !root.confirm("Start over? The work on this page is lost unless you downloaded it.")) return;
+      if (this.def.presets) { this.choosing = !this.choosing; this.renderStarts(); if (this.choosing) this.starts.scrollIntoView({ block: "nearest" }); return; }
+      if (!this.mayLose()) return;
       this.message.hidden = true;
       this.replace(this.def.blank(), this.def.file, false);
       GWA.store.remove(this.id);

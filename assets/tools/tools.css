@@ -30,6 +30,13 @@
 .tool-message { display: flex; justify-content: space-between; align-items: start; gap: 12px; padding: 9px 12px; background: var(--raised); border-left: 3px solid var(--accent); }
 .tool-message.bad { border-left-color: #ff6b5f; }
 .tool-message button { border: 0; background: none; padding: 0 4px; }
+.starts { margin-top: 16px; padding: 14px 16px 16px; background: var(--panel); scroll-margin-top: 130px; }
+.starts h2 { flex: 1; margin: 0; }
+.start-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+.tool .start { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; padding: 12px 14px; text-align: left; border-left: 3px solid var(--line); }
+.tool .start:hover { border-left-color: var(--accent); }
+.start .size { color: var(--accent); font-size: .88rem; }
+.start .about { color: var(--dim); font-size: .9rem; line-height: 1.4; }
 .tool-body { padding-top: 16px; }
 .problems { margin-top: 22px; padding: 14px 16px 6px; background: var(--panel); outline: none; scroll-margin-top: 130px; }
 .problems p { color: var(--dim); }

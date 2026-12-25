@@ -124,7 +124,8 @@
     let i = G.ADDED_MIN;
     while (i <= G.ADDED_MAX && G.added(m, i)) i++;
     if (i > G.ADDED_MAX) return null;
-    const near = G.nearest(m, x, y, (p) => !p.added) || BASE.get(1);
+    // Its sector and look come from the original planet closest to it, on the map or not: a blank map keeps its sectors.
+    const near = G.all(m).filter((p) => !p.added).reduce((a, b) => Math.hypot(b.x - x, b.y - y) < Math.hypot(a.x - x, a.y - y) ? b : a);
     const taken = m.galaxy.added.map((a) => a.name.toLowerCase());
     let n = 1;
     while (taken.includes(`new planet ${n}`)) n++;
@@ -191,6 +192,11 @@
     return true;
   };
 
+  G.clearRegions = (m) => {
+    for (const p of G.all(m)) if (!p.removed && p.i !== G.EARTH && G.env(m, p.i).surface !== "native" && G.regions(m, p.i).length) G.setEnv(m, p.i, (e) => { e.regions = []; });
+    drop(m.names.regions, (r) => r.planet !== G.EARTH);
+  };
+
   // ---- supply lines
 
   const key = (a, b) => a < b ? `${a}-${b}` : `${b}-${a}`;
@@ -214,6 +220,35 @@
     for (const [, a, b] of pairs) if (find(a) !== find(b)) { up.set(find(a), find(b)); links.push([a, b]); }
     cached = { key: stamp, links };
     return links;
+  };
+  // A network for a map cut out of the original one: the original lines that are left, then the shortest lines that cross
+  // no other and pass no planet, until every planet is connected, has two ways out and the map is as dense as the original.
+  G.tidyLinks = (m) => {
+    const live = G.all(m).filter((p) => !p.removed), at = new Map(live.map((p) => [p.i, p])), links = [], used = new Set();
+    const up = new Map(live.map((p) => [p.i, p.i])), ways = new Map(live.map((p) => [p.i, 0]));
+    const find = (i) => { while (up.get(i) !== i) i = up.get(i); return i; };
+    const side = (a, b, c) => (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
+    const cross = (a, b, c, d) => a !== c && a !== d && b !== c && b !== d && side(a, b, c) * side(a, b, d) < 0 && side(c, d, a) * side(c, d, b) < 0;
+    const passes = (a, b) => live.some((p) => {
+      if (p === a || p === b) return false;
+      const t = ((p.x - a.x) * (b.x - a.x) + (p.y - a.y) * (b.y - a.y)) / ((b.x - a.x) ** 2 + (b.y - a.y) ** 2);
+      return t > 0 && t < 1 && Math.hypot(a.x + t * (b.x - a.x) - p.x, a.y + t * (b.y - a.y) - p.y) < 0.012;
+    });
+    const tryLink = (a, b) => {
+      const p = at.get(a), q = at.get(b);
+      if (used.has(key(a, b)) || passes(p, q) || links.some(([c, d]) => cross(p, q, at.get(c), at.get(d)))) return;
+      used.add(key(a, b)); links.push([Math.min(a, b), Math.max(a, b)]); up.set(find(a), find(b));
+      ways.set(a, ways.get(a) + 1); ways.set(b, ways.get(b) + 1);
+    };
+    const far = ([a, b]) => Math.hypot(at.get(a).x - at.get(b).x, at.get(a).y - at.get(b).y);
+    const shortest = (list) => list.map((l) => [far(l), l]).sort((x, y) => x[0] - y[0] || x[1][0] - y[1][0] || x[1][1] - y[1][1]).map(([, l]) => l);
+    const pairs = shortest(live.flatMap((p, n) => live.slice(n + 1).map((q) => [p.i, q.i])));
+    for (const [a, b] of shortest(D.links.filter(([a, b]) => at.has(a) && at.has(b)))) tryLink(a, b);
+    for (const [a, b] of pairs) if (find(a) !== find(b)) tryLink(a, b);
+    for (const [a, b] of pairs) if (ways.get(a) < 2 || ways.get(b) < 2) tryLink(a, b);
+    const enough = Math.round(live.length * (D.links.length + D.bridges.length) / D.planets.length);
+    for (const [a, b] of pairs) { if (links.length >= enough) break; tryLink(a, b); }
+    m.links = links.sort((x, y) => x[0] - y[0] || x[1] - y[1]);
   };
   G.links = (m) => m.links || G.defaultLinks(m);
   G.toggleLink = (m, a, b) => {
@@ -418,6 +453,7 @@
         seen.add(key(a, b));
       }
     }
+    if (G.all(m).filter((p) => !p.removed).length === 1) warn(0, "Super Earth is the only planet on the map. Add planets for a war to be fought over");
     const cut = G.cutOff(m);
     if (cut.length) warn(cut[0], `${GWA.plural(cut.length, "planet has", "planets have")} no supply route to Super Earth: ${cut.slice(0, 4).map((i) => G.name(m, i)).join(", ")}${cut.length > 4 ? " and others" : ""}`);
     return out;
@@ -430,6 +466,17 @@
     m.zones.zones.length && GWA.plural(m.zones.zones.length, "zone"), m.links && "its own supply lines",
     m.names.planets.length + m.names.regions.length + m.names.sectors.length && GWA.plural(m.names.planets.length + m.names.regions.length + m.names.sectors.length, "name"),
   ].filter(Boolean).join(", ") || "the original galaxy";
+
+  // ---- what a new map can start from
+
+  const cut = (keep) => { const m = G.blank(); m.galaxy.removed = D.planets.filter((p) => p.i !== G.EARTH && !keep(p)).map((p) => p.i).sort((a, b) => a - b); return m; };
+  G.PRESETS = [
+    { id: "original", label: "Original Galaxy", help: "Every planet, city and supply line as the game has them.", make: G.blank },
+    { id: "blank", label: "Blank Galaxy", help: "Super Earth alone. Add your own planets, or find an original one by name and put it back.", make: () => cut(() => false) },
+    { id: "small", label: "Small Galaxy", help: "The original planets closest to Super Earth, with supply lines to match. Good for a shorter war.", make: () => { const m = cut((p) => Math.hypot(p.x, p.y) <= 0.4); G.tidyLinks(m); return m; } },
+    { id: "no-cities", label: "No Cities", help: "The original planets and supply lines without cities or Megafactories. Only Super Earth keeps its own.", make: () => { const m = G.blank(); G.clearRegions(m); return m; } },
+  ];
+  G.count = (m) => G.all(m).filter((p) => !p.removed).length;
 
   // ---- the Map Creator's file
 
@@ -454,6 +501,8 @@
   GWA.tools.map = {
     file: "my-map",
     blank: G.blank,
+    presets: G.PRESETS,
+    size: (doc) => GWA.plural(G.count(doc), "planet"),
     open(file) {
       if (GWA.isObject(file) && file.kind === "map" && GWA.isObject(file.map)) {
         const unknown = Object.keys(file.map).filter((k) => !KEYS.includes(k));

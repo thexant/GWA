@@ -22,7 +22,7 @@
       this.app = app; this.options = options;
       this.box = { x: -1.06, y: -1.06, w: 2.12, h: 2.12 };
       this.tool = options.war ? "paint" : "select";
-      this.brush = 2; this.selected = null; this.start = null; this.side = "planet"; this.labels = false; this.tier = 1; this.zone = null;
+      this.brush = 2; this.selected = null; this.start = null; this.side = "planet"; this.labels = false; this.tier = 1; this.zone = null; this.gone = null;
       this.pointers = new Map();
       this.svg = svgEl("svg", { class: "map-svg", role: "img", "aria-label": "Map of the galaxy" });
       this.svg.addEventListener("pointerdown", (e) => this.down(e));
@@ -31,6 +31,8 @@
       this.svg.addEventListener("wheel", (e) => { e.preventDefault(); this.zoom(this.point(e), e.deltaY < 0 ? 0.82 : 1.22); }, { passive: false });
     }
     get map() { return this.options.map(); }
+    // Removed planets stay visible to be put back, unless most of the galaxy is removed: then they would only be in the way.
+    get showGone() { return this.gone === null ? this.map.galaxy.removed.length <= 60 : this.gone; }
 
     // ---- the view
     point(e) {
@@ -44,7 +46,8 @@
     }
     hit(at, reach = 15) {
       let best = null, d = reach * at.s;
-      for (const p of G.all(this.map)) { const far = Math.hypot(p.x - at.x, -p.y - at.y); if (far < d) { d = far; best = p; } }
+      const gone = this.showGone;
+      for (const p of G.all(this.map)) { if (p.removed && !gone) continue; const far = Math.hypot(p.x - at.x, -p.y - at.y); if (far < d) { d = far; best = p; } }
       return best;
     }
     look(i) {
@@ -136,7 +139,7 @@
     draw() {
       const m = this.map, box = this.box, k = box.w / 2.12, r = 0.0088 * Math.max(k, 0.2), svg = this.svg;
       const px = box.h / (svg.clientHeight || 780); // one screen pixel, so names keep a readable size at any zoom
-      const planets = G.all(m), by = new Map(planets.map((p) => [p.i, p]));
+      const gone = this.showGone, planets = G.all(m).filter((p) => !p.removed || gone || p.i === this.selected), by = new Map(planets.map((p) => [p.i, p]));
       svg.setAttribute("viewBox", `${box.x} ${box.y} ${box.w} ${box.h}`);
       svg.setAttribute("class", "map-svg" + (this.tool === "select" ? "" : " pick"));
       const g = svgEl("g", {});
@@ -174,6 +177,7 @@
       const bar = h("div.map-tools", {}, TOOLS.filter(([id]) => id !== "paint" || war).map(([id, label]) => app.button(label, () => pick(id), { pressed: this.tool === id })),
         this.tool === "paint" && war ? [1, 2, 3, 4].map((o) => h("button", { type: "button", "aria-pressed": String(this.brush === o), "data-k": "brush" + o, onclick: () => { this.brush = o; app.later(); } }, h("span.swatch", { style: `background:${COLOURS[o]}` }), GWA.owners[o])) : null,
         h("span.grow"), h("label", {}, h("input", { type: "checkbox", checked: this.labels, onchange: (e) => { this.labels = e.target.checked; app.later(); } }), "All names"),
+        m.galaxy.removed.length ? h("label", {}, h("input", { type: "checkbox", checked: this.showGone, onchange: (e) => { this.gone = e.target.checked; app.later(); } }), "Removed planets") : null,
         app.button("+", () => this.zoom({ x: this.box.x + this.box.w / 2, y: this.box.y + this.box.h / 2 }, 0.7), { title: "Zoom in" }), app.button("\u2212", () => this.zoom({ x: this.box.x + this.box.w / 2, y: this.box.y + this.box.h / 2 }, 1.4), { title: "Zoom out" }),
         app.button("Whole map", () => { this.box = { x: -1.06, y: -1.06, w: 2.12, h: 2.12 }; this.draw(); }));
       const hint = h("p.map-hint", {}, TOOLS.find(([id]) => id === this.tool)[2]);
@@ -305,7 +309,7 @@
             }
           })) : null)),
       group("Whole map", h("div.row", {},
-        app.button("Remove every city and factory", () => app.edit(() => { for (const p of live) if (p.i !== G.EARTH && G.env(m, p.i).surface !== "native" && G.regions(m, p.i).length) G.setEnv(m, p.i, (e) => { e.regions = []; }); m.names.regions = m.names.regions.filter((r) => r.planet === G.EARTH); })),
+        app.button("Remove every city and factory", () => app.edit(() => G.clearRegions(m))),
         app.button("Remove all points of interest", () => app.edit(() => { m.pois = []; }), { disabled: !m.pois.length }))),
       group("Sector names", h("div.fields.pair", {}, sectors.map((s) => app.text({ label: s, value: G.sectorName(m, s), max: 40, check: GWA.nameProblem, set: (v) => G.renameSector(m, s, v.trim()) }))))];
     }
@@ -317,6 +321,10 @@
     GWA.tools.map.render = (doc, app) => {
       if (!app.mapEditor) app.mapEditor = new MapEditor(app, { map: () => app.doc });
       return app.mapEditor.render();
+    };
+    GWA.tools.map.begun = (id, app) => {
+      app.mapEditor = new MapEditor(app, { map: () => app.doc });
+      if (id === "blank") app.mapEditor.tool = "add";
     };
     GWA.tools.map.go = (p, app) => { if (p.planet !== null && p.planet !== undefined && G.planet(app.doc, p.planet)) app.mapEditor.look(p.planet); else app.mapEditor.side = "galaxy"; };
   }
