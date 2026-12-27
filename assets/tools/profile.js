@@ -8,17 +8,18 @@
   F.doctrines = D.doctrines.map((id) => [id, id === "none" ? "No doctrine" : cap(id)]);
   F.postures = [["none", "No posture"], ["defensive", "Defensive"], ["balanced", "Balanced"], ["aggressive", "Aggressive"], ["allout", "All-out"]];
   F.about = {
-    none: "No doctrine effects.", defensive: "Fewer attacks. Front worlds are harder to take, and lost worlds are retaken first.",
-    reactive: "Hits back harder the more it loses, mostly at whoever took its worlds.", aggressive: "Many attacks on weakly held worlds, with less regeneration at home.",
-    strategic: "Goes for worlds with points of interest and chokepoints, and protects its own.", siege: "Fewer offensives that push harder, against well-supported or valuable strongholds.",
-    raiding: "Frequent, spread-out attacks on weak or damaged worlds, each one slower.", breakthrough: "Concentrates attacks near its existing offensives, which move faster.",
-    consolidation: "Slows its attacks, strengthens the front and closes gaps.", encirclement: "Targets chokepoints to cut territory apart.",
-    attrition: "High regeneration and resistance on the front with steady pressure.", expansionism: "Opens many attacks on scattered, weak worlds and leaves its rear exposed.",
-    counteroffensive: "Retakes lost worlds and strikes whoever took them.", disruption: "Seeks valuable worlds, chokepoints and busy junctions.",
-    desperation: "Attacks more and faster as its last worlds fall.",
+    none: "No doctrine effects.", defensive: "Fewer attacks. Front worlds are harder to take, and lost worlds are retaken first. Builds fortifications and seldom burns anything.",
+    reactive: "Hits back harder the more it loses, mostly at whoever took its worlds.", aggressive: "Many attacks on weakly held worlds, with less regeneration at home. Burns more cities and lets special forces lead.",
+    strategic: "Goes for worlds with points of interest and chokepoints, and protects its own. Wants whole sectors and builds behind the front.", siege: "Fewer offensives that push harder, against well-supported or valuable strongholds. Goes after SEAF regiments.",
+    raiding: "Frequent, spread-out attacks on weak or damaged worlds, each one slower. Burns captured sites and avoids SEAF regiments.", breakthrough: "Concentrates attacks near its existing offensives, which move faster. Special forces lead.",
+    consolidation: "Slows its attacks, strengthens the front and closes gaps. Fortifies, and helps its zone spread.", encirclement: "Targets chokepoints to cut territory apart.",
+    attrition: "High regeneration and resistance on the front with steady pressure. Goes after SEAF regiments.", expansionism: "Opens many attacks on scattered, weak worlds and leaves its rear exposed. Remakes the worlds it takes.",
+    counteroffensive: "Retakes lost worlds and strikes whoever took them.", disruption: "Seeks valuable worlds, chokepoints, busy junctions and worlds with points of interest, and burns the sites it takes.",
+    desperation: "Attacks more and faster as its last worlds fall. Burns what it takes and lets special forces lead.",
   };
   F.metrics = [["pressure", "Recent losses (pressure)"], ["momentum", "Recent gains (momentum)"], ["share", "Share of the galaxy"], ["threatened", "Its worlds being liberated"], ["lost", "Lost worlds it remembers"],
-    ["owned", "Worlds it holds"], ["borders", "Its worlds next to an opponent"], ["junctions", "Its supply chokepoints"], ["offensives", "Attacks it has under way"], ["underattack", "Attacks against its worlds"]];
+    ["owned", "Worlds it holds"], ["borders", "Its worlds next to an opponent"], ["junctions", "Its supply chokepoints"], ["offensives", "Attacks it has under way"], ["underattack", "Attacks against its worlds"],
+    ["zone", "Its worlds inside its own zone"], ["waysin", "Open ways into its zone"], ["sites", "Its points of interest standing"], ["building", "Points of interest it is building"], ["razing", "Cities and sites it is razing"], ["orders", "Major Orders against it"], ["seaf", "SEAF regiments on its front"], ["parts", "Separate pieces of its territory"]];
   const metricName = new Map(F.metrics);
   const MOST = 2.5e9;
 
@@ -28,6 +29,38 @@
     return m && metricName.has(m[1]) && Number.isFinite(Number(m[3])) ? { metric: m[1], op: m[2], value: Number(m[3]) } : null;
   };
   const triggerText = (t) => { const r = F.readTrigger(t.when); return r ? `${metricName.get(r.metric)} ${r.op === ">=" ? "at least" : "at most"} ${r.metric === "share" ? `${Math.round(r.value * 1000) / 10}%` : r.value}` : String(t.when); };
+
+  // ---- what doctrines hold and stages may change: [path, label, neutral value, limits]
+
+  const TEN = { min: 0, max: 10 }, rows = (block, list, limit = TEN) => list.map(([k, label, d = 1, own = limit]) => [`${block}.${k}`, label, d, own]);
+  const lever = (name) => rows(name, [["base", "Everywhere"], ["front", "Front worlds"], ["threatened", "Worlds being liberated"], ["rear", "Rear worlds"], ["value", "Valuable worlds"], ["outpost", "Outposts"], ["perPressure", "Added per recent loss", 0, {}], ["perMomentum", "Added per recent gain", 0, {}]], { min: 0 });
+  const PACE = { min: .2, max: 3 };
+  const TUNING = [
+    ["Attack and defense", null, [["aggression", "Attack strength", 1, { min: 0, above: true }], ["defense", "Defense strength", 1, { min: 0, above: true }], ["aggressionPerPressure", "Attack added per recent loss", 0, {}], ["aggressionPerMomentum", "Attack added per recent gain", 0, {}], ["retaliationPerPressure", "Counterattacks added per recent loss", 0, {}]]],
+    ["Tempo", "Multiplies how often it does each of these. 1 changes nothing.", [...rows("tactics", [["invasions", "Invasions of Super Earth worlds"], ["enemyWars", "Attacks on other enemies"], ["retaliation", "Counterattacks"], ["operationSpeed", "Speed of its attacks"], ["lastStandOwned", "Last stand below this many worlds", 0, { min: 0, max: 511, int: true }], ["lastStandBoost", "Last stand strength", 0, { min: 0, max: 3 }]], PACE), ["counter.chance", "Chance to answer a defeat", 1, TEN]]],
+    ["Targets", "How much each kind of world draws its attacks.", rows("targets", [["recent", "Lost lately"], ["taker", "Held by whoever took its worlds"], ["consolidate", "Next to two or more of its worlds"], ["seaf", "With SEAF regiments"], ["sites", "With someone else's points of interest", 0], ["weakest", "Weakly held", 0], ["value", "Valuable", 0], ["cut", "Chokepoints", 0], ["hub", "Many supply lines", 0], ["damaged", "Damaged", 0], ["focus", "Near its attacks", 0], ["spread", "Away from its attacks", 0], ["supported", "Well supported by its worlds", 0], ["isolated", "Cut off from friends", 0], ["hard", "Strongly held", 0]], { min: 0 })],
+    ["Goals it chooses", "Multiplies how much it wants each kind of goal. 0 never chooses it. Its own zone (Gloom, Void or Automaton Airspace) is only chosen above 0.", rows("goals", [["capture", "Taking worlds"], ["hold", "Holding worlds"], ["sector", "Whole sectors"], ["share", "A share of the galaxy"], ["eliminate", "Eliminating a rival"], ["raze", "Razing cities and sites"], ["join", "Joining its territories"], ["closeWay", "Closing a way in"], ["breakSeaf", "Breaking SEAF regiments"], ["fortify", "Fortifying a world"], ["zone", "Creating its zone", 0]])],
+    ["Goals and Major Orders", "Multiplies how it chases its goals and answers Major Orders.", rows("pursuit", [["reach", "Reach toward goals"], ["tempo", "Tempo toward goals"], ["extra", "Extra attacks for goals"], ["hold", "Holding goal worlds"], ["respond", "Chance to answer an order"], ["digIn", "Answers by digging in"], ["pushBack", "Answers by pushing back"], ["diversion", "Answers with a diversion"], ["assault", "Answers with an assault"]])],
+    ["Its zone", "Multiplies how the Gloom, the Void or the Automaton Airspace forms, spreads and holds.", rows("zones", [["seed", "Chance to form"], ["spread", "Chance to spread"], ["hold", "Strength of its worlds"], ["approach", "Attacks on worlds beside it"]])],
+    ["Building points of interest", "Multiplies how it builds and which sites it prefers. The share of the limit is how much of the campaign's site limit it uses.", rows("construction", [["rate", "How often"], ["speed", "How fast", 1, { min: .1, max: 10 }], ["limit", "Share of the limit", 1, { min: 0, max: 1 }], ["front", "On the front, to attack"], ["fortify", "On the front, to defend"], ["rear", "Behind the front"], ["zone", "Inside its zone"], ["lore", "Lore sites"]])],
+    ["Razing", "Multiplies the chance that it burns down what it finds on a world it takes.", rows("razing", [["cities", "Cities"], ["sites", "Points of interest"], ["haste", "How soon", 1, { min: .1, max: 10 }]])],
+    ["Special forces", "Multiplies how often special forces lead its attacks and move between its worlds.", rows("forces", [["elite", "Lead attacks"], ["move", "Move"], ["spread", "Stay on both worlds"]])],
+    ["Remaking worlds", "Multiplies the chance that it remakes a world it takes, and that this spreads.", rows("worlds", [["convert", "Remake a world"], ["chain", "Spread to the next world"]])],
+    ["Regeneration", "Multiplies how fast its worlds recover, by where they are.", lever("regen")],
+    ["Resistance", "Multiplies how hard its worlds are to liberate, by where they are.", lever("resistance")],
+    ["Limits", "Regeneration and resistance multipliers stay between these.", [["min", "Lowest", .25, { min: 0, above: true }], ["max", "Highest", 4, { min: 0, above: true }]]],
+  ];
+  const RULES = TUNING.flatMap(([, , list]) => list), RULE = new Map(RULES.map((r) => [r[0], r])), GROUP = new Map(TUNING.flatMap(([title, , list]) => list.map(([path]) => [path, title])));
+  const ruleName = (path) => `${GROUP.get(path)}: ${RULE.get(path)[1]}`;
+  // Every number a stage changes, as [path, value].
+  F.changes = (tuning) => Object.entries(GWA.isObject(tuning) ? tuning : {}).flatMap(([k, v]) => GWA.isObject(v) ? Object.entries(v).map(([q, x]) => [`${k}.${q}`, x]) : [[k, v]]);
+  // A value as the stage has it: its own, or its doctrine's, or neutral.
+  F.valueOf = (x, path) => [GWA.get(x.tuning || {}, path), GWA.get(D.strategies.doctrines[x.doctrine] || {}, path), RULE.get(path)[2]].find((v) => v !== undefined && v !== null);
+  F.marks = (x) => { const v = (path) => F.valueOf(x, path); return [["zone", v("goals.zone") > 0], ["burns", Math.max(v("razing.cities"), v("razing.sites")) >= 1.3], ["builds", v("construction.rate") * v("construction.speed") >= 1.5]].filter(([, on]) => on).map(([name]) => name); };
+  // The campaign rule a habit does nothing without; DirectorStrategyHabits.NeedText says the same in the game.
+  const NEEDS = [[/^goals\.zone$/, ["Dynamic Faction Priorities", "the zone rules"]], [/^goals\./, "Dynamic Faction Priorities"], [/^zones\.|^construction\.zone$/, "the zone rules"], [/^razing\.cities$/, "City Razing"], [/^razing\.sites$/, "Razing points of interest"], [/^razing\./, "City Razing or Razing points of interest"],
+    [/^construction\./, "Enemy construction"], [/^forces\.(move|spread)$/, "Sub-faction movement"], [/^worlds\./, "Conquest environments"]];
+  F.needs = (paths) => [...new Set(paths.flatMap((p) => (NEEDS.find(([re]) => re.test(p)) || [])[1] || []))];
 
   F.stage = (id, name) => ({ id, name, doctrine: "none", posture: "balanced", minHours: 24, maxHours: 72, transitionHours: 6, lockHours: 6, next: [], triggers: [] });
   F.fresh = (taken) => {
@@ -59,6 +92,14 @@
       else if (!(max >= min)) err(`${who} has a longest time below its shortest`);
       else if (max > MOST) err(`${who} lasts too long`);
       if (!(move >= 0 && move <= MOST) || !(lock >= 0 && lock <= MOST)) err(`${who} has a transition or trigger wait below 0`);
+      text(s.report, 120, `the war report of ${who}`);
+      if (s.tuning !== undefined && s.tuning !== null && !GWA.isObject(s.tuning)) err(`${who} has habits the game cannot read`);
+      for (const [path, v] of F.changes(s.tuning)) {
+        if (path === "counter.anyFront" && typeof v === "boolean") continue;
+        const bad = RULE.has(path) ? GWA.numberProblem(v, RULE.get(path)[3]) : "is not a habit the game knows";
+        if (bad) err(`${who}, ${RULE.has(path) ? ruleName(path) : path}: ${bad}`);
+      }
+      if (!(F.valueOf(s, "max") >= F.valueOf(s, "min"))) err(`${who} has a highest limit below its lowest`);
       for (const n of s.next || []) {
         if (!ids.includes(n.stage)) err(`${who} leads to a stage that does not exist`);
         if (n.weight !== undefined && !(n.weight >= 0)) err(`${who} has a weight below 0`);
@@ -75,7 +116,7 @@
 
   F.flow = (p, chosen, pick) => {
     const NS = "http://www.w3.org/2000/svg", s = (tag, a, ...kids) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); e.append(...kids); return e; };
-    const W = 170, GAP = 46, H = 58, n = p.stages.length, width = n * W + (n + 1) * GAP, far = Math.max(1, n - 1), lift = 34 + 22 * Math.min(far, 5), height = H + lift * 2, top = lift;
+    const W = 170, GAP = 46, H = 74, n = p.stages.length, width = n * W + (n + 1) * GAP, far = Math.max(1, n - 1), lift = 34 + 22 * Math.min(far, 5), height = H + lift * 2, top = lift;
     const at = new Map(p.stages.map((x, i) => [x.id, GAP + i * (W + GAP)]));
     const svg = s("svg", { viewBox: `0 0 ${width} ${height}`, class: "flow", role: "img", "aria-label": "How the stages lead to each other", style: `min-width:${Math.min(width, 140 * n + 60)}px;max-width:${width}px` });
     svg.append(s("defs", {}, ...[["n", "#ffe710"], ["t", "#8d9097"]].map(([id, c]) => s("marker", { id: "arrow-" + id, viewBox: "0 0 8 8", refX: 7, refY: 4, markerWidth: 7, markerHeight: 7, orient: "auto" }, s("path", { d: "M0 0 8 4 0 8z", fill: c })))));
@@ -95,7 +136,8 @@
     p.stages.forEach((x, i) => {
       const g = s("g", { style: "cursor:pointer" }, s("rect", { x: at.get(x.id), y: top, width: W, height: H, fill: i === chosen ? "#33363c" : "#1d1f23", stroke: x.id === (p.start || p.stages[0].id) ? "#ffe710" : "#4a4d54", "stroke-width": 2 }),
         s("text", { x: at.get(x.id) + 11, y: top + 24, "font-size": 15, "font-weight": 700 }, short(x.name || x.id)),
-        s("text", { x: at.get(x.id) + 11, y: top + 44, "font-size": 12.5, style: "fill:#b6b8bd" }, short(`${(F.doctrines.find(([d]) => d === (x.doctrine || "none")) || ["", x.doctrine])[1]}`)));
+        s("text", { x: at.get(x.id) + 11, y: top + 44, "font-size": 12.5, style: "fill:#b6b8bd" }, short(`${(F.doctrines.find(([d]) => d === (x.doctrine || "none")) || ["", x.doctrine])[1]}`)),
+        s("text", { x: at.get(x.id) + 11, y: top + 62, "font-size": 12, style: "fill:#ffe710" }, F.marks(x).join(", ")));
       g.addEventListener("click", () => pick(i));
       svg.append(g);
     });
@@ -117,7 +159,7 @@
         app.text({ label: "Name", value: p.name, max: 40, check: (v) => GWA.textProblem(v, 40, false), set: on((v) => { p.name = v.trim(); if (rename) rename(p); }) }),
         app.select({ label: "Starts with", value: p.start === undefined ? p.stages[0].id : p.start, options: stageList, set: on((v) => { p.start = v; }) }),
         app.text({ label: "Description", value: p.description, long: true, rows: 2, max: 200, check: (v) => GWA.textProblem(v, 200, false), help: "Shown where the profile is chosen in the game.", set: on((v) => { p.description = v.trim(); }) }))),
-      group("Stages", h("p", {}, "The faction moves from stage to stage. Yellow arrows are what may follow when a stage ends. Dashed arrows are triggers that end it early. Choose a stage to edit it."),
+      group("Stages", h("p", {}, "The faction moves from stage to stage. Yellow arrows are what may follow when a stage ends. Dashed arrows are triggers that end it early. Yellow words mark stages that work toward a zone, burn or build. Choose a stage to edit it."),
         h("div", { style: "overflow-x:auto", "data-scroll": "flow" }, F.flow(p, at, open)),
         h("div.row", {}, p.stages.map((s, i) => app.button(s.name || s.id, () => open(i), { pressed: i === at })),
           p.stages.length < 16 ? app.button("Add stage", () => { app.edit(() => { touch(); const id = GWA.freeId("stage", p.stages.map((s) => s.id)); p.stages.push(F.stage(id, `Stage ${p.stages.length + 1}`)); }); open(p.stages.length - 1); }) : null)),
@@ -135,7 +177,9 @@
         app.select({ label: "Doctrine", value: x.doctrine || "none", options: F.doctrines, help: F.about[x.doctrine || "none"], set: on((v) => { x.doctrine = v; }) }),
         app.select({ label: "Posture", value: x.posture || "none", options: F.postures, help: "How hard it attacks and defends during the stage.", set: on((v) => { x.posture = v; }) }),
         hours("Lasts at least", "minHours", 24, null, true), hours("Lasts at most", "maxHours", 72, null, true),
-        hours("Change over", "transitionHours", 6, "How long the move into this stage takes."), hours("Triggers wait", "lockHours", 6, "No trigger ends the stage before this.")),
+        hours("Change over", "transitionHours", 6, "How long the move into this stage takes."), hours("Triggers wait", "lockHours", 6, "No trigger ends the stage before this."),
+        app.text({ label: "War report", value: x.report || "", max: 120, check: (v) => GWA.textProblem(v, 120, false), help: "What War Developments says when the stage begins. {faction} becomes the enemy's name. Empty: the usual words.", set: on((v) => { if (v.trim()) x.report = v.trim(); else delete x.report; }) })),
+      habits(),
       h("h4", {}, "What may follow"),
       (x.next || []).length ? null : h("p.help", {}, "Nothing follows. The stage starts again unless a trigger ends it."),
       (x.next || []).map((n, i) => h("div.tree-row", {}, app.select({ label: "Stage", value: n.stage, options: stageList, set: on((v) => { x.next[i].stage = v; }) }),
@@ -153,22 +197,24 @@
       }),
       h("div.row", {}, app.button("Add trigger", act(() => list("triggers").push({ when: "pressure>=2", goto: (p.stages.find((s) => s.id !== x.id) || x).id }))))),
     ];
+
+    // What the stage changes of its doctrine, and a list to add another value from.
+    function habits() {
+      const own = F.changes(x.tuning).filter(([path]) => RULE.has(path)), has = new Set(own.map(([path]) => path)), base = (path) => F.valueOf({ doctrine: x.doctrine }, path);
+      const put = (path, v) => {
+        if (!GWA.isObject(x.tuning)) x.tuning = {};
+        GWA.set(x.tuning, path, v);
+        for (const k of Object.keys(x.tuning)) if (GWA.isObject(x.tuning[k]) && !Object.keys(x.tuning[k]).length) delete x.tuning[k];
+        if (!Object.keys(x.tuning).length) delete x.tuning;
+      };
+      const needs = F.needs(own.map(([path]) => path));
+      return [h("h4", {}, "Habits"), h("p.help", {}, own.length ? "What this stage changes of its doctrine." : "This stage follows its doctrine. Add a habit to make it differ."),
+        h("div", { style: "display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 22px" }, own.map(([path, v]) => h("div.tree-row", {}, app.number({ label: ruleName(path), value: v, limit: RULE.get(path)[3], help: `Doctrine: ${base(path)}`, set: on((n) => put(path, n)) }),
+          app.button("Remove", act(() => put(path, undefined)), { cls: ".danger" })))),
+        h("div.fields", {}, app.select({ label: "Add a habit", value: "", options: [["", "Choose"], ...RULES.filter(([path]) => !has.has(path)).map(([path]) => [path, ruleName(path)])], set: on((path) => { if (path) put(path, base(path)); }) })),
+        needs.length ? h("p.help", {}, `In the campaign these habits need: ${needs.join(", ")}.`) : null];
+    }
   };
-
-  // ---- doctrine tuning
-
-  const lever = (name) => [["base", "Everywhere", 1], ["front", "Front worlds", 1], ["threatened", "Worlds being liberated", 1], ["rear", "Rear worlds", 1], ["value", "Valuable worlds", 1], ["outpost", "Outposts", 1], ["perPressure", "Added per recent loss", 0], ["perMomentum", "Added per recent gain", 0]].map(([k, label, d]) => [`${name}.${k}`, label, d, d === 1 ? { min: 0 } : {}]);
-  const TUNING = [
-    ["Attack and defense", null, [["aggression", "Attack strength", 1, { min: 0, above: true }], ["defense", "Defense strength", 1, { min: 0, above: true }], ["aggressionPerPressure", "Attack added per recent loss", 0, {}], ["aggressionPerMomentum", "Attack added per recent gain", 0, {}], ["retaliationPerPressure", "Counterattacks added per recent loss", 0, {}]]],
-    ["Tempo", "Multiplies how often it does each of these. 1 changes nothing.", [["tactics.invasions", "Invasions of Super Earth worlds", 1, { min: .2, max: 3 }], ["tactics.enemyWars", "Attacks on other enemies", 1, { min: .2, max: 3 }], ["tactics.retaliation", "Counterattacks", 1, { min: .2, max: 3 }], ["tactics.operationSpeed", "Speed of its attacks", 1, { min: .2, max: 3 }], ["tactics.lastStandOwned", "Last stand below this many worlds", 0, { min: 0, max: 511, int: true }], ["tactics.lastStandBoost", "Last stand strength", 0, { min: 0, max: 3 }]]],
-    ["Regeneration", "Multiplies how fast its worlds recover, by where they are.", lever("regen")],
-    ["Resistance", "Multiplies how hard its worlds are to liberate, by where they are.", lever("resistance")],
-    ["Limits", "Regeneration and resistance multipliers stay between these.", [["min", "Lowest", .25, { min: 0, above: true }], ["max", "Highest", 4, { min: 0, above: true }]]],
-    ["Targets", "How much each kind of world draws its attacks.", [["targets.recent", "Lost lately", 1], ["targets.taker", "Held by whoever took its worlds", 1], ["targets.consolidate", "Next to two or more of its worlds", 1], ["targets.weakest", "Weakly held", 0], ["targets.value", "Valuable", 0], ["targets.cut", "Chokepoints", 0], ["targets.hub", "Many supply lines", 0], ["targets.damaged", "Damaged", 0], ["targets.focus", "Near its attacks", 0], ["targets.spread", "Away from its attacks", 0], ["targets.supported", "Well supported by its worlds", 0], ["targets.isolated", "Cut off from friends", 0], ["targets.hard", "Strongly held", 0]].map((x) => [...x, { min: 0 }])],
-    ["Building points of interest", "Multiplies how often it builds and which sites it prefers.", [["construction.rate", "How often", 1], ["construction.front", "On the front, to attack", 1], ["construction.fortify", "On the front, to defend", 1], ["construction.rear", "Behind the front", 1], ["construction.lore", "Lore sites", 1]].map((x) => [...x, { min: 0, max: 10 }])],
-    ["Goals and Major Orders", "Multiplies how it chases its goals and answers Major Orders.", [["pursuit.reach", "Reach toward goals", 1], ["pursuit.tempo", "Tempo toward goals", 1], ["pursuit.extra", "Extra attacks for goals", 1], ["pursuit.hold", "Holding goal worlds", 1], ["pursuit.respond", "Chance to answer an order", 1], ["pursuit.digIn", "Answers by digging in", 1], ["pursuit.pushBack", "Answers by pushing back", 1], ["pursuit.diversion", "Answers with a diversion", 1], ["pursuit.assault", "Answers with an assault", 1]].map((x) => [...x, { min: 0, max: 10 }])],
-  ];
-  const RULES = TUNING.flatMap(([, , list]) => list);
 
   F.problems = (doc) => {
     const out = [], err = (id, msg) => out.push({ level: "error", id, msg });
@@ -229,7 +275,7 @@
             base && !(mine && mine.remove) ? app.button("Remove from the game", () => app.edit(() => { doc.profiles = doc.profiles.filter((x) => x.id !== id); doc.profiles.push({ id, remove: true }); }), { cls: ".danger" }) : null,
             base && mine ? app.button("As built in", () => app.edit(() => { doc.profiles = doc.profiles.filter((x) => x.id !== id); })) : null,
             base ? null : app.button("Delete", () => app.edit(() => { doc.profiles = doc.profiles.filter((x) => x.id !== id); }), { cls: ".danger" })),
-          base ? h("p.help", {}, "Changing this profile replaces the built-in one. Campaigns that already use it keep the copy in their save.")
+          base ? h("p.help", {}, "Changing this profile replaces the built-in one. A campaign that already uses it keeps the copy in its save.")
             : app.text({ label: "Id", value: id, max: 32, check: GWA.idProblem, required: true, help: "Campaigns remember the profile by this.", set: (x) => { mine.id = x.trim(); app.view.at = mine.id; } }));
         if (mine && mine.remove) return [head, group("", h("p", {}, "This profile is taken out of the lists in the game."))];
         return [head, F.editor(app, p, () => { if (!doc.profiles.some((x) => x.id === p.id)) doc.profiles.push(p); }, base ? null : (x) => { x.id = app.view.at = GWA.renamedId(x.id, x.name, taken()); })];
