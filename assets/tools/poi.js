@@ -22,6 +22,7 @@
     if (lever && lever.kind === "Seaf") return `${e.value ? "SEAF allies join missions" : "No SEAF allies join missions"} ${SCOPES[e.scope] || ""}${when}.`;
     if (lever && lever.kind === "EnemyType") return `${(D.types.find((t) => t.id === e.value) || { name: "A special force" }).name} appear in missions ${SCOPES[e.scope] || ""}${when}.`;
     if (lever && lever.kind === "NativeEffect") return `${(D.effects.find((x) => x.id === e.value) || { name: `Game effect ${e.value}` }).name} applies in missions ${SCOPES[e.scope] || ""}${when}.`;
+    if (lever && lever.kind === "Share") return `Ships in orbit refuel at ${Math.round(e.value * 1000) / 10}% of the drydock rate ${SCOPES[e.scope] || ""}${when}.`;
     const percent = Math.round((e.value - 1) * 1000) / 10;
     const amount = percent === 0 ? "no change to" : `${percent > 0 ? "+" : "\u2212"}${Math.abs(percent)}%`;
     const target = lever && lever.kind === "Faction" ? ` for ${e.target === "holder" || !e.target ? "its holder" : e.target === "origin" ? "its builder" : `the ${GWA.owners[e.target]}`}` : "";
@@ -63,6 +64,7 @@
         if (!lever) { warn(own.id, `${where}: ${e.lever} is not known, so it does nothing`); return; }
         if (typeof e.value !== "number" || !Number.isFinite(e.value)) { err(own.id, `${where}: needs a value`); return; }
         if (lever.kind === "Planet" || lever.kind === "Faction") { if (!(e.value > 0)) err(own.id, `${where}: the change must leave something above 0%`); }
+        if (lever.kind === "Share" && !(e.value > 0 && e.value <= 1)) err(own.id, `${where}: the refuelling rate must be above 0% and at most 100%`);
         if (lever.kind === "EnemyType" && !D.types.some((x) => x.id === e.value)) err(own.id, `${where}: choose a force`);
         if (lever.kind === "NativeEffect" && !D.effects.some((x) => x.id === e.value)) err(own.id, `${where}: the game effect ${e.value} cannot be used`);
         if (Array.isArray(e.when) ? e.when.some((o) => !(o >= 1 && o <= 4)) : !["held", "always", "superEarth", "enemy", "lost"].includes(e.when || "always")) err(own.id, `${where}: choose when it works`);
@@ -154,21 +156,22 @@
   function effects(app, t, set) {
     const { h, group } = GWA.ui, list = t.effects || [];
     const change = (n, more) => set(list.map((e, k) => k === n ? Object.fromEntries(Object.entries({ ...e, ...more }).filter(([, x]) => x !== undefined)) : e));
-    const levers = [["Planet", "War on the planet"], ["Faction", "The faction"]].map(([kind, label]) => ({ group: label, options: D.poiLevers.filter((l) => l.kind === kind).map((l) => [l.id, l.label[0].toUpperCase() + l.label.slice(1)]) }));
-    levers.push({ group: "In missions", options: D.poiLevers.filter((l) => l.kind !== "Planet" && l.kind !== "Faction").map((l) => [l.id, l.label[0].toUpperCase() + l.label.slice(1)]) });
-    const start = (id) => { const l = LEVERS.get(id); return { when: "held", lever: id, scope: "planet", value: l.kind === "Seaf" ? 1 : l.kind === "EnemyType" ? D.types[0].id : l.kind === "NativeEffect" ? D.effects.find((e) => e.place).id : 1.25, ...(l.kind === "Faction" ? { scope: undefined, target: "holder" } : l.kind === "Planet" ? { on: "any" } : {}) }; };
+    const levers = [["Planet", "War on the planet"], ["Faction", "The faction"], ["Share", "Battle Fleet"]].map(([kind, label]) => ({ group: label, options: D.poiLevers.filter((l) => l.kind === kind).map((l) => [l.id, l.label[0].toUpperCase() + l.label.slice(1)]) }));
+    levers.push({ group: "In missions", options: D.poiLevers.filter((l) => l.kind !== "Planet" && l.kind !== "Faction" && l.kind !== "Share").map((l) => [l.id, l.label[0].toUpperCase() + l.label.slice(1)]) });
+    const start = (id) => { const l = LEVERS.get(id); return { when: "held", lever: id, scope: "planet", value: l.kind === "Seaf" ? 1 : l.kind === "EnemyType" ? D.types[0].id : l.kind === "NativeEffect" ? D.effects.find((e) => e.place).id : l.kind === "Share" ? 0.5 : 1.25, ...(l.kind === "Faction" ? { scope: undefined, target: "holder" } : l.kind === "Planet" || l.kind === "Share" ? { on: "any" } : {}) }; };
     return group("Effects", list.length ? null : h("p", {}, "No effects."), list.map((e, n) => {
       const l = LEVERS.get(e.lever), kind = l ? l.kind : "";
       const when = Array.isArray(e.when) ? "owners" : e.when || "held";
       return h("div.item", {}, h("div.item-head", {}, h("strong", {}, P.effectText(e)), app.button("Remove", () => app.edit(() => set(list.filter((x, k) => k !== n))), { cls: ".danger" })), h("div.fields", {},
         app.select({ label: "What changes", value: e.lever, options: levers, set: (x) => set(list.map((y, k) => k === n ? Object.fromEntries(Object.entries({ ...start(x), when: e.when || "held" }).filter(([, z]) => z !== undefined)) : y)) }),
         kind === "Planet" || kind === "Faction" ? app.number({ label: "Strength", value: e.value, scale: 100, unit: "%", limit: { min: 0, above: true }, help: "100% changes nothing, 125% is a quarter more.", set: (x) => change(n, { value: x }) }) : null,
+        kind === "Share" ? app.number({ label: "Refuelling rate", value: e.value, scale: 100, unit: "%", limit: { min: 0, above: true, max: 1 }, help: "100% is as fast as a drydock. Where several reach a world, only the strongest counts.", set: (x) => change(n, { value: x }) }) : null,
         kind === "Seaf" ? app.select({ label: "SEAF allies", value: e.value, options: [[1, "Join missions"], [0, "Stay away"]], set: (x) => change(n, { value: x }) }) : null,
         kind === "EnemyType" ? app.select({ label: "Force", value: e.value, options: FACTIONS.map((f) => ({ group: GWA.owners[f], options: D.types.filter((x) => x.faction === f).map((x) => [x.id, x.name]) })), set: (x) => change(n, { value: x }) }) : null,
         kind === "NativeEffect" ? app.select({ label: "Game effect", value: e.value, options: D.effects.map((x) => [x.id, x.name.startsWith("game effect") ? `Unnamed (${x.id})` : `${x.name} (${x.id})`]), set: (x) => change(n, { value: x }) }) : null,
         kind === "Faction" ? app.select({ label: "For", value: e.target || "holder", options: [["holder", "Whoever holds it"], ["origin", "Its builder"], ...FACTIONS.map((f) => [f, `The ${GWA.owners[f]}`])], set: (x) => change(n, { target: x }) })
           : app.select({ label: "Where", value: e.scope || "planet", options: [["planet", "Its planet"], ["links", "Its planet and linked worlds"], ["sector", "Its sector"], ["global", "Everywhere"]], set: (x) => change(n, { scope: x }) }),
-        kind === "Planet" ? app.select({ label: "Which worlds there", value: e.on || "any", options: [["any", "All of them"], ["holder", "Those its holder holds"], ["origin", "Those its builder holds"], ["superEarth", "Super Earth's"], ["enemy", "Enemy worlds"]], set: (x) => change(n, { on: x }) }) : null,
+        kind === "Planet" || kind === "Share" ? app.select({ label: "Which worlds there", value: e.on || "any", options: [["any", "All of them"], ["holder", "Those its holder holds"], ["origin", "Those its builder holds"], ["superEarth", "Super Earth's"], ["enemy", "Enemy worlds"]], set: (x) => change(n, { on: x }) }) : null,
         app.select({ label: "When", value: when, options: [["held", "While its builder holds it"], ["superEarth", "Only if Super Earth holds it"], ["enemy", "Only if an enemy holds it"], ...(["always", "owners"].includes(when) ? [[when, when === "always" ? "Always" : "Chosen holders"]] : [])], set: (x) => change(n, { when: x === "owners" ? e.when : x }) })));
     }), h("div.row", {}, app.button("Add effect", () => app.edit(() => set([...list, Object.fromEntries(Object.entries(start("resistance")).filter(([, x]) => x !== undefined))])))));
   }

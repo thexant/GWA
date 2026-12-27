@@ -4,20 +4,29 @@
   const GWA = root.GWA, D = GWA.data;
   const N = GWA.names = {};
   N.LISTS = [
-    ["Words", [["syllableStarts", "Word starts", "Every made-up word begins with one of these. Planets, sectors and cities all use the word."], ["syllableMiddles", "Word middles", "Two words in three get one of these in the middle."], ["syllableEnds", "Word endings", "Every made-up word ends with one of these."]]],
-    ["Planets", [["planetSuffixes", "Planet endings", "Added after a planet's word. Start an entry with a space to keep it apart from the word."]]],
-    ["Cities", [["cityPrefixes", "City beginnings", "Placed before a city's word. End an entry with a space to keep it apart."], ["citySuffixes", "City endings", "Added after a city's word."]]],
+    ["Name shapes", [["planetPatterns", "Planet shapes", "How a planet's name is put together: {word}, {name}, {suffix}, {namesake}, {adjective}, {feature}, {roman}, {number}."], ["sectorPatterns", "Sector shapes", "How a sector's name is put together: {word}, {name}, {namesake}, {adjective}, {feature}, {roman}, {number}."], ["cityPatterns", "City shapes", "How a city's name is put together: {word}, {prefix}, {suffix}, {namesake}, {adjective}, {feature}, {roman}, {number}."]]],
+    ["Words", [["syllableStarts", "Word starts", "Every made-up word begins with one of these."], ["syllableMiddles", "Word middles", "Two words in three get one of these in the middle."], ["syllableEnds", "Word endings", "Every made-up word ends with one of these."]]],
+    ["Place words", [["namesakes", "Namesakes", "Surnames places are named after, the {namesake} of a shape."], ["placeAdjectives", "Adjectives", "The {adjective} of a shape."], ["placeFeatures", "Features", "The {feature} of a shape, such as Landing or Ridge."]]],
+    ["Planets and sectors", [["planetNames", "Planet names", "Whole planet names, the {name} of a planet shape."], ["sectorNames", "Sector names", "Whole sector names, the {name} of a sector shape."], ["planetSuffixes", "Planet endings", "The {suffix} of a planet shape. Start an entry with a space to keep it apart from the word."]]],
+    ["Cities", [["cityPrefixes", "City beginnings", "The {prefix} of a city shape. End an entry with a space to keep it apart."], ["citySuffixes", "City endings", "The {suffix} of a city shape."]]],
     ["Megafactories", [["factoryNames", "Factory names", "Whole names. Each is used once in a campaign."], ["factoryKinds", "Factory kinds", "Used when every factory name is taken, as in Forge-Complex Sigma-12."], ["factoryDesignators", "Factory designators", "The word before the number."]]],
   ];
   const INFO = new Map(N.LISTS.flatMap(([, list]) => list).map((x) => [x[0], x]));
   const KEYS = [...INFO.keys()];
-  const whole = (key) => key === "factoryNames";
-  const mayBeEmpty = (key) => !whole(key);
+  const whole = (key) => ["factoryNames", "planetNames", "sectorNames"].includes(key);
+  const PATTERNS = {
+    planetPatterns: ["word", "name", "suffix", "namesake", "adjective", "feature", "roman", "number"],
+    cityPatterns: ["word", "prefix", "suffix", "namesake", "adjective", "feature", "roman", "number"],
+    sectorPatterns: ["word", "name", "namesake", "adjective", "feature", "roman", "number"],
+  };
+  const WORDED = ["syllableStarts", "syllableEnds", "placeAdjectives", "placeFeatures", "namesakes", ...Object.keys(PATTERNS)];
+  const mayBeEmpty = (key) => !whole(key) && !WORDED.slice(2).includes(key);
 
   N.entryProblem = (key, entry) => {
     if (typeof entry !== "string") return "is not text";
     if (whole(key)) return GWA.nameProblem(entry);
-    return GWA.textProblem(entry, 40);
+    const unknown = PATTERNS[key] && [...entry.matchAll(/\{([a-z]+)\}/g)].find((m) => !PATTERNS[key].includes(m[1]));
+    return unknown ? "uses " + unknown[0] + ", which this shape does not have" : GWA.textProblem(entry, 40);
   };
   N.problems = (doc) => {
     const out = [], err = (id, msg) => out.push({ level: "error", id, msg });
@@ -27,7 +36,7 @@
       const list = doc[key], label = INFO.get(key)[1];
       if (!Array.isArray(list) || !list.length) { err(key, `${label}: the list is empty`); continue; }
       for (const entry of new Set(list)) { const bad = N.entryProblem(key, entry); if (bad) err(key, `${label}: "${entry}" ${bad}`); }
-      if (["syllableStarts", "syllableEnds"].includes(key) && list.every((e) => typeof e !== "string" || !e.trim())) err(key, `${label}: at least one entry must have letters`);
+      if (WORDED.includes(key) && list.every((e) => typeof e !== "string" || !e.trim())) err(key, `${label}: at least one entry must have letters`);
     }
     return out;
   };
@@ -35,8 +44,18 @@
   // Example names, put together as the game does it (DirectorPlaceNames).
   N.sample = (doc, kind, random = Math.random) => {
     const list = (k) => doc[k] || D.nameLists[k], pick = (k) => { const l = list(k); return l.length ? l[Math.floor(random() * l.length)] : ""; };
-    const word = () => { const s = pick("syllableStarts") + (random() < 2 / 3 ? pick("syllableMiddles") : "") + pick("syllableEnds"); return s; };
-    const text = kind === "sector" ? word() : kind === "planet" ? word() + pick("planetSuffixes") : kind === "city" ? pick("cityPrefixes") + word() + pick("citySuffixes") : kind === "factory" ? pick("factoryNames") : `${pick("factoryKinds")} ${pick("factoryDesignators")}-${1 + Math.floor(random() * 99)}`;
+    const word = () => pick("syllableStarts") + (random() < 2 / 3 ? pick("syllableMiddles") : "") + pick("syllableEnds");
+    const roman = (n) => "X".repeat(Math.floor(n / 10)) + ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"][n % 10];
+    const shape = () => {
+      const fill = {
+        word, name: () => pick(kind === "sector" ? "sectorNames" : "planetNames"), prefix: () => pick("cityPrefixes"),
+        suffix: () => pick(kind === "city" ? "citySuffixes" : "planetSuffixes"), namesake: () => pick("namesakes"),
+        adjective: () => pick("placeAdjectives"), feature: () => pick("placeFeatures"),
+        roman: () => roman(2 + Math.floor(random() * 29)), number: () => String(2 + Math.floor(random() * 29)),
+      };
+      return pick(kind + "Patterns").replace(/\{([a-z]+)\}/g, (all, k) => (fill[k] ? fill[k]() : all));
+    };
+    const text = ["planet", "sector", "city"].includes(kind) ? shape() : kind === "factory" ? pick("factoryNames") : `${pick("factoryKinds")} ${pick("factoryDesignators")}-${1 + Math.floor(random() * 99)}`;
     return text.trim().slice(0, 40);
   };
 
