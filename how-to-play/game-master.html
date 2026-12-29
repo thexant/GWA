@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b0b0c">
-<meta name="description" content="Take direct control of the galaxy, from who holds each world and how its battle stands to the shape of the map, the planets on it and the events that shake the war.">
+<meta name="description" content="Take control of the galaxy itself, from who owns a planet to where the planets are.">
 <title>Game Master - Galactic War Architect</title>
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/site.css">
@@ -19,14 +19,23 @@
   <div class="hazard" aria-hidden="true"></div>
 </header>
 <main class="page">
-<p class="crumbs"><a href="index.html">How to play</a></p>
+<div class="chapter">
+<nav class="toc contents" aria-label="On this page"><details open><summary>On this page</summary><ul><li><a href="#what-you-can-change">What you can change</a></li><li><a href="#how-your-changes-reach-the-game">How your changes reach the game</a></li><li data-role="gamemaster"><a href="#gamemaster">As a Game Master</a></li><li data-role="admin"><a href="#admin">As an Admin</a></li><li data-role="solo"><a href="#solo">In single-player</a></li><li class="to-reference"><a href="#reference">Reference</a></li></ul></details></nav>
+<article>
+<p class="crumbs"><a href="index.html">How to play</a> <span>Part 5: Shaping the galaxy</span></p>
 <h1>Game Master</h1>
-<p class="lead">Take direct control of the galaxy, from who holds each world and how its battle stands to the shape of the map, the planets on it and the events that shake the war. <a href="../features.html#game-master">Feature overview</a></p>
-<section class="basics"><h2>How it works</h2>
-<p>Game Master mode is a switch at the top of the F6 window. With it on, the <strong>Galaxy</strong> tab and its planet panel show every editing tool for the world you select, and the <strong>War</strong> tab gains the controls for events, modifiers and the clock. Turning it off returns F6 to the ordinary player view.</p>
-<p>Most edits take effect in the war at once, so a change of owner, a new battle or an event shows on the map at the next refresh. Changes to the map&#39;s shape, its supply lines and special worlds are loaded by the game only at login. <strong>Apply world changes</strong> in F6 sends the game back to the title screen once and loads them, so you can make several map edits and apply them together. With <strong>Automatic world apply</strong> on, the Architect does this by itself after a delay you set.</p>
-<p>On a war server, Game Master tools act on the server&#39;s war, and every player sees the result. Map edits reach every player aboard their ship without a restart, and a Game Master can keep editing while on a mission.</p></section>
-<p class="solo-note">Playing alone, you hold every role below at once. On a war server you see the parts your role allows.</p>
+<p class="lead">Game Master mode puts the whole galaxy in your hands. Use it to tell a story, rescue a war that&#39;s gone wrong, build a map of your own, or give your players a crisis they&#39;ll talk about for weeks.</p>
+<section class="basics"><h2 id="what-you-can-change">What you can change</h2>
+<p>Almost everything you see on the galaxy map can be edited.</p>
+<ul><li><strong>The map.</strong> Add, move and remove planets, and draw or cut the supply lines between them.</li><li><strong>Planets.</strong> Change a planet&#39;s biome and sky, give it cities, a hive or Megafactories, or turn it into a black hole.</li><li><strong>Territory.</strong> Hand a planet, a sector or a whole stretch of the map to any faction, with or without its special forces.</li><li><strong>Battles.</strong> Start an invasion, decide how hard it hits, move the progress up or down, or end it on the spot.</li><li><strong>Support and resistance.</strong> Put SEAF on a planet, and set how quickly it recovers.</li><li><strong>Places and names.</strong> Add strategic buildings, and rename anything.</li><li><strong>Events.</strong> Set off an enemy surge, SEAF reinforcements, stronger missions or a ceasefire.</li></ul>
+<p>You also have the other chapters&#39; tools, such as <a href="../how-to-play/factions.html">enemy goals</a>, <a href="../how-to-play/high-command.html">War Focus</a>, <a href="../how-to-play/missions.html">operation modifiers</a> and Planetary Annihilation.</p>
+<h2 id="how-your-changes-reach-the-game">How your changes reach the game</h2>
+<p>Most changes happen right away. If you give a planet to another faction or start a battle, the map shows it at the next refresh.</p>
+<p>Changes to the map itself are different. New planets, supply lines and special environments are only loaded when the game logs in. When you&#39;ve finished editing, press <strong>Apply world changes</strong>. In single-player this sends the game back to the title screen once, and then everything is in place.</p>
+<p>On a war server your edits reach every player aboard their ship without a restart, and you can keep editing while you&#39;re on a mission yourself.</p>
+<div class="box tip"><span class="box-label">Tip</span><p>Do all your map edits first, then apply them together. You&#39;ll only have to log in once.</p></div></section>
+<div class="role-intro">
+<p>What you can do depends on your role. Playing alone, you have every role at once.</p>
 <div class="role-switch" role="group" aria-label="Show the guide for">
   <span class="role-switch-label">Show the guide for</span>
   <button type="button" data-show="solo" aria-pressed="true">Everything (single-player)</button>
@@ -35,20 +44,39 @@
   <button type="button" data-show="gamemaster" aria-pressed="false">Game Master</button>
   <button type="button" data-show="admin" aria-pressed="false">Admin</button>
 </div>
-<section class="role-section" data-role="gamemaster"><h2>As a Game Master</h2>
-<p>A typical editing session runs like this.</p>
-<ol><li>Aboard your ship, press <strong>F6</strong> and turn on <strong>Game Master mode</strong> at the top of the window.</li><li>Open <strong>Galaxy</strong> and select a world on the map or in the list. The planet panel lists every tool for that world: <strong>Ownership and forces</strong>, <strong>Battle and SEAF</strong>, <strong>Supply links</strong>, <strong>Special environment</strong>, <strong>Points of interest</strong>, <strong>Multi-faction mix</strong> and <strong>Names</strong>.</li><li>For changes across the whole galaxy, open <strong>Galaxy &gt; Bulk tools</strong>. It gives a sector to a faction, generates supply links, points of interest, special regions or names, and sets <strong>Automatic world apply</strong>.</li><li>To redraw the front quickly, switch the map to <strong>Paint</strong> mode and drag across worlds to give them all to one faction. Right-click an empty spot to move the selected planet there.</li><li>Open <strong>War</strong> for events, operation modifiers, the clock and the Earth liberation effort.</li><li>Press <strong>Apply world changes</strong> when you want your map edits to load.</li></ol>
-<p>On a war server, Game Master mode unlocks the tools without pausing the war, and <strong>Pause the war</strong> is a separate control. <strong>Hide me from the squad lists</strong> keeps you out of the Squads page and online counts players see, while other Game Masters and admins still see you.</p>
-<p><strong>F6 &gt; Command &gt; Economy admin</strong> adds or takes medals and Forge Credits from a player, on both their campaign wallet and their profile, and sets the shared Requisition, Science Points and samples to exact values.</p>
-<p>Tips:</p>
-<ul><li>Use the planet panel&#39;s <strong>Battle and SEAF</strong> section to start an invasion from a chosen enemy world. It gives players a defense to rally around without waiting for the war clock.</li><li>Generated supply links always keep the galaxy in one connected group with no dead ends, so a bulk generation never leaves a world unreachable.</li><li>Batch your map edits and apply them once. In single-player, each <strong>Apply world changes</strong> sends the game back to the title screen once.</li></ul>
-<div class="web-tools"><p>On the companion site, with staff tools on, the same edits work from a browser without Game Master mode. <strong>HQ &gt; World</strong> covers planets, sectors, links and generators, <strong>HQ &gt; War</strong> covers the clock, orders, events, zones and Planetary Annihilation, and each Planet page has a <strong>Game Master</strong> section for that world. Removals, resets, changes of hands and generator runs ask you to confirm first.</p></div></section>
-<section class="role-section" data-role="admin"><h2>As an Admin</h2>
-<ul><li>Give someone the Game Master role on the <strong>War Server window &gt; Players</strong> page. Raising a player to Game Master or Admin asks you to confirm.</li><li><strong>Settings &gt; Companion site &gt; Let High Command and Game Masters use staff tools on the site</strong> turns on the browser tools.</li><li><strong>Settings &gt; World changes</strong> sets how long the server waits before applying world changes by itself, so a captured world loads for everyone even with no admin online.</li></ul></section>
-<section class="role-section" data-role="solo"><h2>In single-player</h2>
-<p>You turn Game Master mode on and off whenever you like. Turning it on pauses the war so nothing moves while you edit, and turning it off puts back the pause state it found.</p></section>
-<p class="role-empty" hidden>Nothing on this page is for that role. Choose a higher role to see more.</p>
-<nav class="pager"><a class="prev" href="living-war.html">The Living War</a><a class="next" href="major-orders.html">Major Orders</a></nav>
+</div>
+<section class="role-section" id="gamemaster" data-role="gamemaster"><h2>As a Game Master</h2>
+<h3 id="your-first-edit">Your first edit</h3>
+<ol><li>Press <strong>F6</strong> aboard your ship and turn on <strong>Game Master mode</strong> at the top of the window.</li><li>Open <strong>Galaxy</strong> and select a planet, on the map or in the list.</li><li>Look through its panel. Each section covers one part of the planet, such as who owns it, its battle, its supply lines, its environment, its buildings and its name.</li><li>Try something easy to see. In <strong>Ownership and forces</strong>, give the planet to another faction, then look at the galaxy map.</li></ol>
+<figure class="shot"><a href="../assets/guide/f6-galaxy.png"><img src="../assets/guide/f6-galaxy.png" alt="A planet selected in F6, with its panel open for editing." loading="lazy" width="1564" height="724"></a><figcaption>A planet selected in F6, with its panel open for editing.</figcaption></figure>
+<p>Turn Game Master mode off when you&#39;re done, and F6 goes back to the normal player view. In single-player the war is paused while it&#39;s on, so nothing changes while you work.</p>
+<figure class="shot"><a href="../assets/guide/gm-paint.png"><img src="../assets/guide/gm-paint.png" alt="Painting territory on the map in Game Master mode." loading="lazy" width="936" height="664"></a><figcaption>Painting territory on the map in Game Master mode.</figcaption></figure>
+<h3 id="redraw-the-front">Redraw the front</h3>
+<p>Selecting planets one by one gets slow. Switch the map to <strong>Paint</strong> mode and drag across the planets you want to give to a faction. To move a planet, select it and right-click an empty spot.</p>
+<p>For the whole galaxy at once, open <strong>Galaxy &gt; Bulk tools</strong>. It can give a sector to a faction, or generate supply lines, points of interest, special regions and names. Generated supply lines always connect every planet, with no dead ends.</p>
+<h3 id="give-your-players-something-to-do">Give your players something to do</h3>
+<p>Select a planet and open <strong>Battle and SEAF</strong> to start an invasion from an enemy planet of your choice. You&#39;ll have a defense for everyone to rally around, without waiting for the war to come up with one.</p>
+<p><strong>War</strong> has the other tools for keeping things moving, with events, modifiers, the clock and the effort to liberate Super Earth. Each random event can be switched on or off there, and you can set how often it happens.</p>
+<h3 id="working-on-a-server">Working on a server</h3>
+<p>On a war server, Game Master mode doesn&#39;t pause the war, since other people are playing. If you need it to stop, use <strong>Pause the war</strong>. <strong>Hide me from the squad lists</strong> keeps you out of the lists and counts that players see.</p>
+<p>If somebody lost their medals or Forge Credits, or deserves a bonus, <strong>F6 &gt; Command &gt; Economy admin</strong> can fix it. It changes a player&#39;s campaign wallet and their profile together, and can also set the shared Requisition, Science Points and samples.</p>
+<div class="web-tools"><h3 id="from-the-companion-site">From the companion site</h3>
+<p>With staff tools on, you can do the same work in a browser, without turning on Game Master mode. <strong>HQ &gt; World</strong> covers planets, sectors, supply lines and generators. <strong>HQ &gt; War</strong> has the clock, orders, events, zones and Planetary Annihilation. Each planet&#39;s page also has a <strong>Game Master</strong> section. Anything that removes, resets or hands over planets asks you to confirm first.</p></div></section>
+<section class="role-section" id="admin" data-role="admin"><h2>As an Admin</h2>
+<p>Give somebody the Game Master role on the <strong>War Server window &gt; Players</strong> page. You&#39;re asked to confirm, since they&#39;ll be able to change nearly everything. The same goes for the Admin role.</p>
+<p>To let your staff work in a browser, turn on <strong>Settings &gt; Companion site &gt; Let High Command and Game Masters use staff tools on the site</strong>.</p>
+<p><strong>Settings &gt; General &gt; World changes</strong> decides how long the server waits before it applies world changes by itself. With that set, a newly captured planet loads for everyone even when no admin is around.</p></section>
+<section class="role-section" id="solo" data-role="solo"><h2>In single-player</h2>
+<p>You can switch Game Master mode on and off as you please. Turning it off puts the war&#39;s pause back the way it was, so a war you had already paused stays paused.</p></section>
+<p class="role-empty" hidden>This chapter has no steps for that role. Choose a higher role to see more.</p>
+<section class="reference" id="reference"><h2>Reference</h2>
+<div class="reference-group" data-role="gamemaster"><h3 id="the-planet-panel">The planet panel</h3>
+<div class="table-wrap"><table><thead><tr><th>Section</th><th>What it&#39;s for</th></tr></thead><tbody><tr><td>Ownership and forces</td><td>Who owns the planet, and which special forces are there</td></tr><tr><td>Battle and SEAF</td><td>Invasions, enemy wars, progress, how a battle ends, SEAF presence</td></tr><tr><td>Supply links</td><td>The planet&#39;s supply lines</td></tr><tr><td>Special environment</td><td>Cities, factories, hives, biome, sky and celestial states</td></tr><tr><td>Points of interest</td><td>Strategic and story buildings</td></tr><tr><td>Multi-faction mix</td><td>A third faction in the battle, and the mix of enemies in missions</td></tr><tr><td>Names</td><td>The planet, its sector and its regions</td></tr></tbody></table></div>
+<h3 id="applying-changes-automatically">Applying changes automatically</h3>
+<p><strong>Galaxy &gt; Bulk tools</strong> has <strong>Automatic world apply</strong>, which loads map changes by itself after a delay you set.</p></div></section>
+<nav class="pager" aria-label="Chapters"><a class="prev" href="campaign-tools.html"><span>Previous</span>Campaigns and Tools</a><a class="next" href="victory.html"><span>Next chapter</span>Victory and Objectives</a></nav>
+</article>
+</div>
 </main>
 <footer class="foot">
   <p>Galactic War Architect is a fan-made mod for HellForge by 'vetaso'. It is not made or endorsed by Arrowhead Game Studios or Sony Interactive Entertainment.</p>

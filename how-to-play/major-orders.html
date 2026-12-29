@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b0b0c">
-<meta name="description" content="Orders written from the state of your war, shown in the game&#39;s own Major Order panel, paying medals and Forge Credits and steering every automatic system toward the same goal.">
+<meta name="description" content="Follow the war&#39;s goals, earn rewards, and use your medals to change what comes next.">
 <title>Major Orders - Galactic War Architect</title>
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/site.css">
@@ -19,18 +19,33 @@
   <div class="hazard" aria-hidden="true"></div>
 </header>
 <main class="page">
-<p class="crumbs"><a href="index.html">How to play</a></p>
+<div class="chapter">
+<nav class="toc contents" aria-label="On this page"><details open><summary>On this page</summary><ul><li><a href="#where-orders-come-from">Where orders come from</a></li><li><a href="#what-you-get-for-it">What you get for it</a></li><li><a href="#bigger-operations">Bigger operations</a></li><li><a href="#intel-orders-and-secondary-orders">Intel Orders and Secondary Orders</a></li><li><a href="#using-medals-to-change-an-order">Using medals to change an order</a></li><li data-role="player"><a href="#player">As a Player</a></li><li data-role="highcommand"><a href="#highcommand">As High Command</a></li><li data-role="gamemaster"><a href="#gamemaster">As a Game Master</a></li><li data-role="solo"><a href="#solo">In single-player</a></li><li class="to-reference"><a href="#reference">Reference</a></li></ul></details></nav>
+<article>
+<p class="crumbs"><a href="index.html">How to play</a> <span>Part 1: Fighting the war</span></p>
 <h1>Major Orders</h1>
-<p class="lead">Orders written from the state of your war, shown in the game&#39;s own Major Order panel, paying medals and Forge Credits and steering every automatic system toward the same goal. <a href="../features.html#major-orders">Feature overview</a></p>
-<section class="basics"><h2>How it works</h2>
-<p>Orders appear in the game&#39;s Major Order panel, in <strong>F6 &gt; Overview</strong> and on the ship&#39;s <strong>Galactic Campaign</strong> terminal, and they update as missions are played. They come from four places.</p>
-<ul><li><strong>The standing order</strong> shows the campaign&#39;s victory conditions while <a href="../how-to-play/victory.html">victory</a> is on.</li><li><strong>Dynamic orders</strong> are generated from the state of the war. The Architect looks at the fronts, picks the most pressing goals and writes the order, with a deadline in war hours and a reward.</li><li><strong>High Command and Game Master orders</strong> are written by hand with the order composer.</li><li><strong>Scenario orders</strong> come from a campaign file on their own schedule.</li></ul>
-<p>Two smaller kinds are listed after the Major Orders everywhere orders are shown.</p>
-<ul><li><strong>Intel Orders</strong>, such as &quot;INTEL ORDER: TERMINIDS&quot;, ask for samples from an enemy&#39;s worlds. Completing one reveals one of that enemy&#39;s strategic priorities.</li><li><strong>Secondary Orders</strong> follow events in the war, such as a city or point of interest being razed, a construction project to hold, enemy construction to disrupt, or a random war event. They are optional and pay no medals or Forge Credits. Saving the city or stopping the project is the reward.</li></ul>
-<p>When <strong>Order outcomes affect the war</strong> is on, success and failure also change the war. A won order can bring SEAF support or extra mission impact, a shift in Super Earth Command&#39;s posture, or a requisition grant. A failed one can bring a surge of the enemy concerned, an enemy event or the arrival of a new faction.</p>
-<p>Some dynamic orders open a named operation of two to five phases, themed to the enemy, such as a hive breaker against the Terminids or a factory strike against the Automatons. Each phase is built from the war as it stands when the last one ends, and a failure leads into a recovery phase such as a containment or a retake. The final phase pays the larger reward. Automatic support follows the order too: SEAF, the DSS and Super Earth Command each give a guaranteed share of their effort to its targets, and War Developments tags each move with its reason.</p>
-<p>Medals earned in missions give players a voice through <strong>Command Influence</strong>. Next to each new dynamic order, the Architect keeps up to two other candidates it considered. For a short window after the order is issued, 50 medals replaces it with one of those candidates, keeping the original deadline. 150 medals withdraws the order with no failure, and a new one is issued in its place. On a war server these become votes. Each player has one vote, every vote costs the same 20 medals by default, and the option with the most votes wins. Votes that lose are refunded. A recall withdraws the current order once more than half of the active players back it.</p></section>
-<p class="solo-note">Playing alone, you hold every role below at once. On a war server you see the parts your role allows.</p>
+<p class="lead">Major Orders give your war a direction. They&#39;re written from what&#39;s really happening on your map, and they pay a reward when you complete them.</p>
+<section class="basics"><h2 id="where-orders-come-from">Where orders come from</h2>
+<p>You&#39;ll find your orders where you&#39;re used to seeing them, in the game&#39;s own Major Order panel. Intel Orders and Secondary Orders are listed there as well, and their progress updates as you play.</p>
+<p>Most of them are <strong>dynamic orders</strong>. The Architect looks at the front, decides what matters most, and writes an order for it. It might ask you to save a planet that&#39;s about to fall, liberate one that&#39;s worth having, destroy a factory, kill a number of enemies, bring back samples, or get through a few days without losing any planets on a border. Each order has a deadline in war hours and a reward.</p>
+<p>Orders can also be written by people. High Command and Game Masters have an order composer, and a campaign file can bring orders of its own that arrive on a schedule. If your campaign has <a href="../how-to-play/victory.html">victory conditions</a>, they appear as a <strong>standing order</strong> that stays with you for the whole war.</p>
+<figure class="shot"><a href="../assets/guide/major-order.png"><img src="../assets/guide/major-order.png" alt="A Major Order from the Architect, in the game&#39;s own panel." loading="lazy" width="418" height="463"></a><figcaption>A Major Order from the Architect, in the game&#39;s own panel.</figcaption></figure>
+<h2 id="what-you-get-for-it">What you get for it</h2>
+<p>When an order succeeds, everyone who helped receives medals, Forge Credits or both, on the HellForge profile they played with.</p>
+<p>The whole war leans towards the order while it runs. SEAF, the DSS and Super Earth Command all give part of their effort to its targets, so you&#39;ll have more help there than usual. The enemy notices too, and may try to stop you.</p>
+<p>If <strong>Order outcomes affect the war</strong> is on, the result matters beyond the reward. A completed order might bring SEAF support, stronger missions, extra requisition or a bolder Super Earth Command. A failed one might bring an enemy surge, or even a new enemy.</p>
+<h2 id="bigger-operations">Bigger operations</h2>
+<p>Some orders have several objectives, and some let you choose between targets. Others open a named <strong>operation</strong>, which plays out over two to five phases and is themed to its enemy, such as breaking hives against the Terminids or striking factories against the Automatons.</p>
+<p>Each phase is written when the last one ends, so it fits the war as it is by then. If you fail one, the operation continues with a recovery phase, where you might have to contain the enemy or win back what was lost. The final phase pays the largest reward.</p>
+<h2 id="intel-orders-and-secondary-orders">Intel Orders and Secondary Orders</h2>
+<p>Two smaller kinds of order are listed after the Major Orders.</p>
+<p>An <strong>Intel Order</strong>, such as &quot;INTEL ORDER: TERMINIDS&quot;, asks for samples from one enemy&#39;s planets. Complete it and you learn one of the goals that enemy is working toward.</p>
+<p>A <strong>Secondary Order</strong> follows something that&#39;s happening in the war, like a city about to be destroyed or an enemy building project you could disrupt. They&#39;re optional and don&#39;t pay medals or Forge Credits. Your reward is that the city is saved, or the project is stopped.</p>
+<h2 id="using-medals-to-change-an-order">Using medals to change an order</h2>
+<p>You can have a say in what the next order is. When the Architect issues a dynamic order, it keeps up to two of the other ideas it had. For a short time afterwards, you can spend medals to swap the order for one of those. The deadline stays the same, so decide early. For more medals you can withdraw the current order altogether, without it counting as a failure, and get a new one in its place.</p>
+<p>On a war server the same choices are put to a vote. Every player has one vote at the same price, and the option with the most votes wins. If yours loses, you get your medals back. Players can also call for a <strong>recall</strong>, which withdraws the current order once more than half of the active players support it.</p></section>
+<div class="role-intro">
+<p>What you can do depends on your role. Playing alone, you have every role at once.</p>
 <div class="role-switch" role="group" aria-label="Show the guide for">
   <span class="role-switch-label">Show the guide for</span>
   <button type="button" data-show="solo" aria-pressed="true">Everything (single-player)</button>
@@ -39,25 +54,41 @@
   <button type="button" data-show="gamemaster" aria-pressed="false">Game Master</button>
   <button type="button" data-show="admin" aria-pressed="false">Admin</button>
 </div>
-<section class="role-section" data-role="player"><h2>As a Player</h2>
-<p>Orders tell you where your missions count for the most.</p>
-<ol><li>Read the orders in the game&#39;s Major Order panel, in <strong>F6 &gt; Overview</strong> or on the ship&#39;s <strong>Galactic Campaign</strong> terminal. Each shows its progress, targets and time left.</li><li>Play missions on the order&#39;s targets. The order lists each target with its state, and on the companion site&#39;s map the targets carry a yellow ring.</li><li>When the order is won, the reward goes to the profile you played with. If you were offline when it was won, play that campaign again with the same profile to collect it.</li></ol>
-<ol start="4"><li>To change the order, open <strong>F6 &gt; Command</strong>. While the petition window is open, pick one of the other candidate orders, or countermand the current one.</li><li>On a war server, vote for an option while the vote is open. You can change your vote for free, and your medals come back if your option loses. To back a recall you need to have earned medals on a mission in the last war day.</li></ol>
-<p>Tips:</p>
-<ul><li>Secondary Orders have short timers. A city under a razing order is saved by liberating its world or by winning its city objective in time.</li><li>An Intel Order reveals one of an enemy&#39;s goals. Knowing it lets High Command place support before the enemy acts on it.</li></ul></section>
-<section class="role-section" data-role="highcommand"><h2>As High Command</h2>
-<p>High Command can write one order of its own at a time, to point the group at a target the war has not picked.</p>
-<ol><li>Open <strong>High Command &gt; Compose a Major Order</strong> in F6 or on the ship&#39;s terminal.</li><li>Pick the kind, the enemy, the worlds or sector, the goal and the length, from 1 to 168 war hours.</li><li>Write the title (up to 60 characters), the brief (up to 400), and the success and failure text (up to 200 each). Each field counts as you type.</li><li>Choose the reward, either inside the range the Game Master set for High Command or the <strong>Standard reward</strong>, and issue the order.</li><li>While it runs, <strong>Your order under way &gt; Edit</strong> corrects its text, its time left (up to 168 war hours from its issue) or its reward. Progress is kept, and players are not told of the change.</li></ol>
-<p>High Command orders cannot carry war consequences. Those stay with the Game Master.</p>
-<div class="web-tools"><ul><li>On the companion site, <strong>HQ &gt; Orders</strong> composes a single-objective order with targets picked on the map, and <strong>Edit</strong> on your order under way corrects it.</li></ul></div></section>
-<section class="role-section" data-role="gamemaster"><h2>As a Game Master</h2>
-<p>The Game Master decides how often the war writes orders, which kinds it uses, and what they pay.</p>
-<ul><li><strong>F6 &gt; Rules &gt; Victory &gt; Major Orders</strong> turns dynamic orders on or off, sets how many run at once (1 to 4), the pause between them, their length, which kinds are used and how often, and the chance of multi-objective, choice and chained orders.</li><li><strong>Issue a new dynamic order</strong> and <strong>Cancel the dynamic orders</strong> act at once. Each running order has its own <strong>Cancel</strong> button.</li><li><strong>Edit</strong> on any running order, the Architect&#39;s own included, corrects its title, brief, success and failure text, its time left, its reward and its consequences. Its objectives and progress stay. An order that ends with a battle or with the work it tracks keeps that end.</li><li><strong>Compose an order</strong> offers every kind except chained operations, with chosen rewards, consequences and whether its outcome affects the war.</li><li><strong>Spendable order rewards</strong> chooses medals, Forge Credits, both or neither, and sets the reward range High Command may use.</li></ul>
-<div class="web-tools"><ul><li>On the companion site, <strong>HQ &gt; War</strong> issues, edits, cancels and completes orders, and <strong>Orders</strong> composes them with a Game Master&#39;s limits.</li></ul></div></section>
-<section class="role-section" data-role="solo"><h2>In single-player</h2>
-<p>You are the player, High Command and Game Master at once. Your missions complete the orders, your medals petition or countermand them, and you can compose your own from either composer.</p></section>
-<p class="role-empty" hidden>Nothing on this page is for that role. Choose a higher role to see more.</p>
-<nav class="pager"><a class="prev" href="game-master.html">Game Master</a><a class="next" href="high-command.html">High Command and the DSS</a></nav>
+</div>
+<section class="role-section" id="player" data-role="player"><h2>As a Player</h2>
+<ol><li>Read the order and look at its targets. Each one is listed with its current state, so you can see where help is still needed. On the companion site&#39;s map, the targets have a yellow ring.</li><li>Play missions that count toward it. For a liberation or defense that means going to the planet itself. For kills or samples, any planet that fits the order will do.</li><li>When the order succeeds, the reward goes to the profile you played with. If you were offline at that moment, play the campaign again with the same profile and you&#39;ll receive it then.</li></ol>
+<h3 id="voting-and-petitions">Voting and petitions</h3>
+<p>Open <strong>F6 &gt; Command</strong> to change the order. While the petition window is open, you can pick one of the other candidates. You can also countermand the current order from there.</p>
+<p>On a war server you vote for an option in the same place. Changing your mind is free while the vote is open. To support a recall, you need to have earned medals on a mission within the last war day.</p>
+<div class="box tip"><span class="box-label">Tip</span><p>Secondary Orders often have little time on them. To save a city from being razed, either win its city objective or liberate the whole planet before the countdown ends.</p></div></section>
+<section class="role-section" id="highcommand" data-role="highcommand"><h2>As High Command</h2>
+<p>You can have one order of your own running at a time. Use it to point the group at something the war hasn&#39;t noticed, or to back a plan you&#39;ve agreed on together.</p>
+<ol><li>Open <strong>High Command &gt; Compose a Major Order</strong>, in F6 or on the ship&#39;s terminal.</li><li>Choose the kind of order, the enemy, the planets or sector, the goal, and how long players have.</li><li>Write a title and a brief, and what players will read when it succeeds or fails. Each field counts your characters as you type.</li><li>Pick a reward. <strong>Standard reward</strong> is a good default, and you can choose your own within the range the Game Master allows.</li><li>Issue the order.</li></ol>
+<p>If you spot a mistake afterwards, use <strong>Your order under way &gt; Edit</strong>. You can correct the text, the time left and the reward. Progress is kept, and players aren&#39;t notified.</p>
+<p>Your orders can&#39;t have consequences for the war beyond their reward. Only Game Masters can add those.</p>
+<div class="box tip"><span class="box-label">Tip</span><p>An Intel Order tells you what an enemy is after. If you know which planet it wants, you can have support waiting there.</p></div>
+<div class="web-tools"><p>On the companion site, <strong>HQ &gt; Orders</strong> composes an order with a single objective, and you can pick its targets on the map. Your running order has an <strong>Edit</strong> button there too.</p></div></section>
+<section class="role-section" id="gamemaster" data-role="gamemaster"><h2>As a Game Master</h2>
+<p>You decide how often the war writes orders, which kinds it uses and what they pay. All of that is in <strong>F6 &gt; Rules &gt; Victory &gt; Major Orders</strong>.</p>
+<p>While the war runs, you can step in at any time. <strong>Issue a new dynamic order</strong> asks the Architect for a fresh one, and <strong>Cancel the dynamic orders</strong> clears them. Each running order also has its own <strong>Cancel</strong> and <strong>Edit</strong> buttons. You can edit any order, including those the Architect wrote, and its progress stays as it is.</p>
+<p><strong>Compose an order</strong> works like High Command&#39;s composer but goes further. You can choose the consequences, set any reward, and decide whether the outcome affects the war.</p>
+<div class="web-tools"><p>On the companion site, <strong>HQ &gt; War</strong> issues, edits, cancels and completes orders, and <strong>Orders</strong> composes them with a Game Master&#39;s limits.</p></div></section>
+<section class="role-section" id="solo" data-role="solo"><h2>In single-player</h2>
+<p>Your missions complete the orders, and your own medals change them. You can write orders with High Command&#39;s composer or the Game Master&#39;s, whichever suits the story you have in mind.</p></section>
+<p class="role-empty" hidden>This chapter has no steps for that role. Choose a higher role to see more.</p>
+<section class="reference" id="reference"><h2>Reference</h2>
+<div class="reference-group"><h3 id="what-it-costs-in-medals">What it costs in medals</h3>
+<div class="table-wrap"><table><thead><tr><th>Choice</th><th>Playing alone</th><th>On a war server</th></tr></thead><tbody><tr><td>Swap the order for another candidate</td><td>50 medals</td><td>A vote, 20 medals each by default</td></tr><tr><td>Withdraw the order</td><td>150 medals</td><td>A recall, supported by more than half of the active players</td></tr></tbody></table></div>
+<h3 id="what-secondary-orders-follow">What Secondary Orders follow</h3>
+<p>A city or point of interest being razed, a construction project to hold, enemy construction to disrupt, or a random war event.</p></div>
+<div class="reference-group" data-role="highcommand"><h3 id="limits-for-high-command-s-order">Limits for High Command&#39;s order</h3>
+<div class="table-wrap"><table><thead><tr><th>Part</th><th>Limit</th></tr></thead><tbody><tr><td>Orders at once</td><td>1</td></tr><tr><td>Length</td><td>1 to 168 war hours. Edits can&#39;t extend it past 168 from when it was issued</td></tr><tr><td>Title</td><td>60 characters</td></tr><tr><td>Brief</td><td>400 characters</td></tr><tr><td>Success and failure text</td><td>200 characters each</td></tr></tbody></table></div></div>
+<div class="reference-group" data-role="gamemaster"><h3 id="major-order-settings">Major Order settings</h3>
+<div class="table-wrap"><table><thead><tr><th>Setting</th><th>What it does</th></tr></thead><tbody><tr><td>Orders at once</td><td>1 to 4 dynamic orders</td></tr><tr><td>Pause and length</td><td>How long between orders, and how long players have</td></tr><tr><td>Kinds</td><td>Which kinds are used, and how often</td></tr><tr><td>Bigger orders</td><td>The chance of several objectives, a choice of targets, or an operation in phases</td></tr><tr><td>Spendable order rewards</td><td>Medals, Forge Credits, both or neither, and the range High Command may use</td></tr></tbody></table></div>
+<p>An edit can change an order&#39;s title, brief, success and failure text, time left, reward and consequences. Its objectives stay. An order that ends with a battle, or with the work it follows, keeps that ending. The composer offers every kind of order except operations in phases.</p></div></section>
+<nav class="pager" aria-label="Chapters"><a class="prev" href="missions.html"><span>Previous</span>Missions</a><a class="next" href="factions.html"><span>Next chapter</span>Factions and Diplomacy</a></nav>
+</article>
+</div>
 </main>
 <footer class="foot">
   <p>Galactic War Architect is a fan-made mod for HellForge by 'vetaso'. It is not made or endorsed by Arrowhead Game Studios or Sony Interactive Entertainment.</p>

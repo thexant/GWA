@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b0b0c">
-<meta name="description" content="Spend the Forge Credits you find in missions on warships that can be moved planet to planet, hold orbit over the fronts, land SEAF troops, and provide in-mission support for every helldiver on the world, with each ship building a service record of its own.">
+<meta name="description" content="Commission warships, keep them alive, and use them to support every helldiver on a planet.">
 <title>Battle Fleet - Galactic War Architect</title>
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/site.css">
@@ -19,18 +19,34 @@
   <div class="hazard" aria-hidden="true"></div>
 </header>
 <main class="page">
-<p class="crumbs"><a href="index.html">How to play</a></p>
+<div class="chapter">
+<nav class="toc contents" aria-label="On this page"><details open><summary>On this page</summary><ul><li><a href="#what-a-warship-does-for-you">What a warship does for you</a></li><li><a href="#paying-for-it">Paying for it</a></li><li><a href="#orbital-drydocks">Orbital Drydocks</a></li><li><a href="#moving-around">Moving around</a></li><li><a href="#keeping-it-alive">Keeping it alive</a></li><li><a href="#how-big-a-fleet-can-get">How big a fleet can get</a></li><li data-role="player"><a href="#player">As a Player</a></li><li data-role="highcommand"><a href="#highcommand">As High Command</a></li><li data-role="gamemaster"><a href="#gamemaster">As a Game Master</a></li><li data-role="admin"><a href="#admin">As an Admin</a></li><li data-role="solo"><a href="#solo">In single-player</a></li><li class="to-reference"><a href="#reference">Reference</a></li></ul></details></nav>
+<article>
+<p class="crumbs"><a href="index.html">How to play</a> <span>Part 2: Running the war</span></p>
 <h1>Battle Fleet</h1>
-<p class="lead">Spend the Forge Credits you find in missions on warships that can be moved planet to planet, hold orbit over the fronts, land SEAF troops, and provide in-mission support for every helldiver on the world, with each ship building a service record of its own. <a href="../features.html#fleet">Feature overview</a></p>
-<section class="basics"><h2>How it works</h2>
-<p>Forge Credits from missions are copied into the campaign, and your profile keeps them as well. Ships are bought and served at an <strong>Orbital Drydock</strong>, a point of interest on a Super Earth world. Commissioning, fitting modules and loading troops or charges all happen at a drydock, and a docked ship repairs 10% of its hull and refuels 20% each war hour. An <strong>E-710 Refinery</strong> refuels ships over its own world and linked worlds at half that rate, but does not repair them.</p>
-<div class="table-wrap"><table><thead><tr><th>Class</th><th>Size</th><th>Price</th><th>Role</th></tr></thead><tbody><tr><td>Frigate</td><td>2 tons</td><td>1,000 FC (1x)</td><td>The generalist: a small troop bay, two charges of any kind and one module slot</td></tr><tr><td>Troop Carrier</td><td>3 tons</td><td>1.4x</td><td>The SEAF specialist, with a 300-troop bay</td></tr><tr><td>Strike Cruiser</td><td>4 tons</td><td>1.8x</td><td>Attack charges such as orbitals, Eagles and sentries, with a built-in Orbital Battery and half the fire cooldown</td></tr><tr><td>Support Cruiser</td><td>4 tons</td><td>1.8x</td><td>Helldiver support charges such as boosters, operation bonuses and backpacks, with half the fire cooldown</td></tr><tr><td>Escort Destroyer</td><td>3 tons</td><td>1.5x</td><td>Heavy armour and a built-in Interdiction Field. Every ship in orbit with it takes half the wear and half the damage when a world falls</td></tr><tr><td>Fleet Tender</td><td>3 tons</td><td>1.5x</td><td>Built-in Logistics Deck and Research Bay. Repairs and refuels ships in orbit with it, and makes tows cheaper</td></tr><tr><td>Logistics Transport</td><td>3 tons</td><td>1.5x</td><td>Cargo only, for RES and supply units (see <a href="../how-to-play/strategy.html">Strategy and Logistics</a>)</td></tr></tbody></table></div>
-<p>A ship in orbit over a world makes every mission there count 10% more toward liberation or defense. Modules are fitted at a drydock for 500 FC each. An <strong>Orbital Battery</strong> raises the bonus to 20%, an <strong>Interdiction Field</strong> makes enemies 25% less likely to invade the world, a <strong>Logistics Deck</strong> makes its cities pay 25% more, and a <strong>Research Bay</strong> makes samples from it count 25% more. Each effect applies once over a world, however many ships are there.</p>
-<p><strong>Support charges</strong> are loaded at a drydock and cost 90 to 450 FC depending on what they give. Over a front world, <strong>Fire</strong> puts the charge into effect for 60 war minutes while the ship holds orbit. A booster charge works for every helldiver beside their own booster, and a stratagem charge gives each of them one more stratagem with unlimited uses.</p>
-<p><strong>SEAF troops</strong> cost 5 FC each. Landed troops give the world Heavy SEAF Presence and add liberation or defense, and they are spent at 4 an hour, so a full 100-troop bay lasts 25 war hours.</p>
-<p>Ships move along the supply lines. Each jump takes 6 war hours and 10% fuel by default. Away from a drydock a ship pays upkeep each war hour, more over a contested world, and its hull wears faster over enemy or invaded worlds. At 0% hull it is crippled and must reach a drydock or a Fleet Tender within 48 war hours, or it is lost. When a world falls, every ship over it takes a heavy hit and withdraws, and a ship already badly damaged is destroyed.</p>
-<p>On a war server the fleet is <strong>personal</strong>, with each player commanding their own ships with their own Forge Credits, or <strong>shared</strong>, with one fleet for the campaign.</p></section>
-<p class="solo-note">Playing alone, you hold every role below at once. On a war server you see the parts your role allows.</p>
+<p class="lead">The Forge Credits you find in missions can buy a warship, and later a whole fleet. Send one to a planet and every mission there counts for more. Take care of it, because it can be lost for good.</p>
+<section class="basics"><h2 id="what-a-warship-does-for-you">What a warship does for you</h2>
+<p>You still deploy from your own Super Destroyer. A warship is something extra that you command on the galaxy map, and it helps everybody who fights beneath it.</p>
+<p>Just by being in orbit, it makes every mission on that planet count 10% more. It can also fire <strong>support charges</strong>, which give every helldiver there a booster, an operation bonus or an extra stratagem with unlimited uses. Ships with a <strong>troop bay</strong> can land SEAF, who fight in your missions and push the battle forward by themselves.</p>
+<h2 id="paying-for-it">Paying for it</h2>
+<p>Ships cost Forge Credits, the ones you pick up in missions. They&#39;re copied into your campaign, so buying a ship takes nothing from your HellForge profile.</p>
+<p>Your first ship will probably be a <strong>Frigate</strong>. It&#39;s the cheapest, and it does a bit of everything. There are seven classes in all, and the others specialise in carrying troops, attacking, helping squads, protecting other ships, repairing them or hauling supplies. You&#39;ll find them side by side in the reference below.</p>
+<h2 id="orbital-drydocks">Orbital Drydocks</h2>
+<p>A <strong>drydock</strong> is your ships&#39; home port. It&#39;s a building on a Super Earth planet, bought in <a href="../how-to-play/strategy.html">Strategy</a> or placed by a Game Master. You go there to commission ships, fit modules, and load troops and charges. A ship at a drydock also repairs and refuels by itself.</p>
+<p>If a planet has an <strong>E-710 Refinery</strong>, ships over it and the planets linked to it can refuel there too, more slowly and without repairs.</p>
+<h2 id="moving-around">Moving around</h2>
+<p>Ships travel along supply lines. Each jump takes time and fuel, so plan the way home before you set off. The map shows which planets you can reach, and you&#39;ll be warned if a course would leave the ship stranded. If that happens anyway, an <strong>Emergency tow</strong> brings it back to the nearest drydock.</p>
+<figure class="shot"><a href="../assets/guide/ship-helm.png"><img src="../assets/guide/ship-helm.png" alt="Setting a course on a ship&#39;s Helm tab." loading="lazy" width="1883" height="514"></a><figcaption>Setting a course on a ship&#39;s Helm tab.</figcaption></figure>
+<h2 id="keeping-it-alive">Keeping it alive</h2>
+<p>A ship away from its drydock costs some upkeep, and more over a planet that&#39;s being fought for. Its hull also wears down faster over enemy or invaded planets.</p>
+<p>If the hull reaches zero, the ship is crippled. You then have 48 war hours to get it to a drydock or a Fleet Tender before it&#39;s gone. When a planet falls, every ship above it takes a heavy hit and withdraws, and one that was already badly damaged is destroyed.</p>
+<p>A lost ship doesn&#39;t come back, though the <strong>Memorial</strong> remembers it. The ones that make it home build up a service record with their battles, victories, honours and titles, and you can add to their story yourself.</p>
+<div class="box tip"><span class="box-label">Tip</span><p>Check the hull before you leave a ship over a contested planet for the night. Below 25% it loses part of its bonus, and it may not survive if the planet falls.</p></div>
+<h2 id="how-big-a-fleet-can-get">How big a fleet can get</h2>
+<p>The fleet shares a limit called <strong>tonnage</strong>, which grows with the size of the map and the number of players. Ships beyond your share are more expensive to run. When you don&#39;t need a ship, send it to the <strong>Reserve</strong>. It&#39;s safe there and costs nothing, and you can recall it later.</p>
+<p>On a war server, the fleet can be <strong>personal</strong>, where everyone commands their own ships, or <strong>shared</strong>, with one fleet for the whole group.</p></section>
+<div class="role-intro">
+<p>What you can do depends on your role. Playing alone, you have every role at once.</p>
 <div class="role-switch" role="group" aria-label="Show the guide for">
   <span class="role-switch-label">Show the guide for</span>
   <button type="button" data-show="solo" aria-pressed="true">Everything (single-player)</button>
@@ -39,21 +55,39 @@
   <button type="button" data-show="gamemaster" aria-pressed="false">Game Master</button>
   <button type="button" data-show="admin" aria-pressed="false">Admin</button>
 </div>
-<section class="role-section" data-role="player"><h2>As a Player</h2>
-<ol><li>Open <strong>F6 &gt; Command</strong> or the ship&#39;s terminal. You need an <strong>Orbital Drydock</strong> first, bought in Strategy or placed by a Game Master.</li><li>Press <strong>Commission</strong> and choose the ship&#39;s class, its drydock and a name.</li><li>At the drydock, load SEAF troops and support charges, and fit a module if you want one. <strong>Rush refit</strong> fills hull and fuel at once.</li><li>Select a world on the Galaxy map, then press <strong>Set course</strong> on the ship&#39;s <strong>Helm</strong> tab. The map shows the worlds within fuel range, and the tab warns you before a course that would strand the ship.</li><li>Over a front world, <strong>Fire</strong> a charge from the <strong>Magazine</strong> tab, or land troops from the <strong>SEAF</strong> tab.</li><li>When a ship is not needed, send it to the <strong>Reserve</strong> from a drydock and recall it later.</li><li><strong>Paint</strong> sets the ship&#39;s SEAF colours, and <strong>Record</strong> shows its history and lets you write its lore.</li></ol>
-<p>The companion site&#39;s <strong>Cmd</strong> tab gives the same orders from a browser, and its <strong>Fleet</strong> tab shows every ship in service. In a shared fleet, your orders become requests for High Command.</p>
-<p>Tips:</p>
-<ul><li>Park a ship over the world your squad is about to fight on. The 10% bonus applies to every mission there, yours and everyone else&#39;s.</li><li>Watch the hull before staying over a contested world for long. A ship below 25% hull loses part of its bonus, and one that is badly damaged when the world falls is lost.</li><li>A stranded ship can be brought home by <strong>Emergency tow</strong>, which takes it to the nearest drydock.</li><li>Charges stop the moment the ship leaves orbit, so fire them when the squad is about to deploy.</li></ul></section>
-<section class="role-section" data-role="highcommand"><h2>As High Command</h2>
-<ul><li>In a shared fleet, command every ship directly and answer captains&#39; requests.</li></ul></section>
-<section class="role-section" data-role="gamemaster"><h2>As a Game Master</h2>
-<ul><li><strong>F6 &gt; Command &gt; Settings &gt; Battle Fleet</strong> sets prices, travel time, upkeep, charges per world, the fire cooldown and which charges are on sale. Presets give a Standard, War server or Relaxed fleet.</li><li><strong>Economy admin</strong> grants or takes Forge Credits.</li><li>Place Orbital Drydocks free from the planet panel&#39;s <strong>Points of interest</strong>.</li></ul></section>
-<section class="role-section" data-role="admin"><h2>As an Admin</h2>
-<ul><li><strong>War Server window &gt; Settings &gt; War server fleet</strong> chooses <strong>Personal</strong>, <strong>Shared</strong> or <strong>Off</strong>.</li><li>The <strong>Fleet</strong> page lists every ship by captain. Refit a ship, send it to the nearest drydock, move it, rename it, edit its lore or remove it.</li></ul></section>
-<section class="role-section" data-role="solo"><h2>In single-player</h2>
-<p>The fleet is yours alone, paid from your own Forge Credits, with the whole tonnage pool as your share.</p></section>
-<p class="role-empty" hidden>Nothing on this page is for that role. Choose a higher role to see more.</p>
-<nav class="pager"><a class="prev" href="strategy.html">Strategy and Logistics</a><a class="next" href="outfits.html">Outfits</a></nav>
+</div>
+<section class="role-section" id="player" data-role="player"><h2>As a Player</h2>
+<h3 id="your-first-ship">Your first ship</h3>
+<ol><li>Make sure Super Earth has an Orbital Drydock. The first one in a campaign is free in Strategy.</li><li>Open <strong>F6 &gt; Command</strong>, or the ship&#39;s terminal, and press <strong>Commission</strong>. Choose a class, a drydock and a name.</li><li>While the ship is still at the drydock, load it with SEAF troops and support charges. You can also fit a module. If its hull or fuel is low, <strong>Rush refit</strong> fills both at once.</li><li>Select a planet on the Galaxy map and press <strong>Set course</strong> on the ship&#39;s <strong>Helm</strong> tab.</li><li>When it arrives over a front planet, use <strong>Fire</strong> on the <strong>Magazine</strong> tab, or land your troops from the <strong>SEAF</strong> tab.</li></ol>
+<div class="box tip"><span class="box-label">Tip</span><p>Fire a charge just before your squad deploys. It lasts for 60 war minutes, but it stops as soon as the ship leaves orbit.</p></div>
+<h3 id="making-it-yours">Making it yours</h3>
+<p><strong>Paint</strong> sets the colours your ship&#39;s SEAF wear in missions. <strong>Record</strong> shows everything the ship has been through, and lets you write its lore.</p>
+<p>You can give the same orders from a browser on the companion site&#39;s <strong>Cmd</strong> tab, and its <strong>Fleet</strong> tab shows every ship in service. If your server shares one fleet, your orders go to High Command as requests.</p></section>
+<section class="role-section" id="highcommand" data-role="highcommand"><h2>As High Command</h2>
+<p>In a shared fleet, you command every ship directly and answer the requests of its captains.</p></section>
+<section class="role-section" id="gamemaster" data-role="gamemaster"><h2>As a Game Master</h2>
+<p><strong>F6 &gt; Command &gt; Settings &gt; Battle Fleet</strong> sets what ships cost, how fast they travel, their upkeep, and which charges are for sale. If you don&#39;t want to go through it line by line, start with the <strong>Standard</strong>, <strong>War server</strong> or <strong>Relaxed</strong> preset.</p>
+<p>You can place drydocks for free from a planet&#39;s <strong>Points of interest</strong>, and <strong>Economy admin</strong> gives or takes Forge Credits.</p></section>
+<section class="role-section" id="admin" data-role="admin"><h2>As an Admin</h2>
+<p><strong>War Server window &gt; Fleet &gt; Rules</strong> chooses between <strong>Personal</strong>, <strong>Shared</strong> and <strong>Off</strong>. The <strong>Fleet</strong> page lists every ship by its captain, and lets you refit, move, rename or remove one, send it to the nearest drydock, or edit its lore.</p></section>
+<section class="role-section" id="solo" data-role="solo"><h2>In single-player</h2>
+<p>The fleet is yours alone. You pay for it with your own Forge Credits and have all of the tonnage to yourself.</p></section>
+<p class="role-empty" hidden>This chapter has no steps for that role. Choose a higher role to see more.</p>
+<section class="reference" id="reference"><h2>Reference</h2>
+<div class="reference-group"><h3 id="ship-classes">Ship classes</h3>
+<p>A Frigate costs 1,000 FC by default. The other prices are multiples of that.</p>
+<div class="table-wrap"><table><thead><tr><th>Class</th><th>Size</th><th>Price</th><th>What it&#39;s for</th></tr></thead><tbody><tr><td>Frigate</td><td>2&#160;tons</td><td>1,000&#160;FC</td><td>A bit of everything. A small troop bay, two charges of any kind and one module slot</td></tr><tr><td>Troop Carrier</td><td>3&#160;tons</td><td>1.4x</td><td>SEAF, with a bay for 300 troops</td></tr><tr><td>Strike Cruiser</td><td>4&#160;tons</td><td>1.8x</td><td>Attack charges such as orbitals, Eagles and sentries. Has a built-in Orbital Battery and half the fire cooldown</td></tr><tr><td>Support Cruiser</td><td>4&#160;tons</td><td>1.8x</td><td>Charges that help helldivers, such as boosters, operation bonuses and backpacks. Half the fire cooldown</td></tr><tr><td>Escort Destroyer</td><td>3&#160;tons</td><td>1.5x</td><td>Protection. Heavy armour and a built-in Interdiction Field. Ships in orbit with it take half the wear, and half the damage when a planet falls</td></tr><tr><td>Fleet Tender</td><td>3&#160;tons</td><td>1.5x</td><td>Repairs and refuels ships in orbit with it, and makes tows cheaper. Built-in Logistics Deck and Research Bay</td></tr><tr><td>Logistics Transport</td><td>3&#160;tons</td><td>1.5x</td><td>Carries RES and supply units, and nothing else</td></tr></tbody></table></div>
+<h3 id="modules">Modules</h3>
+<p>Modules cost 500 FC each and are fitted at a drydock. Each effect counts once per planet, however many ships are there.</p>
+<div class="table-wrap"><table><thead><tr><th>Module</th><th>Effect</th></tr></thead><tbody><tr><td>Orbital Battery</td><td>Raises the mission bonus to 20%</td></tr><tr><td>Interdiction Field</td><td>Enemies are 25% less likely to invade the planet</td></tr><tr><td>Logistics Deck</td><td>The planet&#39;s cities pay 25% more</td></tr><tr><td>Research Bay</td><td>Samples from the planet count 25% more</td></tr></tbody></table></div>
+<h3 id="running-costs-and-times">Running costs and times</h3>
+<div class="table-wrap"><table><thead><tr><th>Thing</th><th>Default</th></tr></thead><tbody><tr><td>Support charge</td><td>90 to 450 FC, depending on what it gives. Lasts 60 war minutes</td></tr><tr><td>SEAF troops</td><td>5 FC each. They&#39;re used up at 4 an hour, so 100 last 25 war hours. They give Heavy SEAF Presence while they fight</td></tr><tr><td>One jump</td><td>6 war hours and 10% fuel</td></tr><tr><td>At a drydock</td><td>Repairs 10% hull and refuels 20% each war hour</td></tr><tr><td>At an E-710 Refinery</td><td>Refuels at half that rate</td></tr></tbody></table></div>
+<p>A booster charge works beside each helldiver&#39;s own booster.</p></div>
+<div class="reference-group" data-role="gamemaster"><h3 id="more-fleet-settings">More fleet settings</h3>
+<p>The same page also sets how many charges can be in effect over one planet, and the cooldown between firing them.</p></div></section>
+<nav class="pager" aria-label="Chapters"><a class="prev" href="strategy.html"><span>Previous</span>Strategy and Logistics</a><a class="next" href="war-server.html"><span>Next chapter</span>War Servers</a></nav>
+</article>
+</div>
 </main>
 <footer class="foot">
   <p>Galactic War Architect is a fan-made mod for HellForge by 'vetaso'. It is not made or endorsed by Arrowhead Game Studios or Sony Interactive Entertainment.</p>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b0b0c">
-<meta name="description" content="Give a campaign a way to be won or lost, from driving every enemy out to holding the line until a real-world deadline, shown in game as the campaign&#39;s standing Major Order.">
+<meta name="description" content="Decide how your war can be won or lost, from simple goals to a date on the calendar.">
 <title>Victory and Objectives - Galactic War Architect</title>
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/site.css">
@@ -19,15 +19,27 @@
   <div class="hazard" aria-hidden="true"></div>
 </header>
 <main class="page">
-<p class="crumbs"><a href="index.html">How to play</a></p>
+<div class="chapter">
+<nav class="toc contents" aria-label="On this page"><details open><summary>On this page</summary><ul><li><a href="#winning-and-losing">Winning and losing</a></li><li><a href="#objectives-from-your-own-map">Objectives from your own map</a></li><li><a href="#building-your-own-rules">Building your own rules</a></li><li><a href="#ending-on-a-date">Ending on a date</a></li><li><a href="#when-it-s-over">When it&#39;s over</a></li><li data-role="player"><a href="#player">As a Player</a></li><li data-role="gamemaster"><a href="#gamemaster">As a Game Master</a></li><li data-role="solo"><a href="#solo">In single-player</a></li><li class="to-reference"><a href="#reference">Reference</a></li></ul></details></nav>
+<article>
+<p class="crumbs"><a href="index.html">How to play</a> <span>Part 5: Shaping the galaxy</span></p>
 <h1>Victory and Objectives</h1>
-<p class="lead">Give a campaign a way to be won or lost, from driving every enemy out to holding the line until a real-world deadline, shown in game as the campaign&#39;s standing Major Order. <a href="../features.html#victory">Feature overview</a></p>
-<section class="basics"><h2>How it works</h2>
-<p>Victory conditions are optional. When they are set, the Architect checks them as the war runs and shows them in game as the campaign&#39;s standing Major Order, with progress for each goal.</p>
-<p><strong>Rolled objectives</strong> are drawn from the map&#39;s own sectors, worlds and enemies. <strong>Condition trees</strong> let you build exact rules out of territory, factions, timed goals and campaign records such as liberations, defenses and missions won. For example, a campaign can be won by eliminating the Automatons AND holding 60% of the galaxy, and lost if Super Earth stays fallen too long OR less than 20% of the galaxy is held.</p>
-<p>A <strong>real-world deadline</strong> ends the war on a chosen date. The share of the galaxy held at that moment decides the outcome.</p>
-<p>When a campaign is won or lost, its war pauses and the result is recorded. <strong>Keep playing</strong> carries on with the outcome kept in the campaign&#39;s history.</p></section>
-<p class="solo-note">Playing alone, you hold every role below at once. On a war server you see the parts your role allows.</p>
+<p class="lead">A campaign can go on for as long as you enjoy it. If you&#39;d rather have an ending to fight for, you can decide what it takes to win, and what it takes to lose.</p>
+<section class="basics"><h2 id="winning-and-losing">Winning and losing</h2>
+<p>Victory conditions are optional. Without them the war simply goes on, which is a perfectly good way to play.</p>
+<p>With them, you could win by driving every enemy out of the galaxy, by eliminating one of them, by holding a large enough share of the planets, or by completing a set of objectives. You can lose too, for example if Super Earth stays fallen for too long or too little of the galaxy is left.</p>
+<p>You always know how you&#39;re doing. The conditions appear in the game&#39;s Major Order panel as the campaign&#39;s <strong>standing order</strong>, with progress for each goal.</p>
+<h2 id="objectives-from-your-own-map">Objectives from your own map</h2>
+<p>If you&#39;re not sure what to aim for, let the Architect choose. <strong>Rolled objectives</strong> are drawn from your campaign&#39;s own planets, sectors and enemies. You might have to liberate certain sectors, hold some planets for a number of hours, win a number of defenses, or eliminate an enemy completely.</p>
+<h2 id="building-your-own-rules">Building your own rules</h2>
+<p>For more control, you can combine conditions with AND, OR and NOT.</p>
+<div class="box example"><span class="box-label">Example</span><p>You win if the Automatons are eliminated AND you hold 60% of the galaxy. You lose if Super Earth stays fallen for too long OR you hold less than 20% of the galaxy.</p></div>
+<h2 id="ending-on-a-date">Ending on a date</h2>
+<p>You can also choose a real date for the war to end. Whatever share of the galaxy you hold at that moment decides the result. It suits a group that wants one big push toward a final evening together.</p>
+<h2 id="when-it-s-over">When it&#39;s over</h2>
+<p>When a campaign is won or lost, the war pauses and the result goes into its history. If you&#39;re not ready to leave, press <strong>Keep playing</strong>. The result stays recorded, and the war carries on.</p></section>
+<div class="role-intro">
+<p>What you can do depends on your role. Playing alone, you have every role at once.</p>
 <div class="role-switch" role="group" aria-label="Show the guide for">
   <span class="role-switch-label">Show the guide for</span>
   <button type="button" data-show="solo" aria-pressed="true">Everything (single-player)</button>
@@ -36,16 +48,21 @@
   <button type="button" data-show="gamemaster" aria-pressed="false">Game Master</button>
   <button type="button" data-show="admin" aria-pressed="false">Admin</button>
 </div>
-<section class="role-section" data-role="player"><h2>As a Player</h2>
-<ul><li>Follow the goals in <strong>F6 &gt; Overview</strong>, on the ship&#39;s terminal, or in the game&#39;s Major Order panel.</li><li>The companion site shows the outcome across the top of the page when the war is decided.</li></ul>
-<p>Tips:</p>
-<ul><li>A hold objective needs a world kept for a number of hours. Keep SEAF or a ship on it so it does not fall while the squad is elsewhere.</li></ul></section>
-<section class="role-section" data-role="gamemaster"><h2>As a Game Master</h2>
-<ol><li>Open <strong>F6 &gt; Rules &gt; Victory</strong> and choose how the war is decided: off, a random roll, chosen conditions, or <strong>Build conditions (AND / OR / NOT)</strong>.</li><li>Set the number of rolled objectives and, if you want one, the real-world deadline.</li><li>During the war, mark an objective won or set its progress by hand when the story calls for it.</li><li>When the campaign is decided, press <strong>Keep playing</strong> to continue it.</li></ol></section>
-<section class="role-section" data-role="solo"><h2>In single-player</h2>
-<p>You choose the victory conditions when you create the campaign, in F6 or the Campaign Manager, and can change them later in <strong>F6 &gt; Rules &gt; Victory</strong>.</p></section>
-<p class="role-empty" hidden>Nothing on this page is for that role. Choose a higher role to see more.</p>
-<nav class="pager"><a class="prev" href="missions.html">Missions</a><a class="next" href="campaign-tools.html">Campaigns and Tools</a></nav>
+</div>
+<section class="role-section" id="player" data-role="player"><h2>As a Player</h2>
+<p>Follow the goals in the game&#39;s Major Order panel, where they stay for the whole war. On a war server, the companion site shows the result across the top of the page once the war is decided.</p>
+<div class="box tip"><span class="box-label">Tip</span><p>If an objective asks you to hold a planet for some time, keep SEAF or a warship there, so it doesn&#39;t fall while your squad is somewhere else.</p></div></section>
+<section class="role-section" id="gamemaster" data-role="gamemaster"><h2>As a Game Master</h2>
+<ol><li>Open <strong>F6 &gt; Rules &gt; Victory</strong> and choose how the war is decided. You can turn it off, let the Architect roll, choose the conditions, or use <strong>Build conditions (AND / OR / NOT)</strong>.</li><li>Set how many objectives are rolled, and add a real-world deadline if you want one.</li><li>During the war, you can mark an objective as won or change its progress, in case the story takes a turn nobody planned for.</li><li>When the campaign is decided, <strong>Keep playing</strong> continues it.</li></ol></section>
+<section class="role-section" id="solo" data-role="solo"><h2>In single-player</h2>
+<p>Choose the conditions when you create a campaign, in F6 or the Campaign Manager. You can change them later in <strong>F6 &gt; Rules &gt; Victory</strong>.</p></section>
+<p class="role-empty" hidden>This chapter has no steps for that role. Choose a higher role to see more.</p>
+<section class="reference" id="reference"><h2>Reference</h2>
+<div class="reference-group" data-role="gamemaster"><h3 id="condition-trees">Condition trees</h3>
+<p>Conditions can be nested up to four levels deep, with one tree each for victory, defeat and an optional draw. They can use territory, factions, timed goals, and campaign records such as liberations, defenses and missions won.</p></div></section>
+<nav class="pager" aria-label="Chapters"><a class="prev" href="game-master.html"><span>Previous</span>Game Master</a><span></span></nav>
+</article>
+</div>
 </main>
 <footer class="foot">
   <p>Galactic War Architect is a fan-made mod for HellForge by 'vetaso'. It is not made or endorsed by Arrowhead Game Studios or Sony Interactive Entertainment.</p>

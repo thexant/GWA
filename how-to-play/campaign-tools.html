@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b0b0c">
-<meta name="description" content="Keep as many wars as you like, set each one up in just five steps or from a single seed, generate entirely new galaxies, write custom scenarios, rename the planets, recolour SEAF and create your own stratagems.">
+<meta name="description" content="Start a new war your way, generate a whole galaxy, and make stratagems of your own.">
 <title>Campaigns and Tools - Galactic War Architect</title>
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/site.css">
@@ -19,18 +19,38 @@
   <div class="hazard" aria-hidden="true"></div>
 </header>
 <main class="page">
-<p class="crumbs"><a href="index.html">How to play</a></p>
+<div class="chapter">
+<nav class="toc contents" aria-label="On this page"><details open><summary>On this page</summary><ul><li><a href="#campaigns">Campaigns</a></li><li><a href="#choosing-where-to-start">Choosing where to start</a></li><li><a href="#seeds">Seeds</a></li><li><a href="#generating-a-galaxy">Generating a galaxy</a></li><li><a href="#the-stratagem-creator">The Stratagem Creator</a></li><li><a href="#helldiver-identities">Helldiver Identities</a></li><li><a href="#seaf-uniforms">SEAF uniforms</a></li><li><a href="#war-chapters">War Chapters</a></li><li><a href="#sharing-what-you-make">Sharing what you make</a></li><li data-role="gamemaster"><a href="#gamemaster">As a Game Master</a></li><li data-role="admin"><a href="#admin">As an Admin</a></li><li data-role="solo"><a href="#solo">In single-player</a></li><li class="to-reference"><a href="#reference">Reference</a></li></ul></details></nav>
+<article>
+<p class="crumbs"><a href="index.html">How to play</a> <span>Part 5: Shaping the galaxy</span></p>
 <h1>Campaigns and Tools</h1>
-<p class="lead">Keep as many wars as you like, set each one up in just five steps or from a single seed, generate entirely new galaxies, write custom scenarios, rename the planets, recolour SEAF and create your own stratagems. <a href="../features.html#campaign-tools">Feature overview</a></p>
-<section class="basics"><h2>How it works</h2>
-<p>Each campaign is a separate save with its own war, history, rules and economy, and there is no limit on how many you keep. Switching campaigns loads the other war&#39;s map at the next login.</p>
-<p><strong>New campaign</strong> walks through five steps. Start from a <strong>Clean Slate</strong> (every world Super Earth&#39;s), the <strong>original war</strong>, <strong>random fronts</strong> dealt from a seed, a <strong>Colonization frontier</strong>, or a saved template. Then set the pacing, which enemies take part and how they behave, how the war is won, and extras such as faction arrivals and city razing. <strong>Estimate its duration</strong> plays the setup through with the war engine and tells you roughly how long it will last.</p>
-<p><strong>Generate map</strong> builds a new galaxy. Choose the planet count, how the worlds are spread, how dense the supply lines are, and whether to add points of interest, special regions, names and biomes. The generator always keeps the supply network in one connected group, and Super Earth can sit anywhere on it.</p>
-<p>The <strong>Stratagem Creator</strong> builds new stratagems from vanilla ones: name, description, input code, cooldown, uses, and the values of whatever it delivers. Depending on the stratagem that covers damage, armor penetration, explosions, projectiles, magazines, fire rate, health, pod contents and menu traits. The usual values come first with the vanilla number beside each, and the rest sit under <strong>Advanced</strong>. The vanilla stratagem keeps its own values. Each can sit in the loadout picker or be kept for issuing only. Created stratagems load when the game starts. The <strong>Stratagem Catalog</strong> lists the vanilla and created stratagems High Command may issue, each with a cooldown and an optional Requisition price.</p>
-<p><strong>Helldiver Identities</strong> give each life its own soldier, with a name, rank, statistics, honours and history, and an optional crew roster, solo or in a squad. On a war server the Game Master can leave the choice to each player, without rank bonuses.</p>
-<p>A <strong>War Chapter</strong> steers a war that is already under way. You export a briefing with the war&#39;s worlds, fronts and recent history, someone writes one chapter or a short series from it, and you look it over before it starts. While it runs, it gives the enemies goals and planned attacks, issues its own orders and dispatches, and moves to different stages depending on how players do. Players can still beat it. When it ends, the enemies go back to their own goals and habits, and what happened in the war stays.</p>
-<p>The <strong>Campaign Manager</strong> is a desktop window for campaigns while the game is closed. It creates them with the full setup form or from a seed, loads, imports, exports and deletes them, adjusts a campaign&#39;s economy, and then opens HellForge with your choice.</p></section>
-<p class="solo-note">Playing alone, you hold every role below at once. On a war server you see the parts your role allows.</p>
+<p class="lead">Every campaign can be a completely different war. This chapter covers the tools that shape one before it starts, and a few that change it along the way.</p>
+<section class="basics"><h2 id="campaigns">Campaigns</h2>
+<p>Each campaign is its own war with its own map, rules, history and money. You can have as many as you like and move between them whenever you want. When you switch, the other war&#39;s map loads at your next login.</p>
+<p>You can create, import and export them under <strong>Singleplayer</strong> in the Architect Launcher while the game is closed, or in <strong>F6 &gt; Campaign</strong> while you play. <strong>Manage campaigns</strong> in the launcher opens the <strong>Campaign Manager</strong>, which can also adjust a campaign&#39;s money, zones and depots and keeps your templates.</p>
+<h2 id="choosing-where-to-start">Choosing where to start</h2>
+<p>A new campaign takes five short steps, and the first one matters the most. You pick your <strong>starting galaxy</strong>.</p>
+<ul><li><strong>Clean Slate</strong> gives every planet to Super Earth. It&#39;s an empty stage, and you decide where the enemies go.</li><li><strong>The original war</strong> starts from the game&#39;s own front lines.</li><li><strong>Random fronts</strong> deals the enemies new territory.</li><li><strong>Colonization frontier</strong> starts you small, on a map you build outward.</li><li><strong>A template</strong> is a setup you saved earlier.</li></ul>
+<p>After that come the pacing, the enemies, how the war is won, and extras such as new arrivals and city razing. Press <strong>Estimate its duration</strong> before you create it. The Architect plays the setup through and tells you roughly how long the war will take, which can save you from starting a war that takes a year when you wanted a weekend.</p>
+<h2 id="seeds">Seeds</h2>
+<p>A <strong>seed</strong> is a line of text that builds a whole campaign. The same seed always gives the same war, so you can share one with a friend and compare how you each get on.</p>
+<h2 id="generating-a-galaxy">Generating a galaxy</h2>
+<p>If you&#39;re tired of the old map, <strong>Generate map</strong> makes a new one with anything from 4 to 512 planets. You choose how they&#39;re spread out, how dense the supply lines are, and whether it should come with points of interest, special regions, names and biomes. Super Earth can be anywhere on it. All the planets are always connected, so you never end up with one nobody can reach.</p>
+<h2 id="the-stratagem-creator">The Stratagem Creator</h2>
+<p>The <strong>Stratagem Creator</strong> starts from a stratagem you know and lets you make it yours. Give it a name, a description and an input code, then change its cooldown, its uses, and the numbers behind whatever it delivers. The vanilla value is shown beside each one, so you can always see how far you&#39;ve gone. The original stratagem stays as it was.</p>
+<p>You can let players pick your creation in their loadout, or keep it as something High Command hands out. For that there&#39;s the <strong>Stratagem Catalog</strong>, which lists every stratagem High Command may issue, each with a cooldown and, if you like, a price.</p>
+<figure class="shot"><a href="../assets/guide/stratagem-creator.png"><img src="../assets/guide/stratagem-creator.png" alt="A stratagem in the Stratagem Creator." loading="lazy" width="735" height="662"></a><figcaption>A stratagem in the Stratagem Creator.</figcaption></figure>
+<h2 id="helldiver-identities">Helldiver Identities</h2>
+<p>With <strong>Helldiver Identities</strong>, every life you live is a different soldier. Each one has a name, a rank, statistics and honours, and their history is kept after they fall. You can also have a crew roster. It works alone and in a squad, and on a war server the Game Master can let each player decide for themselves.</p>
+<h2 id="seaf-uniforms">SEAF uniforms</h2>
+<p>You can recolour the SEAF troopers who fight beside you. Pick a standard palette for everybody, then give your regiments and troop-carrying ships colours of their own.</p>
+<h2 id="war-chapters">War Chapters</h2>
+<p>A <strong>War Chapter</strong> adds a story to a war that&#39;s already running. You export a briefing with the state of your war, and somebody writes a chapter from it, or a short series. You look it over before it starts.</p>
+<p>While it runs, the enemies get goals and planned attacks, and the chapter sends its own orders and dispatches. It moves through stages depending on how your players do, and they can beat it. When it&#39;s over, the enemies return to their own plans, and everything that happened stays part of your war.</p>
+<h2 id="sharing-what-you-make">Sharing what you make</h2>
+<p>Settings, rules, maps and entire campaigns can all be saved as files and shared. You can also make new ones with the <a href="../tools/index.html">creator tools</a> on the mod&#39;s website. If you&#39;d like to look back at a campaign, the <strong>War Timeline</strong> exports its history as something you can read.</p></section>
+<div class="role-intro">
+<p>What you can do depends on your role. Playing alone, you have every role at once.</p>
 <div class="role-switch" role="group" aria-label="Show the guide for">
   <span class="role-switch-label">Show the guide for</span>
   <button type="button" data-show="solo" aria-pressed="true">Everything (single-player)</button>
@@ -39,19 +59,40 @@
   <button type="button" data-show="gamemaster" aria-pressed="false">Game Master</button>
   <button type="button" data-show="admin" aria-pressed="false">Admin</button>
 </div>
-<section class="role-section" data-role="gamemaster"><h2>As a Game Master</h2>
-<ul><li>Rename places from the planet panel&#39;s <strong>Names</strong> section, or roll names for the whole galaxy in <strong>Galaxy &gt; Bulk tools</strong>.</li></ul>
-<ul><li>While a War Chapter runs, follow its stages and set its strength, pause it or end it: <strong>F6 &gt; Campaign &gt; War Chapter</strong>, or <strong>F6 &gt; War</strong> on a war server.</li><li>Create stratagems and fill the catalog in <strong>F6 &gt; Rules &gt; Stratagem Creator</strong>, the Campaign Manager&#39;s <strong>Stratagems</strong> page, or the companion site&#39;s GM tools.</li><li>Restart the game after changing created stratagems; on a war server, players restart too.</li><li>Turn on <strong>Production</strong> in the Stratagem Creator to let chosen facilities make a stratagem for <a href="../how-to-play/strategy.html">Frontline Logistics</a>. Set its production time, RES cost, space and uses per mission.</li></ul></section>
-<section class="role-section" data-role="admin"><h2>As an Admin</h2>
-<ul><li>On a war server, campaigns are made and switched on the <strong>War Server window &gt; Campaigns</strong> page. It opens the Campaign Manager on the server&#39;s own campaigns. To bring your own campaign, export it and import it there.</li><li><strong>War Chapter</strong> on the same page exports a briefing of the running war and loads the chapter someone writes from it, with the server running. Nobody can load one over the network. Its strength, pause, stages and end are there too.</li><li><strong>Start a new galaxy</strong> begins the next war on a new map and keeps every setting of the running one. Pick random fronts, a generated galaxy, a saved map, the original war or a blank galaxy, and choose whether Outfits, web users, player wallets and personal ships carry over. The finished war is kept as its own campaign. The window asks for the campaign&#39;s name typed back before it starts.</li></ul>
-<p>Tips:</p>
-<ul><li>A new galaxy keeps the server&#39;s rules, so a group that liked how one war played can run the next one the same way on a fresh map.</li></ul></section>
-<section class="role-section" data-role="solo"><h2>In single-player</h2>
-<ol><li>Create campaigns in <strong>F6 &gt; Campaign</strong> or in the Campaign Manager (<code>&lt;HellForge&gt;\director-manager\DirectorCampaignManager.exe</code>).</li><li>Before you create it, press <strong>Estimate its duration</strong> to check the war fits the time you have.</li><li>Switch between campaigns in <strong>F6 &gt; Campaign</strong>, or choose one in the Campaign Manager before you launch so its worlds load at the first login.</li><li>Export a campaign to share it. To import one, put its file in <code>userdata\director\imports</code>. An import never overwrites an existing campaign.</li><li>For a War Chapter, use <strong>F6 &gt; Campaign &gt; War Chapter</strong>: export the briefing, give the ZIP to whoever writes it, put their file in <code>userdata\director\imports\chapters</code> and load it.</li><li>Helldiver Identities, SEAF Uniforms and the Stratagem Creator are under <strong>F6 &gt; Rules</strong>.</li></ol>
-<p>Tips:</p>
-<ul><li>Two players who enter the same seed get the same campaign, which makes a seed an easy way to race a friend through the same war.</li><li>Save a setup you like as a template, then start every new campaign from it.</li></ul></section>
-<p class="role-empty" hidden>Nothing on this page is for that role. Choose a higher role to see more.</p>
-<nav class="pager"><a class="prev" href="victory.html">Victory and Objectives</a><a class="next" href="mods.html">Mods and Mod Packs</a></nav>
+</div>
+<section class="role-section" id="gamemaster" data-role="gamemaster"><h2>As a Game Master</h2>
+<h3 id="name-the-galaxy">Name the galaxy</h3>
+<p>Rename a sector, planet, city or factory from the planet panel&#39;s <strong>Names</strong> section. To name everything at once, roll random names in <strong>Galaxy &gt; Bulk tools</strong>.</p>
+<h3 id="make-a-stratagem">Make a stratagem</h3>
+<p>Open <strong>F6 &gt; Rules &gt; Stratagem Creator</strong>. The Campaign Manager&#39;s <strong>Stratagems</strong> page and the companion site&#39;s Game Master tools have it as well. This is also where you fill the catalog for High Command.</p>
+<p>Created stratagems load when the game starts. Restart the game after you change one. On a war server your players have to restart too.</p>
+<p>If your campaign uses <a href="../how-to-play/strategy.html">Frontline Logistics</a>, turn on <strong>Production</strong> for a stratagem and choose which facilities can make it. You then set how long it takes, what it costs in RES, how much space it needs, and how many uses it gives per mission.</p>
+<h3 id="guide-a-war-chapter">Guide a War Chapter</h3>
+<p>While a chapter is running, you can follow its stages, change its strength, pause it or end it. Go to <strong>F6 &gt; Campaign &gt; War Chapter</strong>, or <strong>F6 &gt; War</strong> on a war server.</p></section>
+<section class="role-section" id="admin" data-role="admin"><h2>As an Admin</h2>
+<p>Your server&#39;s campaigns are on the <strong>War Server window &gt; Campaigns</strong> page. It opens the Campaign Manager with the server&#39;s own campaigns. To bring one from your computer, export it there and import it here.</p>
+<h3 id="start-the-next-war">Start the next war</h3>
+<p>When a war is over, or your group wants a change, the <strong>New Galaxy</strong> tab begins the next one and keeps every setting of the current one. You choose the new map, and whether Outfits, web users, player wallets and personal ships come along. The finished war is saved as a campaign of its own.</p>
+<p>The new map can come from random fronts, a generated galaxy, a map you saved, the original war or a blank galaxy. You&#39;re asked to type the campaign&#39;s name before it starts.</p>
+<h3 id="load-a-war-chapter">Load a War Chapter</h3>
+<p>The <strong>War Chapter</strong> tab, on the same page, exports the briefing and loads the finished chapter while the server is running. You also control its strength, stages, pause and end from there. Nobody can load one over the network.</p></section>
+<section class="role-section" id="solo" data-role="solo"><h2>In single-player</h2>
+<p>You can do all of this in <strong>F6 &gt; Campaign</strong>, or in the Architect Launcher and the Campaign Manager. If you create or choose a campaign before launching, its planets are ready the first time you log in.</p>
+<div class="box tip"><span class="box-label">Tip</span><p>When you&#39;ve found a setup you like, save it as a template and start your next campaigns from it.</p></div>
+<h3 id="share-or-import-a-campaign">Share or import a campaign</h3>
+<p>Export a campaign to share it. To import one, put its file in <code>userdata\director\imports</code>. An import never overwrites a campaign you already have.</p>
+<h3 id="play-a-war-chapter">Play a War Chapter</h3>
+<ol><li>In <strong>F6 &gt; Campaign &gt; War Chapter</strong>, export the briefing. You get a ZIP.</li><li>Give it to whoever is writing the chapter.</li><li>Put the file they send back in <code>userdata\director\imports\chapters</code>, then load it from the same place in F6.</li></ol>
+<p>Helldiver Identities, SEAF Uniforms and the Stratagem Creator are in <strong>F6 &gt; Rules</strong>.</p></section>
+<p class="role-empty" hidden>This chapter has no steps for that role. Choose a higher role to see more.</p>
+<section class="reference" id="reference"><h2>Reference</h2>
+<div class="reference-group"><h3 id="where-to-find-things">Where to find things</h3>
+<div class="table-wrap"><table><thead><tr><th>Thing</th><th>Where</th></tr></thead><tbody><tr><td>Campaign Manager</td><td><code>&lt;HellForge&gt;\director-manager\DirectorCampaignManager.exe</code>, or <strong>Singleplayer &gt; Manage campaigns</strong> in the Architect Launcher</td></tr><tr><td>Campaigns to import</td><td><code>userdata\director\imports</code></td></tr><tr><td>War Chapters to import</td><td><code>userdata\director\imports\chapters</code></td></tr></tbody></table></div>
+<h3 id="what-you-can-change-on-a-stratagem">What you can change on a stratagem</h3>
+<p>Its name, description, input code, cooldown and uses, and the values of what it delivers. Depending on the stratagem, those cover damage, armor penetration, explosions, projectiles, magazines, fire rate, health, what&#39;s in the pod, and menu traits. The usual ones come first, and the rest are under <strong>Advanced</strong>.</p></div></section>
+<nav class="pager" aria-label="Chapters"><a class="prev" href="frontier-settling.html"><span>Previous</span>Charting and Settling</a><a class="next" href="game-master.html"><span>Next chapter</span>Game Master</a></nav>
+</article>
+</div>
 </main>
 <footer class="foot">
   <p>Galactic War Architect is a fan-made mod for HellForge by 'vetaso'. It is not made or endorsed by Arrowhead Game Studios or Sony Interactive Entertainment.</p>

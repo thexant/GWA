@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b0b0c">
-<meta name="description" content="Play the war with other HellForge mods for new stratagems, difficulties, enemy AI and gameplay, and let a war server hand the same mod pack to its whole group.">
+<meta name="description" content="Use other mods in your war, and share one set of mods with your whole group.">
 <title>Mods and Mod Packs - Galactic War Architect</title>
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/site.css">
@@ -19,14 +19,23 @@
   <div class="hazard" aria-hidden="true"></div>
 </header>
 <main class="page">
-<p class="crumbs"><a href="index.html">How to play</a></p>
+<div class="chapter">
+<nav class="toc contents" aria-label="On this page"><details open><summary>On this page</summary><ul><li><a href="#using-other-mods">Using other mods</a></li><li><a href="#mods-in-a-squad">Mods in a squad</a></li><li><a href="#mod-packs">Mod packs</a></li><li data-role="player"><a href="#player">As a Player</a></li><li data-role="gamemaster"><a href="#gamemaster">As a Game Master</a></li><li data-role="admin"><a href="#admin">As an Admin</a></li><li data-role="solo"><a href="#solo">In single-player</a></li><li class="to-reference"><a href="#reference">Reference</a></li></ul></details></nav>
+<article>
+<p class="crumbs"><a href="index.html">How to play</a> <span>Part 3: Playing together</span></p>
 <h1>Mods and Mod Packs</h1>
-<p class="lead">Play the war with other HellForge mods for new stratagems, difficulties, enemy AI and gameplay, and let a war server hand the same mod pack to its whole group. <a href="../features.html#mods">Feature overview</a></p>
-<section class="basics"><h2>How it works</h2>
-<p>HellForge loads the Architect together with the other mods on its <strong>Mods</strong> page. The Architect has been tested with numerous mods that change stratagems, difficulties, enemy AI and gameplay. The main conflicts are with mods that change the galactic map or the war itself, because the Architect runs both.</p>
-<p>HellForge sorts mods into two groups. <strong>Gameplay</strong> mods change how the game plays, and everyone in a squad needs the same ones. <strong>Client only</strong> mods, such as cosmetic packs, can differ from player to player.</p>
-<p>Order matters when two mods change the same thing, because the one higher on the <strong>Mods</strong> page wins. On a war server with a mod pack, the Architect Launcher sets the order within each group. The pack comes first, then the player&#39;s own mods, then the mods the admin keeps at the bottom.</p></section>
-<p class="solo-note">Playing alone, you hold every role below at once. On a war server you see the parts your role allows.</p>
+<p class="lead">Galactic War Architect gets along with most other HellForge mods. You can bring modded stratagems, weapons and difficulties into your war, and a server can make sure everyone in the group has the same ones.</p>
+<section class="basics"><h2 id="using-other-mods">Using other mods</h2>
+<p>Galactic War Architect is a HellForge mod itself. It looks after the galaxy and the war, and other mods can change what happens in your missions. Those missions move the war as usual, whatever you carry into them.</p>
+<p>We&#39;ve tested it with numerous mods that change stratagems, difficulties, enemy AI and gameplay. The ones most likely to cause trouble are mods that change the galactic map or the war, since the Architect already does that.</p>
+<h2 id="mods-in-a-squad">Mods in a squad</h2>
+<p>HellForge sorts mods into two groups. <strong>Gameplay</strong> mods change how the game plays, so everyone in a squad needs the same ones. <strong>Client only</strong> mods, such as cosmetics, can be different for each player.</p>
+<p>The order of your mods can matter too. If two of them change the same thing, the one higher up on the <strong>Mods</strong> page wins.</p>
+<h2 id="mod-packs">Mod packs</h2>
+<p>A war server can hand its mods to everyone who joins. This is called a <strong>mod pack</strong>. The Architect Launcher shows you what&#39;s in it, asks if that&#39;s all right, then installs the mods and puts them in the right order for you.</p>
+<p>Each server keeps its own set of mods. When you go back to your own campaign, your own mods and their order come back as well.</p></section>
+<div class="role-intro">
+<p>What you can do depends on your role. Playing alone, you have every role at once.</p>
 <div class="role-switch" role="group" aria-label="Show the guide for">
   <span class="role-switch-label">Show the guide for</span>
   <button type="button" data-show="solo" aria-pressed="true">Everything (single-player)</button>
@@ -35,23 +44,36 @@
   <button type="button" data-show="gamemaster" aria-pressed="false">Game Master</button>
   <button type="button" data-show="admin" aria-pressed="false">Admin</button>
 </div>
-<section class="role-section" data-role="player"><h2>As a Player</h2>
-<ol><li>In the <strong>Architect Launcher</strong>, press <strong>Multiplayer</strong>, then <strong>Play</strong> beside the server. If the server hands out a mod pack, the launcher lists the new, changed and removed mods with their sizes.</li><li>Accept the list. The launcher downloads what changed, sets the load order and starts the game.</li><li>To play your own campaign again, press <strong>Singleplayer</strong> and choose it. Your own mods and switches come back.</li><li>To switch mods on or off, press <strong>Mods</strong> beside a server, or <strong>Mods</strong> on the title screen for your own campaigns. <strong>Add mods</strong> installs new ones.</li></ol>
-<ul><li>If the server does not hand out mods, ask its admin which ones you need and add them on the server&#39;s <strong>Mods</strong> page in the launcher. They stay off in your own campaigns.</li><li>Each squad card on the <strong>Squads</strong> page compares your mods with the squad&#39;s, and lists what is missing or out of order.</li></ul>
-<p>Tips:</p>
-<ul><li>Ask the admin before you add gameplay mods of your own. A server can count missions only from players running the mods it allows.</li></ul></section>
-<section class="role-section" data-role="gamemaster"><h2>As a Game Master</h2>
-<ul><li>To add a modded vehicle, open <strong>F6 &gt; Rules &gt; High Command</strong> and find <strong>Modded vehicles</strong>. Enter its name, the item ID of its vehicle stratagem, the mod&#39;s ID and the base-game vehicle that players without the mod receive.</li><li>A new or changed vehicle reaches each player at their next login.</li></ul></section>
-<section class="role-section" data-role="admin"><h2>As an Admin</h2>
-<ol><li>Set up the mods and their order in your own HellForge and play a mission with them.</li><li>On the <strong>War Server window &gt; Mod pack</strong> page, add the mods&#39; ZIPs and press <strong>Copy the order from HellForge</strong>.</li><li>Mark <strong>Keep at the bottom</strong> on a loader that other mods build on. It and everything below it stay under the players&#39; own mods.</li><li>Press <strong>Publish</strong>. Players receive nothing from the pack until you do.</li><li>On <strong>Settings</strong>, turn on <strong>Serve the mod pack</strong>, restart the server and forward the update port (47821 by default).</li></ol>
-<ul><li>To count missions only from players running mods you allow, connect with your own game and press <strong>Allow their mods</strong> beside your name on <strong>Players</strong>. This also turns the check on.</li><li>For an Android war server, set the pack up on a computer and press <strong>Export for Android server</strong>. Copy the file to the phone, add it on the app&#39;s <strong>Mod pack</strong> page and press <strong>Apply mod pack</strong>.</li></ul>
-<p>Tips:</p>
-<ul><li>After you update a mod in the pack, publish again. Players are asked about the change at their next launch.</li></ul></section>
-<section class="role-section" data-role="solo"><h2>In single-player</h2>
-<ol><li>Add mods on HellForge&#39;s <strong>Mods</strong> page with <strong>Add mods</strong>, and switch on the ones you want.</li><li>Keep Galactic War Architect switched on, then start the game from the Architect Launcher or HellForge.</li><li>If something stops working after you add a mod, switch that mod off and try again. Look first at mods that change the galactic map or the war.</li></ol>
-<ul><li>In Steam co-op, your friends need the same gameplay mods as the host.</li></ul></section>
-<p class="role-empty" hidden>Nothing on this page is for that role. Choose a higher role to see more.</p>
-<nav class="pager"><a class="prev" href="campaign-tools.html">Campaigns and Tools</a><a class="next" href="war-server.html">War Servers</a></nav>
+</div>
+<section class="role-section" id="player" data-role="player"><h2>As a Player</h2>
+<ol><li>In the Architect Launcher, press <strong>Multiplayer</strong>, select the server and press <strong>Play</strong>. If the server&#39;s mod pack is new to you or has changed, you&#39;ll see a list of what&#39;s added, changed or removed, with sizes.</li><li>Accept the list. The launcher downloads what it needs and starts the game.</li><li>To go back to your own war, press <strong>Singleplayer</strong> and choose a campaign.</li></ol>
+<p>To change your mods yourself, press <strong>Mods</strong> beside a server, or <strong>Mods</strong> on the title screen for your own campaigns. <strong>Add mods</strong> installs new ones.</p>
+<p>If a server doesn&#39;t hand out mods, ask the admin which ones you need, and add them on that server&#39;s <strong>Mods</strong> page. They stay switched off in your own campaigns.</p>
+<div class="box tip"><span class="box-label">Tip</span><p>Ask your admin before you add gameplay mods of your own. Some servers only count missions from players with the mods they allow.</p></div>
+<p>If you&#39;re not sure whether you match a squad, look at its card on the <strong>Squads</strong> page. It lists anything that&#39;s missing or in the wrong order.</p></section>
+<section class="role-section" id="gamemaster" data-role="gamemaster"><h2>As a Game Master</h2>
+<h3 id="give-players-a-modded-vehicle">Give players a modded vehicle</h3>
+<p>The DSS can deliver up to 16 vehicles from other mods with its Mechanized Support.</p>
+<ol><li>Open <strong>F6 &gt; Rules &gt; High Command</strong> and find <strong>Modded vehicles</strong>.</li><li>Enter the vehicle&#39;s name, the item ID of its stratagem and the mod&#39;s ID.</li><li>Choose a base-game vehicle for players who don&#39;t have the mod.</li></ol>
+<p>Players receive the new vehicle at their next login.</p></section>
+<section class="role-section" id="admin" data-role="admin"><h2>As an Admin</h2>
+<h3 id="make-a-mod-pack">Make a mod pack</h3>
+<ol><li>Set up the mods in your own HellForge, in the order you want, and play a mission to make sure they work together.</li><li>On the <strong>War Server window &gt; Mod pack</strong> page, add the mods&#39; ZIPs and press <strong>Copy the order from HellForge</strong>.</li><li>If one of them is a loader that other mods build on, mark it <strong>Keep at the bottom</strong>. It stays below the players&#39; own mods, along with everything under it.</li><li>Press <strong>Publish</strong>. Players don&#39;t receive anything until you do.</li><li>On <strong>Settings</strong>, turn on <strong>Serve the mod pack</strong>, restart the server and forward the update port, 47821 by default.</li></ol>
+<p>Publish again whenever you update a mod. Players are asked about the change at their next launch.</p>
+<h3 id="decide-which-mods-count">Decide which mods count</h3>
+<p>You can count missions only from players with mods you allow. Connect with your own game, then press <strong>Allow their mods</strong> beside your name on <strong>Players</strong>. This also turns the check on.</p>
+<h3 id="use-a-mod-pack-on-android">Use a mod pack on Android</h3>
+<p>Set up the pack on a computer and press <strong>Export for Android server</strong>. Copy the file to the phone, add it on the app&#39;s <strong>Mod pack</strong> page and press <strong>Apply mod pack</strong>.</p></section>
+<section class="role-section" id="solo" data-role="solo"><h2>In single-player</h2>
+<ol><li>Add mods with <strong>Add mods</strong> on HellForge&#39;s <strong>Mods</strong> page, and switch on the ones you want.</li><li>Leave Galactic War Architect switched on, then start the game from the Architect Launcher or HellForge.</li><li>If something stops working after you add a mod, switch that one off and try again. Look first at mods that change the galactic map or the war.</li></ol>
+<p>In Steam co-op, your friends need the same gameplay mods as the host.</p></section>
+<p class="role-empty" hidden>This chapter has no steps for that role. Choose a higher role to see more.</p>
+<section class="reference" id="reference"><h2>Reference</h2>
+<div class="reference-group"><h3 id="load-order-with-a-mod-pack">Load order with a mod pack</h3>
+<p>Within each group, the Architect Launcher puts the server&#39;s pack first, then your own mods, then the ones the admin keeps at the bottom.</p></div></section>
+<nav class="pager" aria-label="Chapters"><a class="prev" href="companion.html"><span>Previous</span>Companion Site</a><a class="next" href="frontier.html"><span>Next chapter</span>The Frontier</a></nav>
+</article>
+</div>
 </main>
 <footer class="foot">
   <p>Galactic War Architect is a fan-made mod for HellForge by 'vetaso'. It is not made or endorsed by Arrowhead Game Studios or Sony Interactive Entertainment.</p>

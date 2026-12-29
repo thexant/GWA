@@ -9,16 +9,16 @@
 
   function apply(choice) {
     const rank = order.indexOf(choice);
-    for (const s of document.querySelectorAll(".role-section")) {
+    // the role sections, their entries under "On this page" and their reference tables
+    for (const s of document.querySelectorAll("[data-role]")) {
       const role = s.dataset.role;
       s.hidden = choice !== "solo" && (role === "solo" || order.indexOf(role) > rank);
-    }
-    for (const t of document.querySelectorAll(".guide-list .tag")) {
-      t.classList.toggle("dim", choice !== "solo" && order.indexOf(t.dataset.tag) > rank);
     }
     for (const b of document.querySelectorAll(".role-switch button")) b.setAttribute("aria-pressed", String(b.dataset.show === choice));
     const note = document.querySelector(".role-empty");
     if (note) note.hidden = [...document.querySelectorAll(".role-section")].some((s) => !s.hidden);
+    const empty = ![...document.querySelectorAll(".reference-group")].some((g) => !g.hidden);
+    for (const e of document.querySelectorAll(".reference, .to-reference")) e.hidden = empty;
   }
 
   let saved = "solo";
@@ -31,7 +31,12 @@
     });
   }
   apply(saved);
+  // a link to a heading further down lands in the right place once the hidden sections are gone
+  if (location.hash.length > 1) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 })();
+
+// "On this page" sits above the chapter on a narrow screen, so it starts folded there
+if (matchMedia("(max-width: 900px)").matches) document.querySelector(".contents details")?.removeAttribute("open");
 
 // Install: each download button goes straight to its file in the newest release. Without an answer from GitHub the
 // buttons keep opening the release's page.
