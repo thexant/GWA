@@ -3,7 +3,7 @@
 // out of the file keeps the campaign's own values.
 (function (root) {
   const GWA = root.GWA, D = GWA.data, R = GWA.rules;
-  const KEYS = ["schemaVersion", "war", "missions", "scenario", "highCommand", "typeRules", "pacing", "balance", "multiFaction", "objectives", "cityRazing", "emergences", "community", "strategy", "diplomacy", "command", "failures", "offline", "terminal", "tactical", "personalOrders", "zones"];
+  const KEYS = ["schemaVersion", "war", "missions", "scenario", "highCommand", "typeRules", "pacing", "balance", "multiFaction", "objectives", "planetHealth", "borrowedTerrain", "cityRazing", "emergences", "community", "strategy", "diplomacy", "command", "failures", "offline", "terminal", "tactical", "personalOrders", "zones"];
   const has = (doc, page) => page.id === "pace" ? doc.pacing !== undefined || doc.balance !== undefined : R.has(doc, page);
 
   GWA.tools.settings = {

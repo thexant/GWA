@@ -16,7 +16,8 @@
     ["void", "Void Forest", "Active while the Illuminate hold the planet. No regions."],
     ["native", "Native special world", "Oshaune's Hive World or Seasse's Void Forest."],
   ];
-  G.REGIONS = [["own", "Original region"], ["city", "City"], ["megacity", "Megacity"], ["megafactory", "Megafactory"]];
+  G.HIVES = [["", "Brighter (as Oshaune)"], ["omicron", "Browner (as Omicron)"]];
+  G.REGIONS = [["own", "Original region"], ["settlement", "Settlement"], ["town", "Town"], ["city", "City"], ["megacity", "Megacity"], ["megafactory", "Megafactory"]];
   G.CELESTIAL = [[0, "Default"], [1, "Normal"], [2, "Conventional Black Hole"], [3, "Singularity"], [4, "Fractured Planet"]];
   G.TIERS = ["Freed", "Light", "Moderate", "Heavy", "Source"];
   G.ZONES = [["gloom", "The Gloom", 2], ["void", "The Void", 4], ["airspace", "The Automaton Airspace", 3]];
@@ -158,6 +159,8 @@
 
   const PLAIN_ENV = (i) => ({ planet: i, surface: "original", regions: null });
   G.env = (m, i) => row(m.environments, i) || PLAIN_ENV(i);
+  // Hive Caves lie over ordinary terrain: a Hive World, Oshaune and the supercolony have the hive's already.
+  G.cavesAllowed = (m, i, env) => env.surface !== "hive" && !["bug_hiveworld", "primordial_bug"].includes(env.biome || (G.planet(m, i) || {}).biome);
   // Changes a planet's surface settings; a planet left as the game has it needs no entry.
   G.setEnv = (m, i, change) => {
     const env = { ...G.env(m, i) };
@@ -166,6 +169,8 @@
     if (special) { delete env.biome; delete env.fallback; }
     if (!env.biome) { delete env.biome; delete env.fallback; }
     if (!env.sky) delete env.sky;
+    if (env.surface !== "hive" || !env.hive) delete env.hive;
+    if (!env.caves || !G.cavesAllowed(m, i, env)) delete env.caves;
     if (env.surface === "hive" || env.surface === "void") env.regions = G.planet(m, i).regions.length ? [] : env.regions && env.regions.length ? [] : env.regions;
     if (env.surface === "native") env.regions = null;
     if (Array.isArray(env.regions)) env.regions.sort((a, b) => a.slot - b.slot);
@@ -180,12 +185,15 @@
     if (Array.isArray(env.regions)) return env.regions;
     return p.regions.map((slot) => ({ slot, profile: "own" }));
   };
-  G.addRegion = (m, i, profile) => {
+  // A settlement and a town are the "city" profile with a size.
+  G.regionKind = (r) => r.profile === "city" && (r.size === "settlement" || r.size === "town") ? r.size : r.profile;
+  G.setRegionKind = (r, kind) => { const small = kind === "settlement" || kind === "town"; r.profile = small ? "city" : kind; delete r.asCity; if (small) r.size = kind; else delete r.size; return r; };
+  G.addRegion = (m, i, kind) => {
     const regions = G.regions(m, i).map((r) => ({ ...r })), used = regions.map((r) => r.slot);
     let slot = 0;
     while (used.includes(slot)) slot++;
     if (slot > 6) return false;
-    const next = { slot, profile };
+    const next = G.setRegionKind({ slot }, kind), profile = next.profile;
     // One slot of a profile can be used once per planet, so a second city lends another slot's layout.
     if (profile !== "own") { const sources = regions.filter((r) => r.profile === profile).map((r) => r.source === undefined ? r.slot : r.source); if (sources.includes(slot)) { let s = 0; while (sources.includes(s)) s++; next.source = s; } }
     G.setEnv(m, i, (env) => { env.regions = [...regions, next]; });
@@ -357,8 +365,10 @@
       if (env.surface === "hive" || env.surface === "void") {
         if (regions ? regions.length : p.regions.length) err(i, `${who}: a ${env.surface === "hive" ? "Hive World" : "Void Forest"} cannot have regions`);
       }
+      if (env.hive !== undefined && (env.surface !== "hive" || env.hive !== "omicron")) err(i, `${who}: unknown Hive World ${env.hive}`);
       if (env.sky === "void" && (env.surface === "void" || i === G.SEASSE)) err(i, `${who}: a Void Forest already has its sky`);
       if (env.sky === "gloom" && (env.surface === "hive" || i === G.OSHAUNE)) err(i, `${who}: a Hive World already has its sky`);
+      if (env.caves && !G.cavesAllowed(m, i, env)) err(i, `${who}: this planet has the hive's terrain already, without Hive Caves`);
       if (env.sky && !["void", "gloom"].includes(env.sky)) err(i, `${who}: unknown sky ${env.sky}`);
       if (env.biome) {
         const b = BIOME.get(env.biome);
@@ -370,6 +380,7 @@
       for (const r of regions || []) {
         const where = `${who}, region ${r.slot + 1}`;
         if (!G.REGIONS.some(([id]) => id === r.profile)) { err(i, `${where}: unknown kind ${r.profile}`); continue; }
+        if (r.size !== undefined && (r.profile !== "city" || !["settlement", "town", "city"].includes(r.size))) err(i, `${where}: unknown size ${r.size}`);
         if (slots.has(r.slot)) err(i, `${where}: this slot is used twice`);
         slots.add(r.slot);
         if (r.profile === "own") {
@@ -382,12 +393,14 @@
           shapes.add(shape);
         }
       }
-      if ((regions || []).some((r) => r.profile === "megafactory")) {
-        const b = BIOME.get(env.biome || p.biome);
-        if (b && b.noFactories) err(i, `${who}: Megafactories do not work on ${b.label}`);
-      }
+      const ground = BIOME.get(env.biome || p.biome);
+      for (const [no, what, has] of [["noFactories", "Megafactories", (r) => r.profile === "megafactory"], ["noCities", "cities", (r) => r.profile === "city" || r.profile === "megacity"]])
+        if (ground && ground[no] && (regions || []).some(has)) {
+          if (ground.borrows) warn(i, `${who}: ${what} on ${ground.label} work only with Borrowed terrain on in the campaign`);
+          else err(i, `${who}: ${what} do not work on ${ground.label}`);
+        }
       if (owner) {
-        const suits = env.surface === "hive" || env.sky === "gloom" ? 2 : env.surface === "void" || env.sky === "void" ? 4 : env.surface === "native" && G.NATIVE[i] ? G.NATIVE[i].faction : (regions || []).some((r) => r.profile === "megafactory") ? 3 : env.biome && BIOME.get(env.biome) && BIOME.get(env.biome).factions ? BIOME.get(env.biome).factions[0] : 0;
+        const suits = env.surface === "hive" || env.sky === "gloom" || env.caves ? 2 : env.surface === "void" || env.sky === "void" ? 4 : env.surface === "native" && G.NATIVE[i] ? G.NATIVE[i].faction : (regions || []).some((r) => r.profile === "megafactory") ? 3 : env.biome && BIOME.get(env.biome) && BIOME.get(env.biome).factions ? BIOME.get(env.biome).factions[0] : 0;
         if (suits && owner(i) !== suits) warn(i, `${who}: its special surface or regions are active only while the ${GWA.owners[suits]} hold it`);
       }
     }

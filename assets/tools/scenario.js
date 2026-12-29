@@ -29,7 +29,7 @@
     const all = G.all(c), known = new Set(all.map((p) => p.i)), on = new Set(all.filter((p) => !p.removed).map((p) => p.i)), rows = new Map(c.planets.map((p) => [p.index, p]));
     if (c.planets.length !== all.length || c.planets.some((p) => !known.has(p.index))) c.planets = all.map((p) => rows.get(p.i) || { index: p.i, owner: 1, health: p.health });
     for (const p of all) { const r = S.planet(c, p.i); if (Number(r.health) > p.health) r.health = p.health; }
-    for (const k of ["types", "typePins", "seaf", "seafLiberation", "planetResistance", "conquests", "factoryRolls"]) if (Array.isArray(c[k]) && c[k].some((r) => !on.has(r.planet))) c[k] = c[k].filter((r) => on.has(r.planet));
+    for (const k of ["types", "typePins", "seaf", "seafLiberation", "planetResistance", "conquests", "factoryRolls", "caveRolls"]) if (Array.isArray(c[k]) && c[k].some((r) => !on.has(r.planet))) c[k] = c[k].filter((r) => on.has(r.planet));
   };
   S.setOwner = (c, i, owner) => {
     const row = S.planet(c, i);
@@ -201,7 +201,7 @@
 
   // ---- special worlds and zones
 
-  const CONQUEST = { hive: ["Hive World", 2], supercolony: ["Supercolony", 2], megafactory: ["Megafactory regions", 3], magma: ["Magma world", 3], void: ["Void Forest", 4], voidsky: ["Void Sky", 4], singularity: ["Singularity", 4] };
+  const CONQUEST = { hivecaves: ["Hive Caves", 2], hive: ["Hive World", 2], supercolony: ["Supercolony", 2], megafactory: ["Megafactory regions", 3], magma: ["Magma world", 3], void: ["Void Forest", 4], voidsky: ["Void Sky", 4], singularity: ["Singularity", 4] };
   const RULE0 = { enabled: false, chance: 25 }, FACTORY0 = { min: 1, max: 2, intervalMinHours: 12, intervalMaxHours: 24 }, CHAIN0 = { enabled: false, bonus: 20, chance: 10, intervalMinHours: 24, intervalMaxHours: 48, maxPerRoll: 2, cap: 12 };
   const pct = { min: 0, max: 100, int: true }, month = { min: 1, max: 720, int: true };
   const CHAIN = [["bonus", "Extra chance beside a source", pct, "%"], ["chance", "Chance for each neighbour", pct, "%"], ["intervalMinHours", "Spreads every, shortest", month, H], ["intervalMaxHours", "Spreads every, longest", month, H], ["maxPerRoll", "Most planets each time", { min: 1, max: 20, int: true }], ["cap", "Most planets at once (0: no limit)", { min: 0, max: 500, int: true }]];
@@ -211,6 +211,10 @@
   const long = { min: 1, max: 2000, int: true }, wait = { min: 0, max: 720, int: true };
   const CAMPAIGN = [["squadPercent", "More per extra squad", { min: 0, max: 500, int: true }, "%"], ["approachHours", "Time to take an approach world", long, H], ["holdHours", "Time to hold the border world", wait, H], ["cooldownHours", "Cooldown after a failure", wait, H]];
   const GROW = [["growHours", "Limits rise every", wait, H], ["growPlanets", "More planets", { min: 0, max: 20, int: true }], ["growRadius", "More radius (supply links)", { min: 0, max: 5, int: true }], ["growMax", "Up to", { min: 1, max: 100, int: true }, "planets"]];
+  const CAVES0 = { enabled: false, chance: 15, intervalMinHours: 48, intervalMaxHours: 96 }, CAVES = [["chance", "Chance", pct, "%"], ["intervalMinHours", "Tries every, shortest", month, H], ["intervalMaxHours", "Tries every, longest", month, H]];
+  const caveGrowth = (c) => ({ ...CAVES0, ...(GWA.get(c, "scenario.conquestEnvironments.caveGrowth") || {}) });
+  const STORMS0 = { enabled: false, chance: 25, intervalMinHours: 48, intervalMaxHours: 96, cap: 2 }, STORMS = [...CAVES, ["cap", "Most storms at once", { min: 1, max: 50, int: true }]];
+  const storms = (c) => ({ ...STORMS0, ...(GWA.get(c, "scenario.conquestEnvironments.storms") || {}) });
   const conquest = (c, k) => { const r = GWA.get(c, "scenario.conquestEnvironments." + k) || {}; return { ...RULE0, ...(k === "megafactory" ? FACTORY0 : {}), ...r, chain: { ...CHAIN0, ...(r.chain || {}) } }; };
   const zoneRule = (c, k) => ({ ...D.zoneRules, ...((c.zones.rules || {})[k] || {}) }), zoneCampaign = (c, k) => ({ ...D.zoneCampaignRules[k], ...((c.zones.campaignRules || {})[k] || {}) });
   function worldProblems(c, err) {
@@ -222,6 +226,8 @@
       if (k === "megafactory") { order(label, r, "min", "max", "number of factories", "conquest"); order(label, r, "intervalMinHours", "intervalMaxHours", "build time", "conquest"); }
       check(`${label}, spreading`, r.chain, CHAIN, "conquest"); order(`${label}, spreading`, r.chain, "intervalMinHours", "intervalMaxHours", "time", "conquest");
     }
+    check("Hive Caves growing", caveGrowth(c), CAVES, "conquest"); order("Hive Caves growing", caveGrowth(c), "intervalMinHours", "intervalMaxHours", "time", "conquest");
+    check("Exostorms appearing", storms(c), STORMS, "conquest"); order("Exostorms appearing", storms(c), "intervalMinHours", "intervalMaxHours", "time", "conquest");
     for (const [k, label] of G.ZONES) {
       const r = zoneRule(c, k), z = zoneCampaign(c, k);
       check(label, r, [...ZONE, ...ZONECOST], k); order(label, r, "seedMinHours", "seedMaxHours", "seed time", k); order(label, r, "spreadMinHours", "spreadMaxHours", "spread time", k);
@@ -377,7 +383,9 @@
         const put = (k, part) => (x) => { const all = c.scenario.conquestEnvironments, { chain, ...r } = conquest(c, k), had = (all[k] || {}).chain; all[k] = { ...r, ...(had ? { chain: had } : {}), [part]: x }; };
         return [head, group("What a conquest leaves behind", h("p", {}, "When an enemy captures a planet it may reshape it. The planet returns to normal when it changes hands."), h("p.help", {}, "To place a special world at the start, or a point of interest, select the planet under Planets and forces.")),
           Object.entries(CONQUEST).map(([k, [label, f]]) => { const r = conquest(c, k); return group(`${label} (${GWA.owners[f]})`, h("div.fields", {}, app.check({ label: "Can appear", value: r.enabled, set: put(k, "enabled") }), app.number({ label: "Chance on a capture", value: r.chance, unit: "%", limit: pct, set: put(k, "chance") }), k === "megafactory" ? numbers(app, [["min", "Fewest factories", { min: 1, max: 7, int: true }], ["max", "Most factories", { min: 1, max: 7, int: true }], ["intervalMinHours", "Builds more every, shortest", month, H], ["intervalMaxHours", "Builds more every, longest", month, H]], r, (part, x) => put(k, part)(x)) : null),
-            app.fold("Spreading to neighbours", () => h("div.fields", {}, app.check({ label: "Spreads through its territory", value: r.chain.enabled, set: (x) => put(k, "chain")({ ...r.chain, enabled: x }) }), numbers(app, CHAIN, r.chain, (part, x) => put(k, "chain")({ ...r.chain, [part]: x }))), { key: "chain" + k })); }),
+            app.fold("Spreading to neighbours", () => h("div.fields", {}, app.check({ label: "Spreads through its territory", value: r.chain.enabled, set: (x) => put(k, "chain")({ ...r.chain, enabled: x }) }), numbers(app, CHAIN, r.chain, (part, x) => put(k, "chain")({ ...r.chain, [part]: x }))), { key: "chain" + k }),
+            k === "hivecaves" ? app.fold("Growing into Hive Worlds", () => { const g = caveGrowth(c), grow = (part, x) => { c.scenario.conquestEnvironments.caveGrowth = { ...g, [part]: x }; }; return h("div.fields", {}, app.check({ label: "Cave worlds can become Hive Worlds", value: g.enabled, set: (x) => grow("enabled", x) }), numbers(app, CAVES, g, grow)); }, { key: "caveGrowth" }) : null); }),
+          group("Exostorms (Illuminate)", (() => { const g = storms(c), put = (part, x) => { c.scenario.conquestEnvironments.storms = { ...g, [part]: x }; }; return h("div.fields", {}, app.check({ label: "Appear by themselves", value: g.enabled, help: "Over any Illuminate world. No capture is needed.", set: (x) => put("enabled", x) }), numbers(app, STORMS, g, put)); })()),
           group(null, app.check({ label: "Magma stays when the Automatons lose the world", value: c.scenario.conquestEnvironments.persistMagma !== false, set: (x) => { c.scenario.conquestEnvironments.persistMagma = x; } }))];
       }
       const k = v.world, [, label, f] = G.ZONES.find(([id]) => id === k), r = zoneRule(c, k), z = zoneCampaign(c, k), air = k === "airspace";

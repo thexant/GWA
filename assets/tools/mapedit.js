@@ -214,9 +214,11 @@
         const isNative = !!G.NATIVE[i];
         out.push(group("Surface", fields(
           app.select({ label: "Surface", value: env.surface, options: G.SURFACES.filter(([id]) => id !== "native" || isNative).map(([id, label]) => [id, id === "native" ? G.NATIVE[i].label : label]), help: surface ? surface[2] : null, set: (v) => setEnv((e) => { e.surface = v; }) }),
+          env.surface === "hive" ? app.select({ label: "Hive World", value: env.hive || "", options: G.HIVES, set: (v) => setEnv((e) => { e.hive = v; }) }) : null,
           !a && (env.surface === "original" || env.surface === "standard") ? app.select({ label: "Biome", value: env.biome || "", options: [["", `As in the game${G.biome(p.biome) ? ` (${G.biome(p.biome).label})` : ""}`], ...biomes], set: (v) => setEnv((e) => { e.biome = v; }) }) : null,
           env.biome ? app.select({ label: "When another faction holds it", value: env.fallback || "", options: [["", "The game's own fallback"], ...biomes.filter(([id]) => id !== env.biome && G.biome(id).regular)], help: "Used by biomes that belong to one faction, such as a supercolony.", set: (v) => setEnv((e) => { if (v) e.fallback = v; else delete e.fallback; }) }) : null,
-          app.select({ label: "Sky", value: env.sky || "", options: [["", "Ordinary"], ["void", "Void Sky"], ["gloom", "Gloom"]], help: env.sky === "void" ? "Active while the Illuminate hold the planet." : env.sky === "gloom" ? "Active while the Terminids hold the planet." : null, set: (v) => setEnv((e) => { e.sky = v; }) }))));
+          app.select({ label: "Sky", value: env.sky || "", options: [["", "Ordinary"], ["void", "Void Sky"], ["gloom", "Gloom"]], help: env.sky === "void" ? "Active while the Illuminate hold the planet." : env.sky === "gloom" ? "Active while the Terminids hold the planet." : null, set: (v) => setEnv((e) => { e.sky = v; }) }),
+          G.cavesAllowed(m, i, env) ? app.check({ label: "Hive Caves", value: !!env.caves, help: "Cave systems over the planet's own biome, while the Terminids hold it.", set: (v) => setEnv((e) => { e.caves = v; }) }) : null)));
         out.push(this.regions(i, p, env, setEnv));
       }
       out.push(this.pois(i));
@@ -232,12 +234,12 @@
       const own = (change) => app.edit(() => setEnv((e) => { e.regions = G.regions(m, i).map((r) => ({ ...r })); change(e); }));
       const kinds = (r) => G.REGIONS.filter(([id]) => id !== "own" || p.regions.includes(r.slot));
       return group("Cities and factories", regions.length ? regions.map((r) => h("div.region-row", {}, h("span", {}, String(r.slot + 1)),
-        h("select", { "aria-label": "Kind of region", "data-k": `rk${i}/${r.slot}`, onchange: (e) => { const v = e.target.value; own((env2) => { const at = env2.regions.find((x) => x.slot === r.slot); at.profile = v; delete at.source; const used = env2.regions.filter((x) => x !== at && x.profile === v).map((x) => x.source === undefined || x.source === null ? x.slot : x.source); if (v !== "own" && used.includes(at.slot)) { let s = 0; while (used.includes(s)) s++; at.source = s; } }); } },
-          kinds(r).map(([id, label]) => h("option", { value: id, selected: id === r.profile }, id === "own" ? (p.factories.includes(r.slot) ? "Original factory" : "Original city") : label))),
+        h("select", { "aria-label": "Kind of region", "data-k": `rk${i}/${r.slot}`, onchange: (e) => { const v = e.target.value; own((env2) => { const at = env2.regions.find((x) => x.slot === r.slot); G.setRegionKind(at, v); delete at.source; const used = env2.regions.filter((x) => x !== at && x.profile === at.profile).map((x) => x.source === undefined || x.source === null ? x.slot : x.source); if (v !== "own" && used.includes(at.slot)) { let s = 0; while (used.includes(s)) s++; at.source = s; } }); } },
+          kinds(r).map(([id, label]) => h("option", { value: id, selected: id === G.regionKind(r) }, id === "own" ? (p.factories.includes(r.slot) ? "Original factory" : "Original city") : label))),
         (() => { const box = h("input", { type: "text", "aria-label": "Region name", maxlength: 40, placeholder: "Name (optional)", "data-k": `rn${i}/${r.slot}`, onchange: () => app.edit(() => G.renameRegion(m, i, r.slot, box.value.trim())) }); box.value = G.regionName(m, i, r.slot); return box; })(),
         h("button", { type: "button", "aria-label": "Remove region", title: "Remove", onclick: () => { own((e) => { e.regions = e.regions.filter((x) => x.slot !== r.slot); }); app.edit(() => G.renameRegion(m, i, r.slot, "")); } }, "\u00d7")))
         : h("p", {}, "No regions."),
-      h("div.row", {}, regions.length < 7 ? [["city", "Add city"], ["megacity", "Add megacity"], ["megafactory", "Add Megafactory"]].map(([id, label]) => app.button(label, () => app.edit(() => G.addRegion(m, i, id)))) : null,
+      h("div.row", {}, regions.length < 7 ? [["settlement", "Add settlement"], ["town", "Add town"], ["city", "Add city"], ["megacity", "Add megacity"], ["megafactory", "Add Megafactory"]].map(([id, label]) => app.button(label, () => app.edit(() => G.addRegion(m, i, id)))) : null,
         changed ? app.button("As in the game", () => app.edit(() => setEnv((e) => { e.regions = null; }))) : null),
       regions.some((r) => r.profile === "megafactory") ? h("p.help", {}, "Megafactories appear while the Automatons hold the planet. Seven of them make it a Megafactory world.") : null);
     }
