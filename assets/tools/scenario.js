@@ -251,7 +251,7 @@
 
   GWA.tools.scenario = {
     file: "my-scenario", blank: S.blank, tidy: S.tidy, problems: S.problems,
-    done: "Put it in userdata\\director\\imports and import it in F6 > Campaign.",
+    done: "Put it in userdata\\architect\\imports and import it in F6 > Campaign.",
     open(file) {
       if (!GWA.isObject(file)) throw new Error("This is not a campaign file.");
       if (file.kind === "map" && GWA.isObject(file.map)) return { change: (c) => S.takeMap(c, file.map) };

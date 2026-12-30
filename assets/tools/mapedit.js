@@ -3,10 +3,9 @@
 // A campaign adds who holds each planet: options.war = { owner(i), setOwner(i, owner), planet(i, app) for more controls }.
 (function (root) {
   const GWA = root.GWA, G = GWA.galaxy, D = GWA.data;
-  const NS = "http://www.w3.org/2000/svg";
   const COLOURS = ["", "var(--f1)", "var(--f2)", "var(--f3)", "var(--f4)"];
   const ZONE_COLOURS = { gloom: "var(--f2)", void: "var(--f4)", airspace: "var(--f3)" };
-  const svgEl = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.append(e); return e; };
+  const svgEl = GWA.svgEl;
 
   const TOOLS = [
     ["select", "Select", "Click a planet to edit it. Drag to move the map, use the wheel or two fingers to zoom."],
@@ -17,88 +16,37 @@
     ["zone", "Paint zone", "Pick a zone and a tier under Zones, then click the planets."],
   ];
 
-  class MapEditor {
+  class MapEditor extends GWA.MapView {
     constructor(app, options) {
+      super();
       this.app = app; this.options = options;
-      this.box = { x: -1.06, y: -1.06, w: 2.12, h: 2.12 };
       this.tool = options.war ? "paint" : "select";
       this.brush = 2; this.selected = null; this.start = null; this.side = "planet"; this.labels = false; this.tier = 1; this.zone = null; this.gone = null;
-      this.pointers = new Map();
-      this.svg = svgEl("svg", { class: "map-svg", role: "img", "aria-label": "Map of the galaxy" });
-      this.svg.addEventListener("pointerdown", (e) => this.down(e));
-      this.svg.addEventListener("pointermove", (e) => this.moved(e));
-      for (const end of ["pointerup", "pointercancel"]) this.svg.addEventListener(end, (e) => this.up(e));
-      this.svg.addEventListener("wheel", (e) => { e.preventDefault(); this.zoom(this.point(e), e.deltaY < 0 ? 0.82 : 1.22); }, { passive: false });
     }
     get map() { return this.options.map(); }
     // Removed planets stay visible to be put back, unless most of the galaxy is removed: then they would only be in the way.
     get showGone() { return this.gone === null ? this.map.galaxy.removed.length <= 60 : this.gone; }
 
     // ---- the view
-    point(e) {
-      const r = this.svg.getBoundingClientRect(), s = Math.max(this.box.w / r.width, this.box.h / r.height);
-      return { x: this.box.x + this.box.w / 2 + (e.clientX - r.left - r.width / 2) * s, y: this.box.y + this.box.h / 2 + (e.clientY - r.top - r.height / 2) * s, s };
-    }
-    zoom(at, by) {
-      const w = Math.min(Math.max(this.box.w * by, 0.08), 2.8), f = w / this.box.w;
-      this.box = { x: at.x - (at.x - this.box.x) * f, y: at.y - (at.y - this.box.y) * f, w, h: w };
-      this.draw();
-    }
-    hit(at, reach = 15) {
-      let best = null, d = reach * at.s;
-      const gone = this.showGone;
-      for (const p of G.all(this.map)) { if (p.removed && !gone) continue; const far = Math.hypot(p.x - at.x, -p.y - at.y); if (far < d) { d = far; best = p; } }
-      return best;
-    }
+    planets() { const gone = this.showGone; return G.all(this.map).filter((p) => !p.removed || gone); }
     look(i) {
       this.selected = i; this.side = "planet";
       const p = G.planet(this.map, i);
-      if (!p) return;
-      const inside = p.x > this.box.x && p.x < this.box.x + this.box.w && -p.y > this.box.y && -p.y < this.box.y + this.box.h;
-      if (!inside || this.box.w > 1.6) { const w = Math.min(this.box.w, 0.8); this.box = { x: p.x - w / 2, y: -p.y - w / 2, w, h: w }; }
+      if (p) this.center(p);
     }
 
     // ---- the pointer
-    down(e) {
-      if (e.button) return;
-      this.svg.setPointerCapture(e.pointerId);
-      this.pointers.set(e.pointerId, [e.clientX, e.clientY]);
-      if (this.pointers.size > 1) { this.finish(); this.act = { kind: "pinch" }; return; }
-      const at = this.point(e), hit = this.hit(at, e.pointerType === "touch" ? 24 : 15);
-      this.act = { kind: "pan", x: e.clientX, y: e.clientY, hit, far: false };
+    begin(hit) {
       if (this.tool === "move" && hit && !hit.removed) { this.act.kind = "drag"; this.selected = hit.i; }
       if (this.tool === "paint" && hit && this.options.war) { this.act.kind = "paint"; this.paint(hit); }
       if (this.tool === "zone" && hit) { this.act.kind = "tier"; this.paintZone(hit); }
     }
-    moved(e) {
-      if (!this.act || !this.pointers.has(e.pointerId)) return;
-      const before = this.pointers.get(e.pointerId);
-      if (this.act.kind === "pinch") {
-        const others = [...this.pointers].filter(([id]) => id !== e.pointerId).map(([, p]) => p);
-        if (others.length) {
-          const [ox, oy] = others[0], was = Math.hypot(before[0] - ox, before[1] - oy), now = Math.hypot(e.clientX - ox, e.clientY - oy);
-          this.pointers.set(e.pointerId, [e.clientX, e.clientY]);
-          if (was > 5 && now > 5) this.zoom(this.point({ clientX: (e.clientX + ox) / 2, clientY: (e.clientY + oy) / 2 }), was / now);
-        }
-        return;
-      }
-      if (!this.act.far && Math.hypot(e.clientX - this.act.x, e.clientY - this.act.y) < 4) return;
-      this.act.far = true;
-      const at = this.point(e);
-      if (this.act.kind === "pan") { this.box.x -= (e.clientX - before[0]) * at.s; this.box.y -= (e.clientY - before[1]) * at.s; this.draw(); }
+    drag(at) {
       if (this.act.kind === "drag") { G.move(this.map, this.act.hit.i, at.x, -at.y); this.act.changed = true; this.draw(); }
       if (this.act.kind === "paint") { const p = this.hit(at, 9); if (p) this.paint(p); }
       if (this.act.kind === "tier") { const p = this.hit(at, 9); if (p) this.paintZone(p); }
-      this.pointers.set(e.pointerId, [e.clientX, e.clientY]);
     }
-    up(e) {
-      this.pointers.delete(e.pointerId);
-      const act = this.act;
-      if (!act || act.kind === "pinch") { if (!this.pointers.size) this.act = null; return; }
-      if (act.changed) { this.finish(); return; }
-      this.act = null;
-      if (act.far || e.type === "pointercancel") return;
-      const at = this.point(e), hit = act.hit;
+    click(at, hit) {
       if (this.tool === "add" && !hit) {
         if (Math.hypot(at.x, at.y) > 1) { this.app.say("Planets have to be inside the circle.", true); return; }
         let i = null;
@@ -178,8 +126,7 @@
         this.tool === "paint" && war ? [1, 2, 3, 4].map((o) => h("button", { type: "button", "aria-pressed": String(this.brush === o), "data-k": "brush" + o, onclick: () => { this.brush = o; app.later(); } }, h("span.swatch", { style: `background:${COLOURS[o]}` }), GWA.owners[o])) : null,
         h("span.grow"), h("label", {}, h("input", { type: "checkbox", checked: this.labels, onchange: (e) => { this.labels = e.target.checked; app.later(); } }), "All names"),
         m.galaxy.removed.length ? h("label", {}, h("input", { type: "checkbox", checked: this.showGone, onchange: (e) => { this.gone = e.target.checked; app.later(); } }), "Removed planets") : null,
-        app.button("+", () => this.zoom({ x: this.box.x + this.box.w / 2, y: this.box.y + this.box.h / 2 }, 0.7), { title: "Zoom in" }), app.button("\u2212", () => this.zoom({ x: this.box.x + this.box.w / 2, y: this.box.y + this.box.h / 2 }, 1.4), { title: "Zoom out" }),
-        app.button("Whole map", () => { this.box = { x: -1.06, y: -1.06, w: 2.12, h: 2.12 }; this.draw(); }));
+        this.zoomButtons(app));
       const hint = h("p.map-hint", {}, TOOLS.find(([id]) => id === this.tool)[2]);
       const find = app.planet({ label: "Find a planet", list: G.all(m), quiet: true, clear: true, set: (i) => this.look(i) });
       const extra = side || [];
@@ -254,7 +201,8 @@
           app.select({ label: "Type", value: poi.type, options: types(poi.type), help: type ? type.description : null, set: (v) => { poi.type = v; } }),
           app.text({ label: "Name", value: poi.name, max: 40, placeholder: "The game picks one", check: (v) => v ? GWA.nameProblem(v) : null, set: (v) => { poi.name = v.trim() || null; } }),
           app.select({ label: "Built by", value: poi.origin, options: [1, 2, 3, 4].map((o) => [o, GWA.owners[o]]), help: "Its effects work only while its builder holds the planet.", set: (v) => { poi.origin = v; } }),
-          app.text({ label: "Note", value: poi.note, max: 120, check: (v) => GWA.textProblem(v, 120), set: (v) => { poi.note = v.trim() || null; } })),
+          app.text({ label: "Note", value: poi.note, max: 120, check: (v) => GWA.textProblem(v, 120), set: (v) => { poi.note = v.trim() || null; } }),
+          type && type.native && type.native.style !== "plain" ? app.picture({ key: poi.id, value: poi.picture, own: type.native.picture || null, usual: "its type's", reset: "Use the type's picture", set: (v) => { if (v) poi.picture = v; else delete poi.picture; } }) : null),
         h("div.row", {}, app.button("Remove", () => app.edit(() => { m.pois.splice(m.pois.indexOf(poi), 1); }), { cls: ".danger" })));
       }), app.select({ label: "Add a point of interest", value: "", none: "Choose a type", options: types(null), set: (v) => G.addPoi(m, i, v, owner) }));
     }

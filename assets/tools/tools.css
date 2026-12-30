@@ -149,3 +149,36 @@
   .region-row { grid-template-columns: 22px 112px minmax(0, 1fr) 30px; }
 }
 .tool input[type=datetime-local] { color-scheme: dark; }
+
+.card-picture { display: inline-block; width: 144px; aspect-ratio: 24 / 11; background: #000 url(poi-pictures.jpg); border: 1px solid var(--line); vertical-align: middle; }
+.card-picture.none { background: none; }
+.card-pictures { max-height: 420px; overflow: auto; }
+.card-pictures h4 { margin: 10px 0 6px; }
+.card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+.card-grid button { display: block; padding: 4px; text-align: left; font-size: .8rem; }
+.card-grid .card-picture { display: block; width: 100%; margin-bottom: 4px; }
+
+/* the Chapter Creator */
+.kit-start ol { margin: 6px 0 12px; }
+.war-line { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0 0 12px; color: var(--dim); font-size: .9rem; }
+.war-line .grow, .item-head .grow { flex: 1; }
+.item-head h3 { margin: 0; }
+.chapter-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.chapter-map { position: sticky; top: 125px; min-width: 0; max-height: calc(100vh - 135px); overflow: auto; }
+.chapter-side { min-width: 0; }
+.chapter-layout .map-svg { height: min(41vh, 560px); }
+.map-find { flex: 0 1 260px; }
+.map-find .field > label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.map-card { margin: 10px 0 0; }
+.map-card p { margin: 4px 0; }
+.tool .near { border: 0; background: none; padding: 0; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; margin: 0 4px; }
+.flow-stage { cursor: pointer; }
+.flow-stage:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.m-link.new { stroke: var(--accent); stroke-width: 2; }
+.m-link.cut { stroke: #ff6b5f; stroke-width: 2; stroke-dasharray: 5 4; }
+.m-attack { stroke-width: 2.6; vector-effect: non-scaling-stroke; }
+.m-goal { fill: none; stroke-width: 2.4; vector-effect: non-scaling-stroke; }
+@media (max-width: 1050px) {
+  .chapter-layout { grid-template-columns: minmax(0, 1fr); }
+  .chapter-map { position: static; max-height: none; }
+}

@@ -238,7 +238,7 @@
 
   GWA.tools.profile = {
     file: "strategies", fixed: "strategies.json", blank: () => ({ profiles: [] }), problems: F.problems,
-    done: "Put it in userdata\\director and restart the game.",
+    done: "Put it in userdata\\architect and restart the game.",
     open(file) {
       if (!GWA.isObject(file)) throw new Error("This is not a strategies.json file.");
       if (GWA.isObject(file.war) && Array.isArray(file.war.planets)) {

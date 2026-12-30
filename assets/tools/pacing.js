@@ -78,7 +78,7 @@
 
   GWA.tools.pacing = {
     file: "pacing-presets", fixed: "pacing-presets.json", blank: () => ({ presets: {} }), problems: P.problems,
-    done: "Put it in userdata\\director and restart the game.",
+    done: "Put it in userdata\\architect and restart the game.",
     open(file) {
       if (!GWA.isObject(file) || !(GWA.isObject(file.presets) || Array.isArray(file.order) || GWA.isObject(file.profile)) || (file.presets !== undefined && (!GWA.isObject(file.presets) || Object.values(file.presets).some((p) => !GWA.isObject(p)))) || (file.order !== undefined && !Array.isArray(file.order))) throw new Error("This is not a pacing-presets.json file.");
       return { doc: { ...GWA.clone(file), presets: GWA.clone(file.presets || {}) } };

@@ -87,11 +87,11 @@
     return say(tree, false);
   };
 
-  // ---- the builder. o: { text, set(text or null), planets: [{ i, name, sector }], goals: false for an order's start }
+  // ---- the builder. o: { text, set(text or null), planets: [{ i, name, sector }], first: what a new one starts as }
 
   C.editor = (app, o) => {
     const { h } = GWA.ui;
-    if (!o.text) return h("div.row", {}, app.button("Add a condition", () => app.edit(() => o.set("any(all)"))));
+    if (!o.text) return h("div.row", {}, app.button("Add a condition", () => app.edit(() => o.set(o.first || "any(all)"))));
     let tree;
     try { tree = C.parse(o.text); } catch (e) { return h("div", {}, app.text({ label: "Condition text", value: o.text, long: true, max: 600, check: C.problem, set: (t) => o.set(t.trim()) }), app.button("Remove", () => app.edit(() => o.set(null)), { cls: ".danger" })); }
     const save = () => o.set(C.text(tree)), act = (fn) => () => app.edit(() => { fn(); save(); }), on = (fn) => (v) => { fn(v); save(); };

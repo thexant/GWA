@@ -10,6 +10,8 @@
 
   // A type as the game sees it: the built-in values under the file's own.
   P.whole = (t) => ({ ...(BUILT.get(t.id) || { name: "", category: "lore", origin: 0, names: [], words: [], description: "", effects: [] }), ...t });
+  // The map styles whose card can have a picture.
+  P.pictured = (style) => D.poiStyles.some((s) => s.id === style) && style !== "plain" && style !== "gateway";
   P.blank = () => ({ types: [] });
   P.newType = (doc, name) => ({ id: GWA.freeId(name, [...BUILT.keys(), ...doc.types.map((t) => t.id)]), name, category: "strategic", origin: 0, native: { style: "factory" }, placement: { 1: 1, 2: 1, 3: 1, 4: 1 }, names: ["{word} Site"], words: ["Alpha", "Bravo"], description: "", effects: [] });
 
@@ -48,6 +50,7 @@
       if (!["lore", "strategic"].includes(t.category)) err(own.id, `${who}: choose Strategic or Lore`);
       if (GWA.textProblem(t.description || "", 200)) err(own.id, `${who}: the description ${GWA.textProblem(t.description || "", 200)}`);
       if (t.native && (t.native.style !== undefined ? !D.poiStyles.some((s) => s.id === t.native.style) : !D.effects.some((x) => x.place && x.id === t.native.effect))) err(own.id, `${who}: choose how it looks on the galaxy map`);
+      if (t.native && t.native.picture !== undefined && !(P.pictured(t.native.style) && D.poiPictures.list.some((p) => p.id === t.native.picture))) err(own.id, `${who}: choose another card picture`);
       for (const [o, w] of Object.entries(t.placement || {})) if (!(w >= 0)) err(own.id, `${who}: the placement weight for ${GWA.owners[o]} must be 0 or more`);
       for (const n of t.names || []) if (GWA.nameProblem(n)) err(own.id, `${who}: the name pattern "${n}" ${GWA.nameProblem(n)}`);
       for (const w of t.words || []) if (GWA.nameProblem(w) || w.length > 24) err(own.id, `${who}: the word "${w}" ${GWA.nameProblem(w) || "is longer than 24 characters"}`);
@@ -80,7 +83,7 @@
 
   GWA.tools.poi = {
     file: "poi-types", fixed: "poi-types.json", blank: P.blank, problems: P.problems,
-    done: "Put it in userdata\\director and restart the game.",
+    done: "Put it in userdata\\architect and restart the game.",
     open(file) {
       if (!GWA.isObject(file) || (file.types !== undefined && !Array.isArray(file.types)) || (file.types === undefined && !GWA.isObject(file.limits)) || (file.types || []).some((t) => !GWA.isObject(t) || typeof t.id !== "string")) throw new Error("This is not a poi-types.json file.");
       return { doc: { ...GWA.clone(file), types: GWA.clone(file.types || []) } };
@@ -144,8 +147,9 @@
       group("Where it appears", h("p.help", {}, "How often random placement picks this type on worlds each side holds, compared with the other types. 0 keeps it off those worlds."),
         h("div.fields", {}, [1, 2, 3, 4].map((o) => app.number({ label: GWA.owners[o], value: t.placement ? t.placement[o] || 0 : 1, limit: { min: 0 }, set: (x) => set("placement")({ ...(t.placement || { 1: 1, 2: 1, 3: 1, 4: 1 }), [o]: x }) })))),
       group("On the galaxy map", h("div.fields", {},
-        app.select({ label: "Card", value: native, none: "Planet card only", options: [["none", "Planet card only"], ...D.poiStyles.map((s) => [s.id, s.label]), ["effect", "Another game effect"]], help: "The game's own marker it looks like on the war table.", set: (x) => set("native")(x === "none" ? false : x === "effect" ? { effect: D.effects.find((e) => e.place).id } : { style: x }) }),
-        native === "effect" ? app.select({ label: "Game effect", value: t.native.effect, options: D.effects.filter((e) => e.place).map((e) => [e.id, `${e.name} (${e.id})`]), set: (x) => set("native")({ effect: x }) }) : null)),
+        app.select({ label: "Card", value: native, none: "Planet card only", options: [["none", "Planet card only"], ...D.poiStyles.map((s) => [s.id, s.label]), ["effect", "Another game effect"]], help: "The game's own marker it looks like on the war table.", set: (x) => set("native")(x === "none" ? false : x === "effect" ? { effect: D.effects.find((e) => e.place).id } : { style: x, ...(t.native && t.native.picture && P.pictured(x) ? { picture: t.native.picture } : {}) }) }),
+        native === "effect" ? app.select({ label: "Game effect", value: t.native.effect, options: D.effects.filter((e) => e.place).map((e) => [e.id, `${e.name} (${e.id})`]), set: (x) => set("native")({ effect: x }) }) : null,
+        P.pictured(native) ? app.picture({ key: id, value: t.native && t.native.picture, own: null, usual: "the card's own", reset: "Use the card's own", set: (x) => set("native")({ style: native, ...(x ? { picture: x } : {}) }) }) : null)),
       effects(app, t, set("effects")),
       group("Enemy construction", app.several({ label: "Enemies that build it themselves", value: build.factions || [], options: FACTIONS.map((f) => [f, GWA.owners[f]]), help: "Used while enemy construction is on in the campaign.", set: (x) => set("build")({ ...build, factions: x }) }),
         (build.factions || []).length ? h("div.fields", {},

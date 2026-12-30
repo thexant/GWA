@@ -49,7 +49,7 @@
       const button = (text, act, cls = "") => h("button" + cls, { type: "button", onclick: act }, text);
       this.undoButton = button("Undo", () => this.undo());
       this.redoButton = button("Redo", () => this.redo());
-      this.input = h("input", { type: "file", accept: ".json,application/json", hidden: true, onchange: () => { const f = this.input.files[0]; this.input.value = ""; if (f) this.read(f); } });
+      this.input = h("input", { type: "file", accept: this.def.accept || ".json,application/json", hidden: true, onchange: () => { const f = this.input.files[0]; this.input.value = ""; if (f) this.read(f); } });
       this.nameInput = this.def.fixed ? h("span.file-fixed", {}, this.def.fixed) : h("input.file-name", { type: "text", "aria-label": "File name", value: this.name, maxlength: 32, spellcheck: "false", oninput: () => { this.name = this.nameInput.value.trim(); this.keepSoon(); } });
       this.status = h("button.status", { type: "button", onclick: () => this.showProblems() });
       this.bar = h("div.tool-bar", {},
@@ -170,16 +170,25 @@
       if (this.def.presets) { this.choosing = !this.choosing; this.renderStarts(); if (this.choosing) this.starts.scrollIntoView({ block: "nearest" }); return; }
       if (!this.mayLose()) return;
       this.message.hidden = true;
-      this.replace(this.def.blank(), this.def.file, false);
+      this.replace(this.def.blank(this.doc), this.def.file, false);
       GWA.store.remove(this.id);
       clearTimeout(this.saving);
+      // What a tool carries over (the war of a chapter) is there on the next visit too.
+      if (this.def.keeps && this.def.keeps(this.doc)) GWA.store.set(this.id, GWA.json.write({ name: this.name, doc: this.doc }));
     }
     async read(file) {
       try {
-        const result = this.def.open(GWA.json.parse(await file.text()));
+        const result = this.def.open(this.def.readFile ? await this.def.readFile(file) : GWA.json.parse(await file.text()), this.doc);
         // A tool can take another tool's file into the work on the page.
-        if (result.change) { let said; this.edit((doc) => { said = result.change(doc); }); this.say(said); return; }
         const name = file.name.replace(/\.json$/i, "").replace(/[^A-Za-z0-9_-]+/g, "-").slice(0, 32);
+        if (result.change) {
+          let said;
+          this.edit((doc) => { said = result.change(doc); });
+          if (result.view) this.view = result.view;
+          if (result.named && name) { this.name = name; this.nameInput.value = name; }
+          this.say(said);
+          return;
+        }
         this.replace(result.doc, this.def.fixed ? null : name || this.def.file, true);
         this.say(`Opened ${file.name}.${result.note ? " " + result.note : ""}`);
       } catch (error) { this.say(`${file.name} could not be opened. ${error.message}${/[.!?]$/.test(error.message) ? "" : "."}`, true); }
@@ -265,13 +274,24 @@
     }
     button(text, act, o = {}) { return h("button" + (o.cls || ""), { type: "button", title: o.title, disabled: o.disabled, "aria-pressed": o.pressed === undefined ? null : String(o.pressed), "data-k": this.key("b:" + text), onclick: act }, text); }
 
+    // One of the game's planet card pictures. own: what shows without a choice (an id, or null for the game's own).
+    picture(o) {
+      const all = GWA.data.poiPictures, now = all.list.findIndex((p) => p.id === (o.value || o.own)), rows = Math.ceil(all.cells / all.columns);
+      const view = (n) => h("span.card-picture" + (n < 0 || n >= all.cells ? ".none" : ""), { "aria-hidden": "true", style: n < 0 || n >= all.cells ? null : `background-size:${all.columns * 100}% ${rows * 100}%;background-position:${n % all.columns / (all.columns - 1) * 100}% ${Math.floor(n / all.columns) / (rows - 1) * 100}%` });
+      const groups = [...new Set(all.list.map((p) => p.group))];
+      return h("div.field.wide", {}, h("span.label", {}, "Card picture"), h("div.row", {}, view(now), h("span", {}, now < 0 ? "The game's own" : all.list[now].name, o.value ? null : h("span.help", {}, ` (${o.usual})`)),
+        o.value ? this.button(o.reset, () => this.edit(() => o.set(undefined))) : null),
+        this.fold("Choose a picture", () => h("div.card-pictures", { "data-scroll": "pictures" }, groups.map((g) => [h("h4", {}, g), h("div.card-grid", {}, all.list.map((p, n) => p.group !== g ? null
+          : h("button", { type: "button", "aria-pressed": String(p.id === o.value), "data-k": `pic${o.key}:${p.id}`, onclick: () => this.edit(() => o.set(p.id)) }, view(n), p.name)))])), { key: "pic" + o.key }));
+    }
+
     // A planet by typing its name. set gets the planet number; list limits which planets are offered.
     planet(o) {
       const all = o.list, byName = new Map(all.map((p) => [`${p.name} (${p.i})`, p.i]));
       const id = "pl" + (this.ids = (this.ids || 0) + 1);
       const now = all.find((p) => p.i === o.value);
       const input = h("input", {
-        type: "text", list: id, placeholder: o.placeholder || "Type a planet's name", "data-k": this.key(o.label), spellcheck: "false",
+        type: "text", list: id, "aria-label": o.label, placeholder: o.placeholder || "Type a planet's name", "data-k": this.key(o.label), spellcheck: "false",
         onchange: () => {
           const text = input.value.trim();
           const hit = byName.has(text) ? byName.get(text) : (all.find((p) => p.name.toLowerCase() === text.toLowerCase()) || all.find((p) => String(p.i) === text) || {}).i;

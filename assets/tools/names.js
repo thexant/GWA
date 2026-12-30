@@ -61,7 +61,7 @@
 
   GWA.tools.names = {
     file: "name-lists", fixed: "name-lists.json", blank: () => ({}), problems: N.problems,
-    done: "Put it in userdata\\director and restart the game.",
+    done: "Put it in userdata\\architect and restart the game.",
     open(file) {
       if (!GWA.isObject(file) || !KEYS.some((k) => Array.isArray(file[k]))) throw new Error("This is not a name-lists.json file.");
       return { doc: GWA.clone(file) };

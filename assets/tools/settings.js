@@ -8,7 +8,7 @@
 
   GWA.tools.settings = {
     file: "my-settings", blank: () => ({}),
-    done: "Put it in userdata\\director\\imports\\settings and import it in F6.",
+    done: "Put it in userdata\\architect\\imports\\settings and import it in F6.",
     open(file) {
       if (GWA.isObject(file) && file.kind === "map") throw new Error("This is a map. Open it in the Map Creator.");
       if (GWA.isObject(file) && Array.isArray(file.planets) && GWA.isObject(file.war)) return { doc: GWA.settingsFrom(file), note: "Took the gameplay settings of the campaign." };

@@ -112,6 +112,27 @@
 
   O.freshScript = (list) => ({ key: GWA.freeId("order", list.map((s) => s.key)), kind: "missions", faction: 0, goal: 5, hours: 48, title: "", brief: "" });
 
+  // ---- the parts an order has wherever it is written: a scenario's scripted order (below) and a War Chapter's (chapter.js)
+
+  const ENEMIES = [[2, "Terminids"], [3, "Automatons"], [4, "Illuminate"]];
+  const setter = (s) => (k, blank) => (x) => { if (x === undefined || x === null || x === "" || x === blank) delete s[k]; else s[k] = x; };
+  O.asks = (app, s, world, kinds) => {
+    const { h } = GWA.ui, put = setter(s), kind = s.kind || (s.tasks ? "tasks" : ""), counted = ["kill", "samples", "missions"].includes(kind);
+    const enemies = ENEMIES, anyEnemy = [[0, "Any"], ...ENEMIES];
+    const needsPlanets = ["liberate", "hold"].includes(kind) || counted, needsSector = ["sector", "holdsector"].includes(kind) || counted || kind === "push";
+    return h("div.fields", {}, app.select({ label: "What it asks for", value: kind, options: kinds.map((k) => [k, O.KINDS[k]]), set: (x) => { s.kind = x; if (x !== "tasks") delete s.tasks; if (!(["liberate", "hold", "kill", "samples", "missions"].includes(x))) delete s.targets; if (!["sector", "holdsector", "push", "kill", "samples", "missions"].includes(x)) delete s.sector; if (x !== "samples") delete s.tier; if (GOALS.includes(x)) s.goal = { push: 3, kill: 5000, samples: 100, missions: 5, attacks: 3, netgain: 5 }[x]; else delete s.goal; if (["push", "purge"].includes(x) && !s.faction) s.faction = 2; } }),
+      ["push", "purge", "kill", "missions", "attacks", "netgain"].includes(kind) ? app.select({ label: "Enemy", value: s.faction || 0, options: ["push", "purge"].includes(kind) ? enemies : anyEnemy, set: put("faction") }) : null,
+      GOALS.includes(kind) ? app.number({ label: { push: "Planets to liberate", kill: "Enemies to kill", samples: "Samples to collect", missions: "Missions to win", attacks: "Attacks to repel", netgain: "Planets to fill the bar" }[kind], value: s.goal, limit: { min: 1, max: MAXGOAL, int: true }, set: put("goal") }) : null,
+      kind === "samples" ? app.select({ label: "Samples", value: s.tier || 0, options: TIERS, set: put("tier", 0) }) : null,
+      needsSector ? app.select({ label: counted || kind === "push" ? "Only in this sector" : "Sector", value: s.sector || "", options: [...(counted || kind === "push" ? [["", "Anywhere"]] : []), ...world.sectors.map((x) => [x, x])], set: put("sector") }) : null,
+      app.number({ label: "Time to finish", value: s.hours === undefined ? 48 : s.hours, unit: H, limit: hoursLimit, set: put("hours") }),
+      needsPlanets ? app.planets({ label: counted ? "Only on these planets (none: anywhere)" : "Planets", value: s.targets || [], list: world.planets, most: 16, set: (x) => { if (x.length) s.targets = x; else delete s.targets; } }) : null);
+  };
+  O.words = (app, s, placeholder = "Written by the game") => {
+    const { h } = GWA.ui, put = setter(s);
+    return h("div.fields", {}, app.text({ label: "Title", value: s.title, max: 60, placeholder, check: (t) => GWA.textProblem(t, 60, false), set: (t) => put("title")(t.trim()) }), app.text({ label: "Briefing", value: s.brief, long: true, max: 400, check: (t) => GWA.textProblem(t, 400, false), set: (t) => put("brief")(t.trim()) }), app.text({ label: "When it succeeds", value: s.success, long: true, rows: 2, max: 200, check: (t) => GWA.textProblem(t, 200, false), set: (t) => put("success")(t.trim()) }), app.text({ label: "When it fails", value: s.failure, long: true, rows: 2, max: 200, check: (t) => GWA.textProblem(t, 200, false), set: (t) => put("failure")(t.trim()) }));
+  };
+
   O.scriptEditor = (app, list, world, attach) => {
     const { h } = GWA.ui, v = app.view;
     if (!(v.script < list.length)) v.script = list.length ? 0 : -1;
@@ -119,12 +140,10 @@
     const names = list.map((x, i) => x.title || (O.KINDS[x.kind] ? `${O.KINDS[x.kind]} (${x.key})` : x.key || `Order ${i + 1}`));
     const side = h("div.side-list", { "data-scroll": "scripts" }, list.length < 32 ? app.button("New order", () => { app.edit(() => { attach(); list.push(O.freshScript(list)); }); open(list.length - 1); }, { cls: ".primary" }) : null, list.length ? list.map((x, i) => h("button", { type: "button", "aria-pressed": String(i === n), "data-k": "o:" + i, onclick: () => open(i) }, names[i])) : h("p.help", {}, "No scripted orders."));
     if (!s) return h("div.with-list", {}, side, h("div.group", {}, h("p", {}, "Scripted orders tell your story. Each one starts at an hour you set, after another order, or when a condition is met, and has its own words and consequences.")));
-    const put = (k, blank) => (x) => { if (x === undefined || x === null || x === "" || x === blank) delete s[k]; else s[k] = x; };
-    const kind = s.kind || (s.tasks ? "tasks" : ""), counted = ["kill", "samples", "missions"].includes(kind);
+    const kind = s.kind || (s.tasks ? "tasks" : "");
     const issue = s.issue || {}, setIssue = (k) => (x) => { const i = { ...issue }; if (x === undefined || x === null || x === "") delete i[k]; else i[k] = x; if (Object.keys(i).length) s.issue = i; else delete s.issue; };
     const [after, end] = (issue.after || "").split(":"), when = typeof issue.when === "string" ? issue.when : issue.when ? issue.when.text : null;
-    const anyEnemy = [[0, "Any"], [2, "Terminids"], [3, "Automatons"], [4, "Illuminate"]], enemies = anyEnemy.slice(1);
-    const needsPlanets = ["liberate", "hold"].includes(kind) || counted, needsSector = ["sector", "holdsector"].includes(kind) || counted || kind === "push";
+    const enemies = ENEMIES;
     const actions = (key, title) => {
       const acts = s[key] || [], edit = (i, k) => (x) => { s[key][i][k] = x; };
       return [h("h4", {}, title), acts.map((a, i) => {
@@ -136,15 +155,9 @@
     };
     return h("div.with-list", {}, side, h("div", {},
       h("section.group", {}, h("div.item-head", {}, h("strong", {}, names[n]), app.button("Move up", () => { app.edit(() => list.splice(n - 1, 0, list.splice(n, 1)[0])); open(n - 1); }, { disabled: n === 0 }), app.button("Move down", () => { app.edit(() => list.splice(n + 1, 0, list.splice(n, 1)[0])); open(n + 1); }, { disabled: n === list.length - 1 }), app.button("Copy", () => { app.edit(() => list.push({ ...GWA.clone(s), key: GWA.freeId(s.key, list.map((x) => x.key)) })); open(list.length - 1); }, { disabled: list.length >= 32 }), app.button("Delete", () => app.edit(() => list.splice(n, 1)), { cls: ".danger" })),
-        h("div.fields", {}, app.select({ label: "What it asks for", value: kind, options: D.authoredKinds.filter((k) => k !== "tasks" || kind === "tasks").map((k) => [k, O.KINDS[k]]), set: (x) => { s.kind = x; if (x !== "tasks") delete s.tasks; if (!(["liberate", "hold", "kill", "samples", "missions"].includes(x))) delete s.targets; if (!["sector", "holdsector", "push", "kill", "samples", "missions"].includes(x)) delete s.sector; if (x !== "samples") delete s.tier; if (GOALS.includes(x)) s.goal = { push: 3, kill: 5000, samples: 100, missions: 5, attacks: 3, netgain: 5 }[x]; else delete s.goal; if (["push", "purge"].includes(x) && !s.faction) s.faction = 2; } }),
-          ["push", "purge", "kill", "missions", "attacks", "netgain"].includes(kind) ? app.select({ label: "Enemy", value: s.faction || 0, options: ["push", "purge"].includes(kind) ? enemies : anyEnemy, set: put("faction") }) : null,
-          GOALS.includes(kind) ? app.number({ label: { push: "Planets to liberate", kill: "Enemies to kill", samples: "Samples to collect", missions: "Missions to win", attacks: "Attacks to repel", netgain: "Planets to fill the bar" }[kind], value: s.goal, limit: { min: 1, max: MAXGOAL, int: true }, set: put("goal") }) : null,
-          kind === "samples" ? app.select({ label: "Samples", value: s.tier || 0, options: TIERS, set: put("tier", 0) }) : null,
-          needsSector ? app.select({ label: counted || kind === "push" ? "Only in this sector" : "Sector", value: s.sector || "", options: [...(counted || kind === "push" ? [["", "Anywhere"]] : []), ...world.sectors.map((x) => [x, x])], set: put("sector") }) : null,
-          app.number({ label: "Time to finish", value: s.hours === undefined ? 48 : s.hours, unit: H, limit: hoursLimit, set: put("hours") }),
-          needsPlanets ? app.planets({ label: counted ? "Only on these planets (none: anywhere)" : "Planets", value: s.targets || [], list: world.planets, most: 16, set: (x) => { if (x.length) s.targets = x; else delete s.targets; } }) : null),
+        O.asks(app, s, world, D.authoredKinds.filter((k) => k !== "tasks" || kind === "tasks")),
         kind === "tasks" ? h("p.help", {}, `This order holds ${GWA.plural((s.tasks || []).length, "custom objective")} from the file. They are kept as they are.`) : null),
-      GWA.ui.group("Words", h("div.fields", {}, app.text({ label: "Title", value: s.title, max: 60, placeholder: "Written by the game", check: (t) => GWA.textProblem(t, 60, false), set: (t) => put("title")(t.trim()) }), app.text({ label: "Briefing", value: s.brief, long: true, max: 400, check: (t) => GWA.textProblem(t, 400, false), set: (t) => put("brief")(t.trim()) }), app.text({ label: "When it succeeds", value: s.success, long: true, rows: 2, max: 200, check: (t) => GWA.textProblem(t, 200, false), set: (t) => put("success")(t.trim()) }), app.text({ label: "When it fails", value: s.failure, long: true, rows: 2, max: 200, check: (t) => GWA.textProblem(t, 200, false), set: (t) => put("failure")(t.trim()) }))),
+      GWA.ui.group("Words", O.words(app, s)),
       GWA.ui.group("When it starts", h("p.help", {}, "Every condition you fill in must be met. With none, it starts with the war."), h("div.fields", {}, app.number({ label: "Not before", value: issue.atHour, unit: "war hours in", placeholder: "any time", empty: null, limit: { min: 0, max: 1000000 }, set: setIssue("atHour") }),
         app.select({ label: "After the order", value: after || "", options: [["", "None"], ...list.map((x, i) => [x.key, names[i]]).filter(([k]) => k !== s.key)], set: (k) => setIssue("after")(k ? end ? `${k}:${end}` : k : null) }), after ? app.select({ label: "And it", value: end || "", options: [["", "has ended"], ["done", "succeeded"], ["failed", "failed"]], set: (e) => setIssue("after")(e ? `${after}:${e}` : after) }) : null),
         h("h4", {}, "And when"), GWA.conditions.editor(app, { text: when, planets: world.planets, set: setIssue("when") })),
